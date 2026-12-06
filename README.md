@@ -1,6 +1,6 @@
 # dsh-ctf-skills
 
-[![Release](https://img.shields.io/badge/release-v1.0.0-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-skills/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/release-v1.1.0-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-skills/releases/tag/v1.1.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2%2B-6366f1)](https://github.com/deepseek-ai/deepseek-harness)
 [![Agent Skills](https://img.shields.io/badge/AAIF-agentskills.io%20v1-f59e0b)](https://agentskills.io/)
@@ -26,7 +26,10 @@ Built for deterministic, low-token performance across both frontier models and l
 ## Quick Commands
 
 ```bash
-# Install into a DSH profile directly from GitHub
+# Install prebuilt release tarball (zero-build, recommended for CLI)
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-skills/releases/download/v1.1.0/dsh-ctf-skills-1.1.0.tgz
+
+# Or install directly from GitHub source
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-skills#main
 
 # Verify the composed profile config without launching a session
@@ -42,21 +45,19 @@ pnpm install --frozen-lockfile && pnpm run check
 
 ![DSH CTF Skills Installation Flows](docs/assets/install-flow.svg)
 
-### 1. DSH Plugin Bundle (Recommended)
+### 1. DSH Market or DSH Plugin Bundle (Recommended)
 
-Install via CLI into your active profile (e.g. `web` or `tui`):
+- **DSH Market (`dshmarket`):** Open **Plugins → Plugin Market** in DSH Desktop or `dsh web`, search for `dsh-ctf-skills` (submitted to `awesome-dsh-plugin`), and click **Install**.
+- **Prebuilt Release Tarball (CLI, zero build step):**
+  ```bash
+  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-skills/releases/download/v1.1.0/dsh-ctf-skills-1.1.0.tgz
+  ```
+- **GitHub Source (CLI or DSH Desktop → Settings → Plugins → Repository source):**
+  ```bash
+  dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-skills#main
+  ```
 
-```bash
-dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-skills#main
-```
-
-Or in **DSH Desktop**: open **Settings → Plugins → Repository source** and enter:
-
-```text
-github:PoloTheFirst/dsh-ctf-skills#main
-```
-
-Because prebuilt `lib/` output is committed cleanly, DSH mounts `dsh-ctf-skills` automatically via `dsh.bundle.patch` (`cordis.patch.yml`) with zero build-script friction.
+Because prebuilt `lib/` output, `assets/icon-180.png`, and `locale/*.json` are packaged directly, DSH mounts `dsh-ctf-skills` automatically via `dsh.bundle.patch` (`cordis.patch.yml`) with zero build-script friction.
 
 ### 2. Ephemeral `--patch` Overlay
 
@@ -78,7 +79,7 @@ cp -r skills/* ./.agents/skills/
 
 ---
 
-## Curated Skill Catalog (`v1.0.0`)
+## Curated Skill Catalog (`v1.1.0`)
 
 | Skill | Category | Purpose | Key CLI Prerequisites | Origin / Status |
 | :--- | :--- | :--- | :--- | :--- |

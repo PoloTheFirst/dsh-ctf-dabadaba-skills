@@ -16,7 +16,7 @@
   </defs>
 
   <rect class="bg" width="980" height="460" rx="14" />
-  <text x="32" y="38" class="title">DSH CTF Skills — Curated 12-Skill Taxonomy (v1.0.0)</text>
+  <text x="32" y="38" class="title">DSH CTF Skills — Curated 12-Skill Taxonomy (v1.1.0)</text>
   <text x="32" y="59" class="subtitle">Flat AAIF agentskills.io layout (skills/&lt;skill-name&gt;/SKILL.md) — zero duplicate slugs, zero runtime lock-in</text>
 
   <!-- Column 1: Core Classic -->

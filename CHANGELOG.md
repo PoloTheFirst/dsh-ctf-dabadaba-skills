@@ -2,6 +2,16 @@
 
 All notable changes to `dsh-ctf-skills` follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-06
+
+### Added
+- Added DSH Market storefront packaging: 180×180 PNG raster icon (`assets/icon-180.png` + vector source `assets/icon.svg`), `"icon"` manifest metadata, and bilingual DSH display locales (`locale/en.json`, `locale/zh.json`) exported via `./locale/*.json`.
+- Attached prebuilt release tarball (`dsh-ctf-skills-1.1.0.tgz`) to GitHub Release `v1.1.0` for one-click DSH Market and zero-build archive URL installation.
+- Extended `scripts/validate-repo.mjs` to validate raster PNG icon bounds (`<=256 KiB`) and bilingual DSH locale manifests.
+
+### Changed
+- Updated `README.md`, `docs/USER_GUIDE.md`, and skill metadata to `1.1.0` with DSH Market and release tarball installation instructions.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

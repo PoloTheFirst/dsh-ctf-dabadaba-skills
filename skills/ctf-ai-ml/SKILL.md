@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 with numpy, safetensors, onnx, onnxruntime; optional garak and scikit-learn.
 metadata:
   category: ai-ml
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "ljagiello/ctf-skills (MIT, rewritten)"
 ---
 

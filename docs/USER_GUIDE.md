@@ -1,6 +1,6 @@
 # User Guide
 
-Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-skills` (`v1.0.0`).
+Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-skills` (`v1.1.0`).
 
 ---
 
@@ -47,13 +47,17 @@ For `ctf-blockchain`, install Foundry via `foundryup` (`forge`, `cast`, `anvil`)
 
 ## 2. Installing the DSH Plugin
 
-### Option A — CLI (`dsh plugin add`)
+### Option A — DSH Market, Release Tarball, or CLI (`dsh plugin add`)
 
 ```bash
+# Recommended: prebuilt GitHub Release tarball (zero build approval needed)
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-skills/releases/download/v1.1.0/dsh-ctf-skills-1.1.0.tgz
+
+# Or directly from GitHub main branch
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-skills#main
 ```
 
-*(For Desktop, initialize DSH Desktop once, quit it completely, and target `--profile desktop`, or install from the Desktop UI under **Settings → Plugins → Repository source**.)*
+*(In **DSH Desktop** or `dsh web` with `dshmarket` installed, open **Plugins → Plugin Market** and install `PoloTheFirst/dsh-ctf-skills` in one click; or use **Plugins → Add plugin** with the tarball URL or `github:PoloTheFirst/dsh-ctf-skills#main`.)*
 
 ### Option B — Non-Persistent `--patch` Overlay
 

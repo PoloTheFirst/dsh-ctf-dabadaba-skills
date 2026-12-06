@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 with z3-solver; optional zbarimg, qrencode, sox, jq.
 metadata:
   category: misc
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
 ---
 

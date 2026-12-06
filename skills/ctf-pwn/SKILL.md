@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, gdb (with pwndbg or gef), checksec, readelf, patchelf, seccomp-tools, pwninit.
 metadata:
   category: pwn
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
 ---
 

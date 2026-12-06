@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, tshark, volatility3 (vol), sleuthkit (mmls/fls/icat), binwalk, exiftool, steghide, zsteg, stegseek.
 metadata:
   category: forensics
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
 ---
 

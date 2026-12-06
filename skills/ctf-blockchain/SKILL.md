@@ -5,7 +5,7 @@ license: MIT
 compatibility: foundry (forge, cast, anvil), python3 >= 3.10; optional slither and halmos.
 metadata:
   category: blockchain
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "clean-room (2026 CTF benchmark)"
 ---
 

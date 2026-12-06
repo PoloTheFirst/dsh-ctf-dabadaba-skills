@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with python3 >= 3.10 and standard coreutils (file, strings, sha256sum).
 metadata:
   category: workflow
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "Cristallin2006/DSH-CTF-Mode (MIT, rewritten clean-room)"
 ---
 

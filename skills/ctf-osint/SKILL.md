@@ -5,7 +5,7 @@ license: MIT
 compatibility: curl, dig, whois, exiftool, jq, python3 >= 3.10.
 metadata:
   category: osint
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "ljagiello/ctf-skills (MIT, rewritten)"
 ---
 

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH CTF 技能包",
+    "description": "精选 12 项符合 AAIF 规范的 CTF 安全分析技能（密码、取证、逆向、Pwn、Web、OSINT、恶意软件、杂项、AI/ML、区块链、硬件、分诊），支持按分类开关。",
+    "detail": "向 ctx.skills 注册 12 项扁平化 CTF 分析技能与渐进式参考文档，附带 4 个零依赖 Python 3 分析辅助脚本，支持自定义覆盖与 ctx.effect() 无残留卸载。"
+  }
+}

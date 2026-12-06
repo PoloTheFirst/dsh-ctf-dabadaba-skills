@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 with numpy/scipy, binwalk, unsquashfs, sigrok-cli; optional inspectrum, urh, sox, qemu-user.
 metadata:
   category: hardware
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "clean-room (split from ctf-misc/ctf-forensics + 2026 CTF benchmark)"
 ---
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: curl, jq, ffuf or feroxbuster, httpx, python3 >= 3.10; optional mitmproxy.
 metadata:
   category: web
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
 ---
 

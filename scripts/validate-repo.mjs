@@ -474,6 +474,53 @@ function checkScripts() {
   }
 }
 
+function checkMarketMetadata() {
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  const iconRel = pkg.icon;
+  if (typeof iconRel !== 'string' || !iconRel.endsWith('.png')) {
+    fail(`package.json icon must point to a raster .png file, got "${iconRel}"`);
+  } else {
+    const iconPath = join(ROOT, iconRel);
+    if (!existsSync(iconPath)) {
+      fail(`Missing icon file declared in package.json: ${iconRel}`);
+    } else {
+      const buf = readFileSync(iconPath);
+      const isPng = buf.length >= 24 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+      const width = isPng ? buf.readUInt32BE(16) : 0;
+      const height = isPng ? buf.readUInt32BE(20) : 0;
+      if (!isPng || width !== 180 || height !== 180 || buf.length > 256 * 1024) {
+        fail(`Icon ${iconRel} invalid (png=${isPng}, ${width}x${height}, ${buf.length}B)`);
+      } else {
+        pass(`DSH Market icon ${iconRel} valid (${width}x${height} PNG, ${(buf.length / 1024).toFixed(1)} KiB <= 256 KiB)`);
+      }
+    }
+  }
+
+  let localeErr = 0;
+  for (const loc of ['en', 'zh']) {
+    const rel = `locale/${loc}.json`;
+    const full = join(ROOT, rel);
+    if (!existsSync(full)) {
+      fail(`Missing DSH locale manifest: ${rel}`);
+      localeErr++;
+      continue;
+    }
+    try {
+      const data = JSON.parse(readFileSync(full, 'utf8'));
+      if (!data?.meta?.title || !data?.meta?.description) {
+        fail(`${rel} missing meta.title or meta.description`);
+        localeErr++;
+      }
+    } catch (err) {
+      fail(`${rel} invalid JSON: ${err.message}`);
+      localeErr++;
+    }
+  }
+  if (localeErr === 0) {
+    pass('Bilingual DSH locale manifests (locale/en.json, locale/zh.json) valid');
+  }
+}
+
 function checkSecretsAndHostPaths() {
   const files = walkFiles(ROOT);
   const hostPathRe = new RegExp(`(?:/ho${'me'}/[a-zA-Z0-9._-]+|/Us${'ers'}/[a-zA-Z0-9._-]+|/ro${'ot'}/[a-zA-Z0-9._-]+)`);
@@ -487,7 +534,7 @@ function checkSecretsAndHostPaths() {
   let issues = 0;
   for (const file of files) {
     const rel = relative(ROOT, file);
-    if (rel === 'pnpm-lock.yaml') continue;
+    if (rel === 'pnpm-lock.yaml' || /\.(png|jpg|jpeg|webp|tgz)$/i.test(rel)) continue;
     const text = readFileSync(file, 'utf8');
     // Allow read-only archive path mention only inside docs/AUDIT_REPORT.md? No—keep public repo 100% free of /home/ paths!
     if (hostPathRe.test(text)) {
@@ -513,6 +560,7 @@ async function main() {
   checkScopedImportsAndBuild();
   await checkCompiledPluginRuntime();
   checkSvgs();
+  checkMarketMetadata();
   checkScripts();
   checkSecretsAndHostPaths();
 

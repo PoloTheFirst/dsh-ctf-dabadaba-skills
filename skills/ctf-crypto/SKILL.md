@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 with pycryptodome, sympy, gmpy2, z3-solver; optional sagemath and RsaCtfTool.
 metadata:
   category: crypto
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
 ---
 

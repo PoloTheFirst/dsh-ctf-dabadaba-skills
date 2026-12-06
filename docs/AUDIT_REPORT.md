@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-skills`)
 
-**Release:** `1.0.0`  
+**Release:** `1.1.0`  
 **Audit Date:** 2026-12-06  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `0.2.2-rc.5`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)

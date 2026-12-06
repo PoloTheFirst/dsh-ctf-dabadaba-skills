@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, ghidra (analyzeHeadless), radare2 or rizin, gdb, objdump, readelf, jadx, apktool, wasm2wat, z3-solver.
 metadata:
   category: reverse
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
 ---
 
