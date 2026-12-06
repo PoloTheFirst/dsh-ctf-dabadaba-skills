@@ -1,6 +1,7 @@
 {
   "name": "dsh-ctf-skills",
   "version": "1.0.0",
+  "packageManager": "pnpm@12.25.1",
   "description": "Curated, AAIF-compliant CTF agent skills packaged as a DeepSeek Harness (DSH) Cordis plugin bundle.",
   "license": "MIT",
   "author": "PoloTheFirst",
