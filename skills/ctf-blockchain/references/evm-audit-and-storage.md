@@ -26,3 +26,9 @@ anvil --fork-url "$RPC_URL" --port 8545
 ## Symbolic & Fuzz Invariant Testing
 
 - Use `forge test --fuzz-runs 1000` for property-based invariant checks (`invariant_*`) and `halmos` for symbolic verification of arithmetic and access-control bounds.
+
+## Extended EVM Toolchains & Audit Benchmarks (Atlas §14.1)
+
+- **Alternative EVM stacks:** `Hardhat`, `Truffle`/`Ganache`, `Brownie`, `Ape`, `vyper` (Pythonic EVM compiler — check non-reentrancy lock slots and older compiler bounds bugs).
+- **Additional static/formal analyzers:** `4naly3er`, `Oyente`, `Securify`, and `hevm` (symbolic EVM execution & equivalence checking alongside `Halmos`, `Slither`, `Aderyn`, `Echidna`, `Medusa`).
+- **Benchmark references:** **SWC Registry**, **Solodit**, **Ethernaut**, and **Damn Vulnerable DeFi** for canonical invariant patterns.

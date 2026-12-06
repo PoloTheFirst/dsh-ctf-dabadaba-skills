@@ -21,3 +21,9 @@ gdb -q ./target
    - Enforce constant format strings (`printf("%s", user_buf)`).
    - Null pointers immediately after `free()` and validate arithmetic before allocation sizes (`calloc` / overflow checks).
    - Compile with `-fstack-protector-strong -D_FORTIFY_SOURCE=2 -fPIE -pie -Wl,-z,relro,-z,now`.
+
+## Extended Heap, Allocator & Sanitizer Diagnostics (Atlas)
+
+- **Allocator inspection & study:** `how2heap` (canonical reference for glibc bin/tcache/safe-linking invariants across versions), `heap-viewer`, `villoc`, and `heapinspect` for visualizing chunk layout and allocation lifecycles.
+- **Gadget & ROP inventory:** `rp++` complements `ROPgadget` and `ropper` on large binaries and Windows PEs.
+- **Full sanitizer suite:** Build local source reproductions with `-fsanitize=address,undefined` (`ASan`/`UBSan`), `-fsanitize=memory` (`MSan`), or `-fsanitize=thread` (`TSan`) to pinpoint exact root causes rapidly.

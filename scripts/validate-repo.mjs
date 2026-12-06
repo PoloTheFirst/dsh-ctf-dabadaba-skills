@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Fail-closed repository verification suite for dsh-ctf-skills.
+ * Fail-closed repository verification suite for dsh-ctf-dabadaba-skills.
  *
  * Validates AAIF SKILL.md compliance, internal 7-digit version-code sync vs.
  * public SemVer isolation, atelier.yaml schema & doc paths, compiled DSH Cordis
@@ -16,17 +16,27 @@ import { parse as parseYaml } from 'yaml';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ALLOWED_CATEGORIES = new Set([
   'ai-ml',
+  'api',
   'blockchain',
+  'cloud',
   'crypto',
   'forensics',
+  'game-vm',
   'hardware',
+  'live',
   'malware',
   'misc',
+  'mobile',
+  'network',
   'osint',
+  'ppc',
   'pwn',
   'reverse',
+  'science',
+  'stego',
   'web',
   'workflow',
+  'writeup',
 ]);
 
 const SKILL_NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -341,7 +351,7 @@ function checkScopedImportsAndBuild() {
 async function checkCompiledPluginRuntime() {
   const modUrl = pathToFileURL(join(ROOT, 'lib/index.js')).href;
   const plugin = await import(modUrl);
-  if (plugin.name !== 'dsh-ctf-skills' || !Array.isArray(plugin.inject) || plugin.inject[0] !== 'skills') {
+  if (plugin.name !== 'dsh-ctf-dabadaba-skills' || !Array.isArray(plugin.inject) || plugin.inject[0] !== 'skills') {
     fail('Compiled plugin exports invalid name or inject array');
     return;
   }
@@ -386,8 +396,8 @@ async function checkCompiledPluginRuntime() {
     invalidate: () => {},
   });
   const obs = await provider.list({});
-  if (!obs.complete || obs.candidates.length !== 10) {
-    fail(`Expected 10 filtered skills (12 - osint - malware), got ${obs.candidates.length} (complete=${obs.complete})`);
+  if (!obs.complete || obs.candidates.length !== 20) {
+    fail(`Expected 20 filtered skills (22 - osint - malware), got ${obs.candidates.length} (complete=${obs.complete})`);
     return;
   }
 
@@ -404,9 +414,9 @@ async function checkCompiledPluginRuntime() {
   }
 
   // Test full unfiltered catalog load too
-  const fullObs = await plugin.discoverBundledSkills(plugin.resolveBundledSkillsRoot(), 'dsh-ctf-skills', {});
-  if (fullObs.candidates.length !== 12) {
-    fail(`Expected 12 unfiltered bundled skills, got ${fullObs.candidates.length}`);
+  const fullObs = await plugin.discoverBundledSkills(plugin.resolveBundledSkillsRoot(), 'dsh-ctf-dabadaba-skills', {});
+  if (fullObs.candidates.length !== 22) {
+    fail(`Expected 22 unfiltered bundled skills, got ${fullObs.candidates.length}`);
     return;
   }
 
@@ -416,7 +426,7 @@ async function checkCompiledPluginRuntime() {
     return;
   }
 
-  pass('Compiled plugin lib/index.js verified (12 skills, category/disable/override filters, lazy get, clean ctx.effect disposal)');
+  pass('Compiled plugin lib/index.js verified (22 skills, category/disable/override filters, lazy get, clean ctx.effect disposal)');
 }
 
 function checkSvgs() {
@@ -570,7 +580,6 @@ function checkSecretsAndHostPaths() {
     const rel = relative(ROOT, file);
     if (rel === 'pnpm-lock.yaml' || /\.(png|jpg|jpeg|webp|tgz)$/i.test(rel)) continue;
     const text = readFileSync(file, 'utf8');
-    // Allow read-only archive path mention only inside docs/AUDIT_REPORT.md? No—keep public repo 100% free of /home/ paths!
     if (hostPathRe.test(text)) {
       fail(`Local host user path found in ${rel}`);
       issues++;
@@ -588,7 +597,7 @@ function checkSecretsAndHostPaths() {
 }
 
 async function main() {
-  console.log('=== dsh-ctf-skills Repository Verification ===');
+  console.log('=== dsh-ctf-dabadaba-skills Repository Verification ===');
   const { pubVersion, expectedCode } = checkVersionSyncAndAtelier();
   checkSkills(pubVersion, expectedCode);
   checkScopedImportsAndBuild();

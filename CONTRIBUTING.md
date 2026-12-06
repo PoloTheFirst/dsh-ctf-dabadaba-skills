@@ -1,12 +1,12 @@
-# Contributing to `dsh-ctf-skills`
+# Contributing to `dsh-ctf-dabadaba-skills`
 
 Contributions that refine analytical workflows, modernize CTF tooling, add safe read-only helper scripts, or improve DSH plugin ergonomics are welcome.
 
 ## Development Setup
 
 ```bash
-git clone https://github.com/PoloTheFirst/dsh-ctf-skills.git
-cd dsh-ctf-skills
+git clone https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills.git
+cd dsh-ctf-dabadaba-skills
 pnpm install --frozen-lockfile
 ```
 

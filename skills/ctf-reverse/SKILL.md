@@ -1,49 +1,51 @@
 ---
 name: ctf-reverse
-description: Analyzes compiled executables, packed binaries, bytecode, WebAssembly, firmware images, and Android APKs using static decompilation, dynamic tracing, and constraint solving. Use when understanding program logic, algorithms, or validation checks is the primary task.
+description: Reverses compiled native binaries (ELF, PE/Windows, Mach-O), Go/Rust/.NET/JVM/Python/WASM/BEAM, packed executables, mainframes (COBOL/EBCDIC), and retro 8-bit systems using Ghidra, IDA, Binary Ninja, Hopper, Radare2/Rizin, GDB/LLDB, Frida, angr, Qiling, ILSpy, Recaf, WABT, and Dogbolt.
 license: MIT
-compatibility: python3 >= 3.10, ghidra (analyzeHeadless), radare2 or rizin, gdb, objdump, readelf, jadx, apktool, wasm2wat, z3-solver.
+compatibility: python3 >= 3.10, ghidra (analyzeHeadless), radare2 or rizin, gdb, objdump, readelf, nm, strings, llvm-dwarfdump, z3-solver; optional binaryninja, hopper, retdec, cutter, lldb, frida, angr, unicorn, qiling, speakeasy, upx, diec, floss, capa, GoReSym, ilspycmd, pycdc, xdis, wabt, wine, GnuCOBOL, vice.
 metadata:
   category: reverse
-  version: "1.1.0"
-  upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
+  version: "1.2.0"
+  upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Reverse Engineering
 
-Recover exact control flow, data transformations, constants, and validation predicates from compiled or obfuscated targets. Once a memory-safety flaw is isolated and mitigation analysis is needed, transition to `ctf-pwn`.
+Recover exact control flow, algorithms, constants, and validation logic from native, managed, obfuscated, packed, mainframe, or retro targets across Linux, Windows, and macOS. Route Android/iOS apps to `ctf-mobile` and modern game consoles/engines/custom VMs to `ctf-game-vm`.
 
-## Step 1 — Fast Structural Triage
-
-Run the bundled Python 3 inspector first before opening a heavy decompiler:
+## Step 1 — Fast Binary, Symbol & Packer Triage
 
 ```bash
 python3 scripts/binary_triage.py <binary>
+file -b <binary>
+diec <binary> 2>/dev/null || true
+strings -a -t x -n 6 <binary> | head -n 60
+nm -C <binary> 2>/dev/null || readelf -Ws <binary> | head -n 40
 ```
 
 Check immediately:
-- Format & ISA (`ELF`, `PE`, `Mach-O`, `DEX`, `WASM`, `.pyc`, `.jar`, `.beam`).
-- Linking & stripping (`file`, `readelf -S`, `nm -C`, `strings -n 6`).
-- Packer / encryption evidence (high section entropy `>7.2`, abnormal section names such as `UPX0`/`UPX1`, minimal import table).
-- Language runtime indicators (Go `gopclntab`, Rust panic strings, .NET CLR metadata, PyInstaller `MEI`, Electron ASAR).
+- Format & OS target (`ELF`, Windows `PE32`/`PE32+`, `Mach-O`, `WASM`, `.pyc`, `.jar`, `.dll`, `.beam`, EBCDIC/COBOL, 6502/Z80).
+- Debug symbols & layout (`llvm-dwarfdump --debug-line`, `pahole`, `size -A`, `PE-bear`/`CFF Explorer`/`pestudio`/`Dependencies`).
+- Packer/compiler signature (`UPX`, PyInstaller `MEI`, Go `gopclntab`, Rust panic paths, .NET CLR, Delphi/VB6/AutoIt, OLLVM/MBA).
 
-## Step 2 — Choose Analysis Track
+## Step 2 — Route by Reversing Scenario
 
-1. **Static Analysis & Headless Ghidra** → Load [references/static-and-ghidra.md](references/static-and-ghidra.md)
-   - Locate `main`/entry points, cross-reference success/failure strings, rename recovered variables, and verify decompiler type widths against assembly/P-code.
-2. **Dynamic Tracing, Unpacking & Symbolic Solving** → Load [references/dynamic-and-unpacking.md](references/dynamic-and-unpacking.md)
-   - Observe baseline I/O inside an isolated environment (`ltrace`, `strace`, `gdb`), verify unpacked memory images by SHA-256/header sanity, and model pure algebraic checks with `z3`.
-3. **Android APK, Bytecode & WASM** → Load [references/android-and-bytecode.md](references/android-and-bytecode.md)
-   - Decompile DEX with `jadx`, inspect `AndroidManifest.xml`, isolate JNI native `.so` boundaries, disassemble `.pyc`/`wasm` cleanly.
+| Scenario | Local & Online Tools | Reference Guide |
+| :--- | :--- | :--- |
+| Native ELF/PE/Mach-O disassembly, decompilation, MCP & binary diffing | `Ghidra` (`analyzeHeadless`/`pyghidra`/`GhidraMCP`/`ghidra-firmware-utils`), `IDA` (`ida-pro-mcp`/`LazyIDA`/`Keypatch`/`FindCrypt`/`flare-ida`), `Binary Ninja` (`binaryninja-mcp`), `Hopper`, `RetDec`/`Snowman`, `Radare2`/`Rizin`/`Cutter` (`r2ghidra`/`r2pipe`/`r2frida`), `ghidriff`, **Dogbolt** | [references/static-and-ghidra.md](references/static-and-ghidra.md) |
+| Windows PE/.NET/Win32, Go, Rust, Swift, Python, JVM, WASM, Delphi/VB6/AutoIt | `wine`/`winedbg`, `qiling`, `speakeasy`, `PE-bear`/`CFF Explorer`/`Dependencies`, `ILSpy`/`dnSpyEx`/`dotPeek`/`dnlib`/`AsmResolver`/`NETReactorSlayer`/`de4dot`, `GoReSym`, `rustfilt`, `swift-demangle`, `pycdc`/`xdis`/`pycdas`/`PyLingual`, `CFR`/`Procyon`/`Fernflower`/`Recaf`/`Bytecode Viewer`, `WABT`, `IDR`/`DeDe`, `VB Decompiler`, `Exe2Aut` | [references/windows-and-managed-re.md](references/windows-and-managed-re.md) |
+| Dynamic tracing, unpacking, emulation, symbolic & constraint solving | `GDB` (`pwndbg`/`gef`), `LLDB`, `Frida`, `DynamoRIO`/`Intel Pin`, `strace`/`ltrace`, `UPX`, `FLOSS`, `capa`, `Unicorn`, `Qiling`, `angr`, `Triton`, `z3`/`cvc5` | [references/dynamic-and-unpacking.md](references/dynamic-and-unpacking.md) |
+| Mainframe (IBM Z / COBOL / EBCDIC) & retro 8-bit/16-bit platforms | `Hercules`/`z390`/`TK4-`, `GnuCOBOL`, `x3270`/`Zowe`, `VICE` (C64), `DOSBox`/`86Box`, `Hatari`, `FS-UAE`, `SimH`, `ACME`/`ca65`/`da65`/`z80dasm` | [references/mainframe-and-retro-8bit.md](references/mainframe-and-retro-8bit.md) |
 
-## Step 3 — Verification Discipline
+## Step 3 — Verification Rules
 
-- Never trust decompiler output blindly when integer signedness, struct alignment, or SIMD instructions appear; confirm critical loops in disassembly (`objdump -d -M intel`).
-- Cross-check any mathematically inverted input directly against the unmodified binary or a verified oracle harness.
+- Compare decompiler pseudocode against actual assembly (`objdump -d -M intel` or P-code) whenever integer width, signedness, or SIMD operations appear.
+- Validate inverted inputs directly against the unmodified target (or via `wine` / `qemu-user` / retro emulator for cross-OS/cross-arch binaries).
 
 ## References & Helpers
 
-- [references/static-and-ghidra.md](references/static-and-ghidra.md) — Headless Ghidra, `radare2`/`rizin`, Go/Rust symbol recovery, and decompiler caveats.
-- [references/dynamic-and-unpacking.md](references/dynamic-and-unpacking.md) — Safe baseline tracing, unpacking verification, and `z3` modeling.
-- [references/android-and-bytecode.md](references/android-and-bytecode.md) — APK/DEX/JNI, Python bytecode, JVM, and WASM reversing workflows.
-- [scripts/binary_triage.py](scripts/binary_triage.py) — Zero-dependency Python 3 ELF/PE/Mach-O/WASM/DEX header and entropy inspector.
+- [references/static-and-ghidra.md](references/static-and-ghidra.md) — Ghidra/IDA/Binja/Hopper/RetDec, MCP/plugins, `r2ghidra`/`r2frida`, `ghidriff`, and crypto-constant spotting.
+- [references/windows-and-managed-re.md](references/windows-and-managed-re.md) — Windows PE (`wine`/`qiling`/`speakeasy`/`PE-bear`), .NET, Go, Rust, Swift, Python (`xdis`/`PyLingual`), JVM (`Recaf`/`Procyon`), WASM, BEAM, Delphi/VB6/AutoIt.
+- [references/dynamic-and-unpacking.md](references/dynamic-and-unpacking.md) — `GDB`/`LLDB`/`Frida`/`DynamoRIO`, unpacking (`UPX`/`Qiling`), `FLOSS`/`capa`, `angr`/`Triton`, and `z3` solving.
+- [references/mainframe-and-retro-8bit.md](references/mainframe-and-retro-8bit.md) — IBM Mainframe/COBOL/EBCDIC (`Hercules`/`GnuCOBOL`/`x3270`) and 8-bit/16-bit retro platforms (`VICE`/`DOSBox`/`Hatari`/`SimH`/`ca65`/`z80dasm`).
+- [scripts/binary_triage.py](scripts/binary_triage.py) — Zero-dependency Python 3 ELF/PE/Mach-O/WASM/DEX header, mitigation, and entropy inspector.

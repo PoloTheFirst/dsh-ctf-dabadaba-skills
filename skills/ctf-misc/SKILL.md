@@ -1,45 +1,44 @@
 ---
 name: ctf-misc
-description: Solves cross-category CTF puzzles including multi-layer encodings, QR/barcodes, audio/visual ciphers, constraint-satisfaction (Z3/SAT), esoteric languages, and restricted interpreter/sandbox architecture puzzles. Use only when no primary domain skill applies.
+description: Solves cross-category and niche CTF puzzles including multi-layer encodings, ISBN/check-digit identifiers, archives/diffs/timestamps, fonts (fontTools), MIDI (mido), XML/XPath, QR/barcodes, OCR, esolangs, Z3/MiniZinc/PySAT constraint puzzles, and sandbox architecture reviews.
 license: MIT
-compatibility: python3 >= 3.10 with z3-solver; optional zbarimg, qrencode, sox, jq.
+compatibility: python3 >= 3.10 (z3-solver, fonttools, mido, pillow, numpy), 7z, tar, diff, zbarimg, tesseract, jq; optional ImHex, CyberChef CLI, ciphey, pywhat, isbnlib, python-stdnum, schwifty, qrencode, dmtxread, cvc5, ortools, minizinc, python-sat, clingo, pulp, networkx.
 metadata:
   category: misc
-  version: "1.1.0"
-  upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
+  version: "1.2.0"
+  upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
-# CTF Miscellaneous & Cross-Domain Puzzles
+# CTF Miscellaneous, Encodings, Identifiers & Niche Puzzles
 
-Use this skill narrowly for genuine miscellaneous or hybrid logic challenges. Prefer `ctf-crypto`, `ctf-forensics`, `ctf-hardware`, `ctf-reverse`, `ctf-web`, or `ctf-blockchain` whenever a challenge belongs to a primary specialty.
+Use this skill narrowly for cross-domain encodings, identifier/check-digit puzzles, archives/binary records, niche formats (fonts, MIDI, XML/XPath, esolangs), constraint/SAT puzzles, and restricted-environment architecture reviews. Prefer dedicated skills (`ctf-stego`, `ctf-ppc`, `ctf-science`, `ctf-hardware`, `ctf-game-vm`, `ctf-cloud`, `ctf-crypto`) whenever a specialist domain fits.
 
-## Step 1 — Multi-Layer Encoding & Text Triage
-
-Run the bundled bounded decoder chain on encoded strings or files:
+## Step 1 — Multi-Layer Decoding & Archive/Byte Triage
 
 ```bash
 python3 scripts/decode_chain.py <input-file-or-string>
+7z l archive.zip 2>/dev/null || tar -tzf archive.tar.gz 2>/dev/null || true
+diff -u file_a.txt file_b.txt 2>/dev/null || true
 ```
 
 Check immediately:
-- Base encodings (`base16`/hex, `base32`, `base64`, `base85`/`ascii85`, `base58`), URL/HTML/Unicode escapes, ROT13/Caesar shifts, binary/octal/decimal ASCII lists.
-- Zero-width Unicode characters (`U+200B`, `U+200C`, `U+200D`, `U+FEFF`), homoglyphs, and trailing whitespace encodings.
+- Base16/32/58/62/64/64url/85/91, URL/HTML/Unicode/UTF-8 bytes, ROT/Caesar/Atbash, binary/octal/decimal lists (`CyberChef`, `ciphey`, `BaseCrack`, `pywhat`, `dCode`).
+- Archive member CRCs/sizes/timestamps (`zipfile.ZipInfo`), raw byte fields (`ImHex`, `Kaitai Struct`, `fq`, Python `struct`, `zlib.crc32`), and Unix epoch seconds vs. milliseconds.
 
-## Step 2 — Specialized Puzzle Tracks
+## Step 2 — Route by Miscellaneous / Niche Scenario
 
-Load [references/encodings-audio-and-constraints.md](references/encodings-audio-and-constraints.md):
+| Scenario | Local & Online Tools | Reference Guide |
+| :--- | :--- | :--- |
+| Encodings, QR/barcodes, OCR, esolangs & array/golf languages | `scripts/decode_chain.py`, `CyberChef`, `ciphey`, `zbarimg`/`pyzbar`, `dmtxread`, `Tesseract`, **QRazyBox**, `cfunge`/`npiet`/`GolfScript`/`Jelly`/`05AB1E`/`APL`/`J`/`Shakespeare`/`Chef`/`INTERCAL`, **tio.run**, **esolangs.org** | [references/encodings-audio-and-constraints.md](references/encodings-audio-and-constraints.md) |
+| Archives, `diff`, `ImHex`, `struct`/`CRC-32`, timestamps, XML/XPath, fonts, MIDI, ISBN/identifiers & trivia | `7z`, `tar`, `ZipInfo`, `ImHex`, `fontTools` (`ttx`), `mido`, `isbnlib`, `python-stdnum`, `schwifty` (ISBN/GS1/Luhn/IBAN/VIN/IMEI/MRZ), **OpenLibrary**/**ISBNdb**/**WorldCat**/**OEIS** | [references/niche-formats-and-records.md](references/niche-formats-and-records.md) |
+| Constraint/SAT/ASP/LP puzzles & restricted interpreter (Pyjail/Bashjail) boundary audits | `z3`, `cvc5`, `OR-Tools`, `MiniZinc` (`Gecode`/`Chuffed`), `PySAT` (`CaDiCaL`/`kissat`), `Prolog`/`clingo`, `PuLP`/`cvxpy`, `python-constraint`, `networkx`, `seccomp-tools`, **GTFOBins**/**LOLBAS** (reference), Python `ast` | [references/encodings-audio-and-constraints.md](references/encodings-audio-and-constraints.md) |
 
-1. **QR, Barcodes & Visual Grids:** Decode clean/inverted QR images (`zbarimg`), repair missing finder patterns or quiet zones, and inspect pixel-grid matrices with Python `PIL`/`numpy`.
-2. **Constraint, Graph & Game Puzzles:** Model Sudoku-like grids, maze invariants, Nim/Sprague-Grundy games, or regex/arithmetic constraints cleanly with `z3` or deterministic dynamic programming.
-3. **Restricted Interpreter / Sandbox Analysis (Pyjail / Bashjail):** Audit AST allowlists, builtin namespaces, attribute filters, and parser grammar rules conceptually to verify enforcement boundaries and identify missing validation controls.
-4. **Esoteric Languages:** Identify Brainfuck, Whitespace, Piet, Malbolge, or JSFuck by character alphabet before writing or invoking an offline interpreter.
+## Step 3 — Handoff Boundaries
 
-## Step 3 — Handoff Rules
-
-- Move raw RF/SDR/IQ or logic-analyzer traces to `ctf-hardware`.
-- Move PCAP/disk/memory/PNG-LSB challenges to `ctf-forensics`.
+- Route algorithmic time-limit puzzles to `ctf-ppc`, scientific/bio/quantum files to `ctf-science`, image/audio stego to `ctf-stego`, RF/firmware/Verilog to `ctf-hardware`, Game Boy/Unity/custom VMs to `ctf-game-vm`, and Docker/K8s to `ctf-cloud`.
 
 ## References & Helpers
 
-- [references/encodings-audio-and-constraints.md](references/encodings-audio-and-constraints.md) — Alphabet fingerprinting, QR/audio tricks, and `z3` puzzle patterns.
+- [references/encodings-audio-and-constraints.md](references/encodings-audio-and-constraints.md) — Alphabet fingerprinting, QR repair, OCR, esolangs/golf languages, `z3`/`MiniZinc`/`PySAT`/`clingo`/`PuLP` modeling, and sandbox boundary checks.
+- [references/niche-formats-and-records.md](references/niche-formats-and-records.md) — `7z`/`ZipInfo`, `ImHex`/`struct`/`CRC-32`, Unix timestamps, Unicode, XML XPath, `fontTools`, MIDI (`mido`), and ISBN/check-digit/bibliographic validation.
 - [scripts/decode_chain.py](scripts/decode_chain.py) — Bounded multi-layer encoding detector and decoder (Python 3 stdlib).

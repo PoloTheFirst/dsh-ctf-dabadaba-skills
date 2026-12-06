@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "DSH CTF Skills",
-    "description": "12 curated AAIF CTF analysis skills (crypto, forensics, reverse, pwn, web, OSINT, malware, misc, AI/ML, blockchain, hardware, triage) with category toggles.",
-    "detail": "Registers 12 flat AAIF agentskills.io-compliant CTF skills on ctx.skills with progressive references, zero-dependency Python 3 analytical helpers, and clean ctx.effect() teardown."
+    "title": "DSH CTF Dabadaba Skills",
+    "description": "22 scenario-driven AAIF CTF analysis skills covering 400+ Linux/Kali, Windows, niche (Game Boy/UEFI/CAN/RFID/mainframe/science), live A&D, and online CTF tools.",
+    "detail": "Registers 22 flat AAIF agentskills.io-compliant CTF skills on ctx.skills with progressive references, 6 zero-dependency Python 3 analytical helpers, 22 category toggles, and clean ctx.effect() teardown."
   }
 }

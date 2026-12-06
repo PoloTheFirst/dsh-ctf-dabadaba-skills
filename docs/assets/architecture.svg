@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-labelledby="arch-title arch-desc">
-  <title id="arch-title">DSH CTF Skills Plugin Architecture</title>
+  <title id="arch-title">DSH CTF Dabadaba Skills Plugin Architecture</title>
   <desc id="arch-desc">Flow from DeepSeek Harness profile boot and cordis.patch.yml through Cordis plugin registration on ctx.skills to 3-tier AAIF progressive disclosure.</desc>
   <defs>
     <style>
@@ -27,7 +27,7 @@
   </defs>
 
   <rect class="bg" width="980" height="420" rx="14" />
-  <text x="32" y="40" class="title">DSH CTF Skills — Plugin Load &amp; Progressive Disclosure Architecture</text>
+  <text x="32" y="40" class="title">DSH CTF Dabadaba Skills — Plugin Load &amp; Progressive Disclosure Architecture</text>
   <text x="32" y="61" class="subtitle">Cordis ES module registration on ctx.skills (BUNDLED_SKILL_RANK = 600) with clean ctx.effect() teardown</text>
 
   <!-- Stage 1: DSH Profile Boot -->
@@ -37,7 +37,7 @@
   <text x="44" y="148" class="h3">Profile Patch Stack</text>
   <text x="44" y="170" class="mono">dsh.bundle.patch:</text>
   <text x="44" y="188" class="mono">./cordis.patch.yml</text>
-  <text x="44" y="216" class="body">Inserts dsh-ctf-skills</text>
+  <text x="44" y="216" class="body">Inserts dsh-ctf-dabadaba-skills</text>
   <text x="44" y="234" class="body">after @deepseek-ai/dsh-base</text>
   <text x="44" y="256" class="body">User config overrides apply</text>
 
@@ -49,7 +49,7 @@
   <text x="294" y="170" class="mono">inject = ['skills']</text>
   <text x="294" y="188" class="mono">import.meta.url -&gt; ../skills</text>
   <text x="294" y="214" class="body">Validates Schemastery Config:</text>
-  <text x="294" y="232" class="body">- category toggles (12)</text>
+  <text x="294" y="232" class="body">- category toggles (22)</text>
   <text x="294" y="250" class="body">- disabledSkills &amp; overrides</text>
   <text x="294" y="268" class="body">- ctx.effect() clean disposal</text>
 

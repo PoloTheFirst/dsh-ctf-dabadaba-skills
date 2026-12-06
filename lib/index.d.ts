@@ -4,12 +4,12 @@
  * Registers a lazy `ctx.skills` provider resolving `skills/<name>/SKILL.md`
  * strictly relative to this package (`import.meta.url`), never the caller working directory.
  *
- * @module dsh-ctf-skills
+ * @module dsh-ctf-dabadaba-skills
  */
 import type { Context } from '@deepseek-ai/cordis';
 import { type SkillInvocationPolicy, type SkillProviderObservation } from '@deepseek-ai/dsh-skill';
 import z from '@deepseek-ai/schemastery';
-export declare const CTF_CATEGORIES: readonly ["ai-ml", "blockchain", "crypto", "forensics", "hardware", "malware", "misc", "osint", "pwn", "reverse", "web", "workflow"];
+export declare const CTF_CATEGORIES: readonly ["ai-ml", "api", "blockchain", "cloud", "crypto", "forensics", "game-vm", "hardware", "live", "malware", "misc", "mobile", "network", "osint", "ppc", "pwn", "reverse", "science", "stego", "web", "workflow", "writeup"];
 export type CtfCategory = (typeof CTF_CATEGORIES)[number];
 export interface SkillOverrideConfig {
     description?: string;
@@ -18,17 +18,27 @@ export interface SkillOverrideConfig {
 }
 export interface CategoriesConfig {
     'ai-ml'?: boolean;
+    api?: boolean;
     blockchain?: boolean;
+    cloud?: boolean;
     crypto?: boolean;
     forensics?: boolean;
+    'game-vm'?: boolean;
     hardware?: boolean;
+    live?: boolean;
     malware?: boolean;
     misc?: boolean;
+    mobile?: boolean;
+    network?: boolean;
     osint?: boolean;
+    ppc?: boolean;
     pwn?: boolean;
     reverse?: boolean;
+    science?: boolean;
+    stego?: boolean;
     web?: boolean;
     workflow?: boolean;
+    writeup?: boolean;
 }
 export interface PluginConfig {
     providerName?: string;
@@ -38,7 +48,7 @@ export interface PluginConfig {
     overrides?: Record<string, SkillOverrideConfig>;
 }
 /** Cordis plugin identifier. */
-export declare const name = "dsh-ctf-skills";
+export declare const name = "dsh-ctf-dabadaba-skills";
 /** Required DSH skill registry service. */
 export declare const inject: readonly ["skills"];
 /** Validated DSH plugin configuration schema. */

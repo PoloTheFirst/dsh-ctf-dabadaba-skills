@@ -1,21 +1,30 @@
-# ECC, Diffie-Hellman & Lattice Reductions
+# ECC, Lattices (`flatter`, `fpylll`, SageMath) & ZKP Analysis
 
 ## Elliptic Curve Parameter Audit
 
-1. Verify `discriminant != 0 (mod p)`: singular curves (`4a^3 + 27b^2 == 0 mod p`) map DLP to additive or multiplicative group of `F_p`.
-2. Compute curve order `N = E.order()` in SageMath:
+1. Verify `discriminant != 0 (mod p)`: singular curves (`4a^3 + 27b^2 == 0 mod p`) map ECDLP into additive or multiplicative `F_p`.
+2. Compute curve order `N = E.order()` in SageMath or `py_ecc`:
    - **Anomalous (`N == p`):** Smart's p-adic lift solves ECDLP in linear time.
-   - **Smooth order:** Pohlig-Hellman solves DLP modulo each small prime power factor and combines via CRT.
-   - **Small embedding degree `k` (`p^k - 1` divisible by `N`):** MOV reduction maps ECDLP into `F_{p^k}^*`.
-3. **Invalid-curve / twist checks:** Confirm whether the implementation validates that input `(x, y)` lies on `y^2 = x^3 + ax + b (mod p)` and belongs to the prime-order subgroup.
+   - **Smooth order:** Pohlig-Hellman solves DLP modulo each small prime-power factor and recombines via CRT.
+   - **Small embedding degree `k` (`N | p^k - 1`):** MOV Weil/Tate pairing reduction maps ECDLP into `F_{p^k}^*`.
+   - **Invalid-curve / quadratic twist:** Verify whether server validates `(x, y)` lies on `E(F_p)` and checks prime subgroup membership.
 
-## Signature Nonce Diagnostics (ECDSA / Schnorr)
+## ECDSA / Schnorr Nonce Diagnostics & Lattices
 
-- **Identical `r` across two signatures:** Same nonce `k` immediately yields `k = (z1 - z2) * (s1 - s2)^-1 mod n` and private key `d`.
-- **Biased / truncated nonces (MSB/LSB known):** Formulate as Hidden Number Problem (HNP) and solve via CVP/SVP using LLL or BKZ-20 in SageMath.
+- **Repeated nonce `k` (identical `r`):** Immediately yields `k = (z1 - z2) * (s1 - s2)^-1 mod n` and private key `d`.
+- **Biased / truncated nonces (HNP), Knapsack, LWE, Coppersmith:**
+  - Use **`flatter`** (fast iterated lattice compression) or **`fpylll`** (BKZ-20/30) when SageMath's default LLL stalls in dimensions `40–100+`.
+  - Scale basis columns evenly so the hidden short vector coordinates share balanced Euclidean norms.
+  - Use **`galois`** (Python) or SageMath `GF(p^k)` for fast finite-field arithmetic and polynomial factorization.
 
-## Lattice Setup Rules
+## Zero-Knowledge Proofs (ZKP) & Post-Quantum CTFs
 
-- Always scale basis columns so target short vector entries have balanced Euclidean norms.
-- Prefer LLL for dimensions `<= 40` and BKZ (`block_size=20..30`) for dimensions `40..80`.
-- Verify every candidate short vector against the original modular congruence equations.
+- **Circom / SnarkJS / Halo2 / Noir:** Audit `.circom` / `.nr` circuits for **under-constrained signals** (`<--` assignment without matching `===` quadratic constraint), missing range checks (`Num2Bits` overflow modulo prime `r`), and Fiat-Shamir transcript omissions (missing public inputs or commitments in hash challenge).
+- **Post-Quantum (LWE / NTRU / Kyber / Dilithium):** Check small noise variance, reused error polynomials, non-centered reduction bugs, or missing rejection sampling checks.
+
+## Extended Lattices, Post-Quantum, ZKP & Secret Sharing (Atlas)
+
+- **Lattice libraries:** `NTL` (C++ `LLL_XD` / `BKZ_XD`), `fpylll`, and `flatter` (fast high-dimension reduction for knapsack, HNP, and LWE challenges).
+- **Post-quantum experimentation:** `liboqs` / `pqcrypto` for inspecting Kyber/ML-KEM, Dilithium/ML-DSA, and NTRU parameter sets; **Magma** / SageMath for supersingular isogeny graphs (CSIDH/SIDH educational instances).
+- **ZKP ecosystems & audit focus:** Beyond `circom`/`snarkjs`, recognize `gnark` (Go), `arkworks`/`bellman`/`halo2` (Rust), `noir`, and `zokrates`—audit for underconstrained witness signals (`<--` without `===`), missing range checks, Fiat-Shamir transcript omissions, and proof malleability.
+- **Secret sharing & MPC:** `ssss` / `gfshare` (Shamir over GF(p)/GF(2^8), Lagrange interpolation verification) and `MP-SPDZ` for multi-party computation CTF simulations.

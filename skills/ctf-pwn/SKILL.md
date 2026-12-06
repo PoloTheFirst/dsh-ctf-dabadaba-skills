@@ -1,52 +1,48 @@
 ---
 name: ctf-pwn
-description: Audits native binaries for memory-safety root causes, evaluates compiler/runtime mitigations (PIE, NX, RELRO, Canary, seccomp), verifies libc/environment parity, and documents defensive fixes. Use after static logic is clear in authorized binary CTF labs.
+description: Audits Linux, Windows, macOS, kernel, and JS-engine binaries for memory-safety root causes, mitigations (PIE, NX, RELRO, Canary, seccomp, CFG), libc parity, heap/struct layouts, and fuzzing triage using checksec, GDB/pwndbg, LLDB, Valgrind, patchelf, pwninit, d8, AFL++, and KLEE.
 license: MIT
-compatibility: python3 >= 3.10, gdb (with pwndbg or gef), checksec, readelf, patchelf, seccomp-tools, pwninit.
+compatibility: python3 >= 3.10, gdb (pwndbg or gef), lldb, valgrind, readelf, size, pahole, checksec, patchelf, seccomp-tools; optional pwntools, pwninit, glibc-all-in-one, ROPgadget, ropper, rp++, one_gadget, qemu-system, drgn, crash, d8, afl++, honggfuzz, boofuzz, radamsa, klee, rr, wine.
 metadata:
   category: pwn
-  version: "1.1.0"
-  upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
+  version: "1.2.0"
+  upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Binary Vulnerability Analysis & Mitigation Triage
 
-Focus on deterministic root-cause identification, environment parity verification, and architectural security analysis for authorized binary CTF challenges. If the program's control flow is still unknown, start with `ctf-reverse`.
+Conduct deterministic binary layout inspection, memory-safety root-cause analysis, runtime parity checks, and defensive verification on authorized Linux, Windows, macOS, kernel, and JS-engine CTF targets. If program semantics are still unknown, inspect statically with `ctf-reverse` first.
 
-## Step 1 — Environment & Mitigation Inventory
-
-Always verify the exact runtime contract before forming hypotheses:
+## Step 1 — Binary Layout, Structs & Mitigation Inventory
 
 ```bash
 file -b ./target
-checksec --file=./target
-ldd ./target
-seccomp-tools dump ./target   # when seccomp filters are present
+readelf -h -l ./target 2>/dev/null || otool -l ./target 2>/dev/null || true
+size -A ./target 2>/dev/null || true
+checksec --file=./target        # or: pwn checksec ./target
+seccomp-tools dump ./target 2>/dev/null || true
+pahole ./target 2>/dev/null || true
 ```
 
 Record:
-- **Architecture & ABI:** x86-64, AArch64, x86, ARM; static vs. dynamic linking.
-- **Compiler mitigations:** Stack Canary, NX/DEP, PIE/ASLR, Partial vs. Full RELRO, CET/IBT.
-- **Exact runtime libraries:** Challenge-supplied `libc.so.6` and `ld-linux` SHA-256 (`patchelf` / `pwninit` or challenge Dockerfile for local parity).
+- **Architecture & OS:** x86-64, AArch64, ARM, MIPS, RISC-V; Linux ELF, Windows PE (`ASLR`/`DEP`/`CFG`/`CET`), or macOS Mach-O (`otool`/`codesign`/`jtool2` hardened runtime & entitlements).
+- **Mitigations & Runtime Parity:** Stack Canary, NX/DEP, PIE/ASLR, Partial/Full RELRO, seccomp BPF, exact `Dockerfile`/`libc.so.6`/`ld-linux` or `musl` version (`patchelf`/`pwninit`).
 
-## Step 2 — Classify Root-Cause Vulnerability
+## Step 2 — Route by Binary Analysis Scenario
 
-Load [references/memory-classes-and-debugging.md](references/memory-classes-and-debugging.md) and confirm the exact bug class from source or disassembly:
-
-| Category | Core Defect Pattern | Verification Check |
+| Scenario | Local & Online Tools | Reference Guide |
 | :--- | :--- | :--- |
-| **Stack / Buffer Bounds** | Unchecked read/copy length exceeding buffer allocation | Compare destination buffer size vs. maximum input length in disassembly |
-| **Format String** | User-controlled input passed directly as format argument (`printf(buf)`) | Verify call-site registers/arguments in `objdump` or `gdb` |
-| **Allocator / Lifetime** | Use-after-free, double-free, off-by-one chunk size, or integer overflow in `malloc` | Trace object lifecycle, free pointers, and glibc version allocator checks |
-| **Type / Logic Bounds** | Signed-to-unsigned integer cast, negative array index, or TOCTOU check | Verify signedness of comparison instructions (`jl`/`jg` vs. `jb`/`ja`) |
+| Mitigations, libc/loader parity, seccomp filters, gadget inventory | `checksec`, `patchelf`, `pwninit`, `glibc-all-in-one`, `seccomp-tools`, `ROPgadget`, `ropper`, `rp++`, `one_gadget`, **`libc.rip`** | [references/mitigations-and-triage.md](references/mitigations-and-triage.md) |
+| Stack, heap, format-string & integer root causes, allocators & sanitizers | `GDB` (`pwndbg`/`gef`), `LLDB`, `how2heap` (reference), `heap-viewer`/`villoc`, `Valgrind`, `ASan`/`UBSan`/`MSan`/`TSan`, `rr`, `pahole`, `strace`/`ltrace` | [references/memory-classes-and-debugging.md](references/memory-classes-and-debugging.md) |
+| Kernel modules, JS engines (V8/JSC), macOS Mach-O, Windows PE & fuzzing harnesses | `qemu-system`, `extract-vmlinux`, `drgn`/`crash`, `KASAN`/`KCSAN`, `syzkaller`, `d8` (`--trace-turbo`/`Turbolizer`), `Fuzzilli`/`Domato`, `otool`/`codesign`/`jtool2`/`class-dump`, `AFL++`/`libFuzzer`/`honggfuzz`/`boofuzz`/`radamsa`/`atheris`/`cargo-fuzz`/`go-fuzz`/`Jazzer`/`KLEE`/`S2E`, `x64dbg`/`WinDbg`/`TTD`/`wine` | [references/kernel-fuzzing-and-windows.md](references/kernel-fuzzing-and-windows.md) |
 
-## Step 3 — Controlled Diagnosis & Mitigation Verification
+## Step 3 — Verification & Hardening Discipline
 
-- Reproduce faults locally inside an isolated lab container using `gdb` (`bt`, `info proc mappings`, `vmmap`) to pinpoint the exact faulting instruction and corrupted invariant.
-- Document the root cause, violated safety invariant, affected mitigation boundary, and clean remediation (bounds checks, explicit format specifiers, pointer nulling, Full RELRO + PIE + Canary).
-- See [references/mitigations-and-triage.md](references/mitigations-and-triage.md) for environment parity and seccomp inspection commands.
+- Verify the exact violated invariant (bounds, object lifetime, allocator metadata, JIT type assumption, or race window) inside a reproducible local debugger session.
+- Document the exact defensive remediation (`-fstack-protector-strong`, `-D_FORTIFY_SOURCE=2`, `-fPIE -pie`, `-Wl,-z,relro,-z,now`, bounds/lifetime checks, constant format strings).
 
 ## References
 
-- [references/mitigations-and-triage.md](references/mitigations-and-triage.md) — `checksec` interpretation, libc parity, and seccomp audit workflow.
-- [references/memory-classes-and-debugging.md](references/memory-classes-and-debugging.md) — GDB triage commands, crash attribution, and defensive hardening checks.
+- [references/mitigations-and-triage.md](references/mitigations-and-triage.md) — `checksec`, `patchelf`/`pwninit`, glibc/musl version parity, `rp++`/`ROPgadget`, `libc.rip`, and `seccomp-tools`.
+- [references/memory-classes-and-debugging.md](references/memory-classes-and-debugging.md) — `GDB`/`LLDB`, `how2heap`/`heap-viewer`/`villoc`, `Valgrind`, `ASan`/`UBSan`, `pahole`, and crash attribution.
+- [references/kernel-fuzzing-and-windows.md](references/kernel-fuzzing-and-windows.md) — Kernel (`QEMU`/`drgn`/`crash`/`syzkaller`), Browser JS engines (`d8`/`Turbolizer`), macOS Mach-O (`otool`/`jtool2`), multi-language fuzzing (`AFL++`/`honggfuzz`/`boofuzz`/`KLEE`), and Windows (`x64dbg`/`WinDbg`/`TTD`).

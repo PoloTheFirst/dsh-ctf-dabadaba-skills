@@ -1,50 +1,49 @@
 ---
 name: ctf-crypto
-description: Analyzes cryptographic algorithms, mathematical structures, parameter weaknesses, and constraint-solving paths in CTF challenges including RSA, block/stream ciphers, ECC, lattices, PRNGs, and ZKPs. Use when ciphertexts, keys, or crypto source code are provided.
+description: Analyzes CTF cryptography across hashes/KDFs, OpenSSL/PGP/SSH/TLS, classical ciphers, RSA/factoring, symmetric/stream/CRC/ZIP crypto, PRNGs, ECC, lattices, PQC, ZKP, and secret sharing using SageMath, PARI/GP, flatter, fpylll, RsaCtfTool, pycryptodome, hashcat, and CyberChef.
 license: MIT
-compatibility: python3 >= 3.10 with pycryptodome, sympy, gmpy2, z3-solver; optional sagemath and RsaCtfTool.
+compatibility: python3 >= 3.10 (pycryptodome, sympy, gmpy2, z3-solver, fpylll, ecdsa, py_ecc), openssl, sagemath; optional pari/gp, flatter, RsaCtfTool, rsatool, cado-nfs, yafu, ecm, hashcat, john, xortool, bkcrack, reveng, randcrack, liboqs, circom, snarkjs, sslyze, ssh-audit.
 metadata:
   category: crypto
-  version: "1.1.0"
-  upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
+  version: "1.2.0"
+  upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Cryptography Analysis
 
-Analyze mathematical primitives, key generation flaws, and oracle contracts in authorized CTF crypto challenges. If the algorithm lives inside a compiled binary, start with `ctf-reverse` first.
+Diagnose mathematical primitives, parameter weaknesses, oracle contracts, and cipher modes systematically. If the algorithm is compiled inside an executable, recover its exact logic with `ctf-reverse` first.
 
-## Step 1 — Fast Triage
-
-Run the bundled read-only analyzer on hex, base64, or numeric challenge artifacts:
+## Step 1 — Fast Byte, Digest & Format Triage
 
 ```bash
 python3 scripts/crypto_triage.py <artifact-file>
+openssl dgst -sha256 <file>
+openssl x509 -in cert.pem -noout -subject -issuer -dates -modulus 2>/dev/null || true
 ```
 
-Identify:
-- **Primitive family:** RSA / factoring, symmetric block/stream, ECC / Diffie-Hellman, lattice / LWE, PRNG / LCG / MT19937, hash / MAC, or ZKP / post-quantum.
-- **Oracle contract:** Exact inputs accepted, outputs returned (ciphertext, timing, error classes, parity bits), and query limit.
-- **Modulus & parameter sizes:** Bit length of `n`, exponent `e`, curve order, block size (8 or 16 bytes), and nonce reuse.
+Identify immediately:
+- **Encoding vs. Encryption:** Hex, Base32/64/64url/85/91, XOR/bitmasks (`CyberChef`, `xortool`, `Ciphey`, `BaseCrack`, `ctf-misc/scripts/decode_chain.py`).
+- **Primitive family & oracle contract:** Inputs accepted, error/timing/parity responses, query limits, block size (`8`/`16` B), modulus bit-length, and nonce reuse.
 
-## Step 2 — Diagnostic Decision Tree
+## Step 2 — Route by Cryptographic Scenario
 
-1. **RSA & Number Theory** → Load [references/rsa-and-number-theory.md](references/rsa-and-number-theory.md)
-   - Check `gcd(n_i, n_j)` across multiple moduli, small `e` (`m^e < n` or Hastad broadcast), close primes (Fermat), smooth `p - 1` (Pollard `p-1`), Wiener/Boneh-Durfee small `d`, and partial key/message exposure (Coppersmith).
-2. **Symmetric, Stream & PRNG** → Load [references/symmetric-and-prng.md](references/symmetric-and-prng.md)
-   - Check ECB repeated 16-byte blocks, CBC IV reuse or padding error differentials, CTR/GCM/ChaCha20 nonce reuse (XOR cancels keystream; GHASH polynomial leak), linear/affine CRC models, LCG modulus recovery, and MT19937 624-word state observation.
-3. **ECC, Diffie-Hellman & Lattices** → Load [references/ecc-and-lattices.md](references/ecc-and-lattices.md)
-   - Verify curve order factorization (Pohlig-Hellman), anomalous curves (`#E(F_p) == p`, Smart's lift), singular curves, invalid-curve points, ECDSA nonce reuse/bias (HNP via LLL/BKZ), and knapsack/LWE lattice reductions.
+| Scenario | Core Local & Online Tools | Reference Guide |
+| :--- | :--- | :--- |
+| Hashes (`MD5`/`SHA-1`/`SHA-2`/`SHA-3`), collisions, `HMAC`/`PBKDF2`/`HKDF`, length extension, TLS/SSH/PGP/PKI, `*2john`, classical/Enigma | `openssl`, `hashcat`, `john` (`*2john`), `haiti`, `hashpump`, `fastcoll`/`md5collgen`, `xortool`, `py-enigma`/`Tunny`, `sslyze`/`tlsfuzzer`, `ssh-audit`, `pgpdump`/`step`/`keytool`, `CyberChef`, `dCode`, `quipqiup`, `Nutrimatic` | [references/hashes-kdf-and-classical.md](references/hashes-kdf-and-classical.md) |
+| RSA, factoring, small `e`/Hastad/Wiener/Coppersmith, CRT/ROCA/parity, discrete log | `RsaCtfTool`, `rsatool`, `gmpy2`, `sympy`, `SageMath`, `PARI/GP`, `Magma`, `cado-nfs`, `yafu`, `msieve`, `ecm`, `FactorDB`, `Alpertron` | [references/rsa-and-number-theory.md](references/rsa-and-number-theory.md) |
+| AES (ECB/CBC/CTR/GCM), ChaCha20, RC4, ZipCrypto KPA, CRC linearity, LCG/MT19937/LFSR, SAT/SMT | `pycryptodome`, `bkcrack`, `reveng`/`pycrc`, `randcrack`, `Dieharder`/`PractRand`, `z3`/`PySAT`/`CaDiCaL`/`MiniZinc`, `SageMath` | [references/symmetric-and-prng.md](references/symmetric-and-prng.md) |
+| Elliptic Curves, ECDSA HNP, LWE/knapsack lattices, Post-Quantum, ZKP circuits, Shamir/MPC | `SageMath`, `flatter`, `fpylll`, `NTL`, `py_ecc`, `ecdsa`, `liboqs`/`pqcrypto`, `circom`/`snarkjs`/`gnark`/`arkworks`/`halo2`/`noir`, `ssss`/`gfshare`, `MP-SPDZ` | [references/ecc-and-lattices.md](references/ecc-and-lattices.md) |
 
-## Step 3 — Implementation Hygiene (Python 3 Only)
+## Step 3 — Precision & Verification Hygiene (Python 3 Only)
 
-- Always use `pycryptodome` (`from Crypto.Util.number import long_to_bytes, bytes_to_long, inverse`), never legacy `pycrypto` or Python 2 `print`/division.
-- Use `gmpy2.iroot(c, e)` for exact integer roots—floating-point `c ** (1/e)` loses precision above 53 bits.
-- Use `sympy` or `sagemath` for finite fields, polynomial roots (`small_roots`), and LLL/BKZ lattice basis reduction.
-- Verify recovered plaintexts deterministically by re-encrypting against the challenge's exact parameters before concluding.
+- Always use `pycryptodome` (`from Crypto.Util.number import long_to_bytes, bytes_to_long, inverse`) and exact integer roots (`gmpy2.iroot`); never float `c ** (1/e)` or Python 2 syntax.
+- For high-dimension lattices (`dim >= 50`), prefer `flatter`, `fpylll` BKZ, or `NTL` over naive LLL.
+- Deterministically verify every recovered key or plaintext by re-encrypting against the exact challenge parameters.
 
 ## References & Helpers
 
-- [references/rsa-and-number-theory.md](references/rsa-and-number-theory.md) — RSA parameter diagnostics and factoring checklist.
-- [references/symmetric-and-prng.md](references/symmetric-and-prng.md) — Block/stream modes, CRC linearity, and PRNG state analysis.
-- [references/ecc-and-lattices.md](references/ecc-and-lattices.md) — ECC curve checks, ECDSA nonce bias, and lattice reduction setup.
-- [scripts/crypto_triage.py](scripts/crypto_triage.py) — Zero-dependency Python 3 ciphertext and integer diagnostic helper.
+- [references/hashes-kdf-and-classical.md](references/hashes-kdf-and-classical.md) — OpenSSL, TLS/SSH/PGP/PKI, hashes/collisions/length extension, `*2john`/`hashcat`, `xortool`, and classical/Enigma toolkits.
+- [references/rsa-and-number-theory.md](references/rsa-and-number-theory.md) — RSA attacks, `RsaCtfTool`/`rsatool`, `PARI/GP`/`Magma`/`ecm`/`cado-nfs`/`yafu`/`FactorDB`, and oracle verification.
+- [references/symmetric-and-prng.md](references/symmetric-and-prng.md) — AES/ChaCha20/RC4, `bkcrack` ZipCrypto KPA, `reveng`/`pycrc` CRC over GF(2), `Dieharder`/`PractRand`, PRNG recovery, and SAT/SMT.
+- [references/ecc-and-lattices.md](references/ecc-and-lattices.md) — ECC curves, ECDSA HNP, `flatter`/`fpylll`/`NTL` lattices, PQC (`liboqs`), ZKP (`circom`/`gnark`/`halo2`/`noir`), and Shamir/MPC.
+- [scripts/crypto_triage.py](scripts/crypto_triage.py) — Zero-dependency Python 3 entropy, ECB duplicate, encoding, and integer factor triage helper.

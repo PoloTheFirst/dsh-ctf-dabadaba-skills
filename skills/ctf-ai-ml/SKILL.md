@@ -1,43 +1,44 @@
 ---
 name: ctf-ai-ml
-description: Evaluates AI, machine learning, and LLM security CTF challenges including model artifact safety (safetensors, ONNX, pickle), tensor/weight inspection, adversarial robustness concepts, and guardrail testing. Use for ML or LLM CTF tasks.
+description: Evaluates AI, ML, and LLM security CTF challenges across model/notebook forensics, tensor graphs, interpretability, adversarial robustness, and LLM/agent guardrails using PyTorch/TensorFlow/JAX, safetensors, onnxruntime, Netron, pickletools, fickling, modelscan, ART, TextAttack, SHAP, garak, pyrit, promptfoo, and Ollama.
 license: MIT
-compatibility: python3 >= 3.10 with numpy, safetensors, onnx, onnxruntime; optional garak and scikit-learn.
+compatibility: python3 >= 3.10 (numpy, scipy, safetensors, onnx, onnxruntime, h5py); optional torch, tensorflow, jax, fickling, modelscan, netron, scikit-learn, adversarial-robustness-toolbox, foolbox, cleverhans, textattack, shap, lime, captum, garak, pyrit, promptfoo, llm-guard, tiktoken, ollama, vllm, gguf, jq.
 metadata:
   category: ai-ml
-  version: "1.1.0"
-  upstream: "ljagiello/ctf-skills (MIT, rewritten)"
+  version: "1.2.0"
+  upstream: "ljagiello/ctf-skills & CTF Tooling Atlas (MIT, expanded clean-room)"
 ---
 
 # CTF AI, ML & LLM Security Analysis
 
-Inspect serialized ML models safely, evaluate decision-boundary robustness mathematically, and test LLM/agent guardrail architectures inside authorized CTF sandboxes.
+Inspect serialized ML models and notebooks safely without executing untrusted pickles, analyze neural network weights/graphs, evaluate classifier robustness mathematically, and audit LLM/RAG/agent boundaries inside authorized CTF labs. Reference **OWASP LLM Top 10** and **MITRE ATLAS**.
 
-## Step 1 — Safe Model Artifact Intake
+## Step 1 — Safe Model & Notebook Intake (Never Blindly Unpickle)
 
-Never call `torch.load(..., weights_only=False)` or `pickle.load()` on untrusted `.pt`, `.pth`, `.pkl`, or `.joblib` challenge files—pickle deserialization executes arbitrary Python callables.
+Never call `torch.load(..., weights_only=False)`, `pickle.load()`, or execute `.ipynb` cells on untrusted challenge files outside an isolated container (`Docker`/`gVisor`/`Firecracker`).
 
-1. Identify artifact format first (`file`, ZIP header inspection, or Python `pickletools.dis` read-only opcode inspection):
-   ```bash
-   python3 -m pickletools <file.pkl> | head -n 60
-   ```
-2. Prefer safe inspection formats:
-   - `.safetensors`: inspect header JSON metadata and tensor shapes without executing code.
-   - `.onnx`: inspect graph nodes, initializers, input/output shapes, and embedded metadata via `onnx.load()`.
+```bash
+sha256sum model.* && file -b model.*
+python3 -m pickletools model.pkl | head -n 60        # read-only opcode inspection
+fickling --check-safety model.pkl 2>/dev/null || true
+modelscan -p model.pt 2>/dev/null || true
+jq '.cells[] | {type: .cell_type, src: .source}' notebook.ipynb 2>/dev/null || true
+```
 
-## Step 2 — Classify the AI/ML Challenge Mechanism
+## Step 2 — Route by AI/ML Competition Scenario
 
-Load [references/model-formats-and-robustness.md](references/model-formats-and-robustness.md):
-
-1. **Model Weight & Architecture Forensics:** Check hidden layers, custom bias vectors, ASCII-encoded weights, embedded metadata strings, or trigger-sensitive feature weights.
-2. **Adversarial & Classifier Robustness:** Analyze model decision boundaries, input preprocessing normalization, gradient sensitivity (`L_inf` / `L_2` perturbation bounds), and feature-importance attribution mathematically.
-3. **LLM & Agent Guardrail Evaluation:** Inspect system-boundary separation (trusted instructions vs. untrusted tool/user inputs), output filter logic, tool-argument validation, and indirect context boundaries conceptually; verify mitigations such as structured output schemas and deterministic allowlists.
+| Scenario | Local & Online Tools | Reference Guide |
+| :--- | :--- | :--- |
+| Model artifact, notebook & runtime forensics (`.safetensors`, `.onnx`, `.pt`, `.h5`, `.tflite`, `.gguf`, `.ipynb`) | `PyTorch`/`TensorFlow`/`JAX`, `safetensors`, `onnx`/`onnxruntime`/`TensorRT`/`OpenVINO`, **Netron**, `pickletools`, `fickling`, `modelscan`, `h5py`, `llama.cpp`/`gguf`/`Ollama`/`vLLM`/`LM Studio`, `jq`/`nbconvert` | [references/model-formats-and-robustness.md](references/model-formats-and-robustness.md) |
+| Classifier inversion, adversarial robustness (`L_inf`/`L_2`), attribution & backdoor triggers | `numpy`, `scipy`, `scikit-learn`, `PIL`/`OpenCV`/`librosa`, `ART`, `Foolbox`, `CleverHans`, `TextAttack`, `SHAP`/`LIME`/`Captum` | [references/model-formats-and-robustness.md](references/model-formats-and-robustness.md) |
+| LLM/RAG/agent guardrail testing, tokenizer edges & tool-boundary audits | `garak`, `pyrit`, `promptfoo`, `Counterfit`, `Rebuff`/`llm-guard`/`NeMo Guardrails`, `LangChain`/`LlamaIndex`, `tiktoken`, **Tiktokenizer**, `gVisor`/`Firecracker` | [references/llm-guardrails-and-tokenizers.md](references/llm-guardrails-and-tokenizers.md) |
 
 ## Step 3 — Verification & Defensive Takeaways
 
-- Verify numerical outputs deterministically with fixed random seeds and exact tensor tolerances (`np.allclose`).
-- Summarize both the root failure mode (e.g., unsafe pickle loader, missing input bounds, unvalidated tool boundary) and the defensive countermeasure (`safetensors`, `weights_only=True`, least-privilege tool gating).
+- Validate numerical results deterministically with fixed seeds, exact input normalization ranges (`[0, 1]` vs. `[-1, 1]` vs. uint8), temperature `0`, and `np.allclose` tolerances.
+- Document both the architectural weakness (unsafe pickle deserialization, unvalidated RAG/tool boundary, missing norm bounds) and canonical mitigation (`safetensors`, `weights_only=True`, sandboxed tool allowlists).
 
 ## References
 
-- [references/model-formats-and-robustness.md](references/model-formats-and-robustness.md) — Safe tensor/ONNX/pickle inspection commands and robustness evaluation checklist.
+- [references/model-formats-and-robustness.md](references/model-formats-and-robustness.md) — Safe tensor/ONNX/HDF5/GGUF/pickle/`.ipynb` inspection, `SHAP`/`LIME`/`Captum`, and adversarial norm checklists.
+- [references/llm-guardrails-and-tokenizers.md](references/llm-guardrails-and-tokenizers.md) — LLM evaluation harnesses (`garak`/`pyrit`/`promptfoo`/`Counterfit`), `Rebuff`/`NeMo Guardrails`, `LangChain`/`LlamaIndex` RAG boundaries, and **OWASP LLM Top 10** / **MITRE ATLAS**.

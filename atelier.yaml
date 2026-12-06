@@ -1,26 +1,36 @@
 schema_version: 1
 project:
-  id: dsh-ctf-skills
-  name: DSH CTF Skills
+  id: dsh-ctf-dabadaba-skills
+  name: DSH CTF Dabadaba Skills
   lifecycle: active
-  github: PoloTheFirst/dsh-ctf-skills
+  github: PoloTheFirst/dsh-ctf-dabadaba-skills
   release_tag_pattern: "v*"
 blueprint:
   archetype: ai-agents-skills-and-plugins
   tier: public-oss
   skills:
     - skills/ctf-ai-ml
+    - skills/ctf-api
     - skills/ctf-blockchain
+    - skills/ctf-cloud
     - skills/ctf-crypto
     - skills/ctf-forensics
+    - skills/ctf-game-vm
     - skills/ctf-hardware
+    - skills/ctf-live
     - skills/ctf-malware
     - skills/ctf-misc
+    - skills/ctf-mobile
+    - skills/ctf-network
     - skills/ctf-osint
+    - skills/ctf-ppc
     - skills/ctf-pwn
     - skills/ctf-reverse
+    - skills/ctf-science
+    - skills/ctf-stego
     - skills/ctf-triage
     - skills/ctf-web
+    - skills/ctf-writeup
 docs:
   index: README.md
   include:
@@ -32,6 +42,7 @@ docs:
     - docs/ARCHITECTURE.md
     - docs/AUDIT_REPORT.md
     - docs/GUIDELINES.md
+    - docs/TOOL_CATALOG.md
     - docs/USER_GUIDE.md
     - ":(glob)skills/*/SKILL.md"
   exclude: []
@@ -54,6 +65,7 @@ drift_rules:
       - README.md
       - docs/AUDIT_REPORT.md
       - docs/GUIDELINES.md
+      - docs/TOOL_CATALOG.md
     max_commits: 5
     max_days: 30
 versions:
@@ -67,8 +79,8 @@ versions:
     file: package.json
     regex: '"version"\s*:\s*"([^"]+)"'
     transform: bcm_version_code
-    pattern: '^1010000$'
+    pattern: '^1020000$'
 couplings: []
 links:
   - label: GitHub Repository
-    url: https://github.com/PoloTheFirst/dsh-ctf-skills
+    url: https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills

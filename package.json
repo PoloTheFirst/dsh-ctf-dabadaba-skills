@@ -1,18 +1,18 @@
 {
-  "name": "dsh-ctf-skills",
-  "version": "1.1.0",
+  "name": "dsh-ctf-dabadaba-skills",
+  "version": "1.2.0",
   "packageManager": "pnpm@12.25.1",
   "description": "Curated, AAIF-compliant CTF agent skills packaged as a DeepSeek Harness (DSH) Cordis plugin bundle.",
   "icon": "assets/icon-180.png",
   "license": "MIT",
   "author": "PoloTheFirst",
-  "homepage": "https://github.com/PoloTheFirst/dsh-ctf-skills",
+  "homepage": "https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PoloTheFirst/dsh-ctf-skills.git"
+    "url": "git+https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills.git"
   },
   "bugs": {
-    "url": "https://github.com/PoloTheFirst/dsh-ctf-skills/issues"
+    "url": "https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/issues"
   },
   "keywords": [
     "dsh-plugin",

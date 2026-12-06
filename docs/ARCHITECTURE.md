@@ -2,7 +2,7 @@
 
 ## System Overview
 
-`dsh-ctf-skills` is a dual-mode package that operates simultaneously as:
+`dsh-ctf-dabadaba-skills` is a dual-mode package that operates simultaneously as:
 
 1. **A DeepSeek Harness (DSH) Cordis bundle plugin** (`src/index.ts` → compiled `lib/index.js`, wired via `package.json` `dsh.bundle.patch: "./cordis.patch.yml"`).
 2. **A standalone AAIF `agentskills.io` flat skill catalog** (`skills/<skill-name>/SKILL.md`, directly copyable into `.dsh/skills/` or `.agents/skills/`).
@@ -17,6 +17,6 @@
 ## Trust & Data Boundaries
 
 - **Read-only discovery boundary:** Plugin code performs strictly read-only filesystem reads inside `skillsRoot` (non-recursive 1-level scan of `<skillsRoot>/<dir>/SKILL.md`). It never executes shell commands, spawns daemons, or mutates host files.
-- **Untrusted challenge data:** All skills instruct agents to treat CTF handouts, binaries, archives, and HTTP responses as untrusted data, avoiding unsafe deserialization (`pickle.load`), blind execution of untrusted scripts, or out-of-scope network traffic.
-- **Bundled helper scripts:** All 4 Python 3 scripts in `skills/*/scripts/` are zero-dependency, read-only local file/string analyzers with bounded iteration depth and zero network calls.
+- **Untrusted challenge data:** All skills instruct agents to treat CTF handouts, binaries, archives, model checkpoints, and HTTP responses as untrusted data, avoiding unsafe deserialization (`pickle.load`), blind execution of untrusted scripts, or out-of-scope network traffic.
+- **Bundled helper scripts:** All 6 Python 3 scripts in `skills/*/scripts/` are zero-dependency, read-only local file/string analyzers with bounded iteration depth and zero network calls.
 - **Dependency isolation:** The plugin imports strictly from scoped `@deepseek-ai/*` packages (`@deepseek-ai/cordis`, `@deepseek-ai/dsh-skill`, `@deepseek-ai/schemastery`), `yaml`, and Node built-ins.

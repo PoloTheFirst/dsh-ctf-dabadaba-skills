@@ -1,6 +1,6 @@
 # Skill Authoring Guidelines
 
-All skills in `dsh-ctf-skills` follow the open AAIF `agentskills.io` v1 specification and DeepSeek Harness (`@deepseek-ai/dsh`) fail-closed loader rules.
+All skills in `dsh-ctf-dabadaba-skills` follow the open AAIF `agentskills.io` v1 specification and DeepSeek Harness (`@deepseek-ai/dsh`) fail-closed loader rules.
 
 ## 1. Directory Layout (Strictly Flat)
 
@@ -26,19 +26,19 @@ license: MIT
 compatibility: python3 >= 3.10, tool-a, tool-b.
 metadata:
   category: misc
-  version: "1.0.0"
+  version: "1.2.0"
   upstream: "clean-room"
 ---
 ```
 
-- **`description`:** Third-person, action-led, `<=55` words (~100-token startup budget). State *what the skill does* and *when to use it* (plus negative scope if needed to stop over-triggering).
+- **`description`:** Third-person, action-led, `<=55` words (`<=400` chars, ~100-token startup budget). State *what the skill does* and *when to use it* (plus negative scope if needed to stop over-triggering).
 - **DSH Invocation Flags (`user-invocable`, `disable-model-invocation`):** Omit when using defaults (`true` / `false`). When intentionally overriding, emit **top-level strict YAML booleans** (`true`/`false`), never quoted strings or camelCase keys.
-- **`metadata.category`:** Must match one of the 12 schema categories in `src/index.ts`.
+- **`metadata.category`:** Must match one of the 22 schema categories in `src/index.ts`.
 
 ## 3. Body & Local-LLM Clarity Rules
 
-1. Target **100–220 lines** (never exceed 500 lines). Move long reference tables and command lists into `references/*.md`.
-2. Use numbered sequential steps, short decision tables, and explicit handoff boundaries so quantized or smaller local models follow the right tool path without thrashing.
+1. Target **40–220 lines** (never exceed 500 lines). Move long reference tables and command lists into `references/*.md`.
+2. Use numbered sequential steps, short decision tables, capability probes (`command -v`), and explicit handoff boundaries so quantized or smaller local models follow the right tool path without thrashing.
 3. Modern tooling only: Python 3 (`pycryptodome`, `sympy`, `gmpy2`, `z3`), Volatility 3 (`vol -f`), `ffuf`/`feroxbuster`, `tshark`, Foundry (`cast`/`forge`), `sigrok-cli`.
 4. Maintain strict defensive/analytical hygiene: zero functional exploit generators, web shells, C2/evasion code, private CTF flags, tokens, or hardcoded user paths.
 
@@ -51,5 +51,6 @@ metadata:
 
 ## 5. Versioning & Release Hygiene
 
-- Public surfaces (`package.json`, `README.md`, `CHANGELOG.md`, `skills/*/SKILL.md`, Git tags) use standard **SemVer** (`1.0.0` / `v1.0.0`).
-- Update `atelier.yaml` and run `pnpm run check` before opening a release PR.
+- Public surfaces (`package.json`, `README.md`, `skills/*/SKILL.md`, Git tags) use standard **SemVer** (`1.2.0` / `v1.2.0`).
+- Root `CHANGELOG.md` follows the single-current-release seven-section format, with earlier releases archived under `docs/history/`.
+- Update `atelier.yaml` and `version.txt`, and run `pnpm run check` before opening a release PR.

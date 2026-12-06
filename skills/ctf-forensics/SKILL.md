@@ -1,49 +1,46 @@
 ---
 name: ctf-forensics
-description: Investigates digital forensics, memory dumps, disk images, packet captures, and steganography artifacts using modern tools including Volatility 3, tshark, Sleuth Kit, binwalk, and exiftool. Use for DFIR, PCAP, file-carving, and stego CTF challenges.
+description: Investigates disk images, RAM dumps, Windows artifacts (Eric Zimmerman suite, Registry, EVTX, MFT), Linux/macOS logs, SQLite/ESE/MDB databases, documents (PDF/Office/email), Git repos, and 3D G-code using Volatility 3, MemProcFS, Sleuth Kit, Autopsy, Plaso, Chainsaw, Hayabusa, and qpdf.
 license: MIT
-compatibility: python3 >= 3.10, tshark, volatility3 (vol), sleuthkit (mmls/fls/icat), binwalk, exiftool, steghide, zsteg, stegseek.
+compatibility: python3 >= 3.10, volatility3 (vol), sleuthkit, sqlite3, qpdf, pdfdetach, binwalk, unblob, foremost, scalpel; optional MemProcFS, autopsy, photorec, ddrescue, chainsaw, hayabusa, zircolite, Eric Zimmerman tools, regipy, plaso, Timesketch, mac_apt, oletools, msoffcrypto-tool, mdb-tools.
 metadata:
   category: forensics
-  version: "1.1.0"
-  upstream: "ljagiello/ctf-skills & Cristallin2006/DSH-CTF-Mode (MIT, rewritten)"
+  version: "1.2.0"
+  upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Digital Forensics & DFIR
 
-Perform structured, reproducible forensic extraction across files, memory images, filesystems, packet captures, and steganographic media. Always work on read-only copies and preserve SHA-256 evidence hashes.
+Perform reproducible, read-only forensic investigation across filesystems, memory captures, Windows/Linux/macOS host artifacts, databases, documents, and niche formats. Route PCAPs to `ctf-network` and image/audio stego to `ctf-stego`.
 
-## Step 1 — Universal Artifact Triage
-
-Run the bundled Python 3 analyzer before invoking heavyweight tools:
+## Step 1 — Universal Artifact Intake
 
 ```bash
+sha256sum <target-file> && file -b <target-file>
 python3 scripts/artifact_triage.py <target-file>
+binwalk <target-file>
+unblob -e ./unblob_out <target-file> 2>/dev/null || true
 ```
 
-Check immediately:
-- Real magic header vs. file extension (`file -b <target>`).
-- Trailing bytes past format EOF markers (PNG `IEND`, JPEG `FFD9`, ZIP EOCD, PDF `%%EOF`).
-- Metadata tags (`exiftool <target>`) and embedded containers (`binwalk <target>`).
+Always work on read-only copies and preserve original SHA-256 digests (`dcfldd`/`dc3dd`/`ddrescue` for acquisition).
 
-## Step 2 — Route by Evidence Type
+## Step 2 — Route by Forensic Artifact Scenario
 
-1. **Network Captures (`.pcap`, `.pcapng`)** → Load [references/network-and-pcap.md](references/network-and-pcap.md)
-   - Protocol hierarchy (`tshark -r cap.pcapng -q -z io,phs`), conversations, exported HTTP/SMB/FTP objects, DNS/ICMP covert channels, USB HID keystroke decoding, and TLS keylog decryption (`-o tls.keylog_file:...`).
-2. **Memory & Disk Images (`.raw`, `.vmem`, `.dd`, `.img`, `.E01`)** → Load [references/disk-and-memory.md](references/disk-and-memory.md)
-   - Use **Volatility 3** (`vol -f dump.raw windows.info`, `windows.pslist`, `windows.cmdline`, `windows.filescan`, `linux.bash`)—never legacy Volatility 2 `vol.py`.
-   - Use The Sleuth Kit (`mmls`, `fls -r -p`, `icat`) on unmounted disk images to recover deleted files and NTFS ADS/MFT entries.
-3. **Steganography & Media (PNG, JPEG, BMP, WAV, PDF)** → Load [references/stego-and-media.md](references/stego-and-media.md)
-   - Check PNG chunk integrity/dimensions (`pngcheck -v`), LSB planes (`zsteg`), JPEG metadata/passphrase embedding (`steghide`/`stegseek`), and audio spectrograms (`sox`/`sonic-visualiser`).
+| Artifact Scenario | Core Tools | Reference Guide |
+| :--- | :--- | :--- |
+| Memory RAM dumps (`.raw`, `.vmem`, `.dmp`, `.lime`, `hiberfil`) | `Volatility 3` (`vol -f`), `MemProcFS`, `Rekall`, `bulk_extractor`, `YARA`, `strings` | [references/disk-and-memory.md](references/disk-and-memory.md) |
+| Disk images & carving (`.dd`, `.E01`, `.aff`, `.vmdk`, ext4/NTFS/FAT/HFS+/APFS/VSS/LUKS) | `Sleuth Kit`, `Autopsy`, `PhotoRec`/`TestDisk`, `foremost`/`scalpel`, `ddrescue`, `ewfmount`/`afflib`, `ntfsundelete`/`ext4magic`/`fatcat`/`apfs-fuse`/`libvshadow`, `dislocker`, `guestfish` | [references/disk-and-memory.md](references/disk-and-memory.md) |
+| Windows, Linux & macOS DFIR artifacts, timelines & databases (SQLite/ESE/MDB) | **Eric Zimmerman suite** (`MFTECmd`, `PECmd`, `LECmd`, `JLECmd`, `RBCmd`, `ShellBagsExplorer`, `AmcacheParser`, `AppCompatCacheParser`, `SRUMECmd`, `EvtxECmd`, `RECmd`, `KAPE`, `Timeline Explorer`), `Chainsaw`, `Hayabusa`, `Zircolite`/`Sigma`, `Sysinternals`, `Hindsight`, `mac_apt`/`APOLLO`, `plaso`/`Timesketch`, `Velociraptor`/`osquery`, `sqlite3 -readonly`, `mdb-tools`/`esedbexport` | [references/os-logs-and-databases.md](references/os-logs-and-databases.md) |
+| Documents (PDF, OOXML, OLE2, RTF, `.pst`/`.eml`), Git repos, 3D `.gcode`/`.stl` | `qpdf`, `pdfdetach`, `pdf-parser`, `peepdf`, `pdfcpu`, `Origami`, `mutool`, `oletools`, `XLMMacroDeobfuscator`, `pcodedmp`, `msoffcrypto-tool`, `readpst`, `git fsck`, `NCViewer`/`trimesh` | [references/documents-git-and-niche.md](references/documents-git-and-niche.md) |
 
-## Step 3 — Reproducible Evidence Rules
+## Step 3 — Reproducible Evidence Discipline
 
-- Record exact packet frame numbers, inode numbers, byte offsets, or PIDs for every recovered artifact.
-- If an extracted binary or archive needs code-level understanding, hand off cleanly to `ctf-reverse` or `ctf-malware`.
+- Record exact inode numbers, partition offsets, memory PIDs/symbol profiles, Event Record IDs, or PDF object numbers.
+- Correlate multiple independent timelines (MFT/USN, EVTX, Prefetch/Amcache/SRUM, browser SQLite + `-wal`/`-shm`, unified logs) before asserting root cause.
 
 ## References & Helpers
 
-- [references/network-and-pcap.md](references/network-and-pcap.md) — `tshark` triage, protocol object export, and USB/TLS workflows.
-- [references/disk-and-memory.md](references/disk-and-memory.md) — Volatility 3 plugins, Sleuth Kit commands, and Linux/Windows artifacts.
-- [references/stego-and-media.md](references/stego-and-media.md) — Image/audio/document steganography checks and modern flags.
-- [scripts/artifact_triage.py](scripts/artifact_triage.py) — Zero-dependency Python 3 magic, entropy, and trailer inspection script.
+- [references/disk-and-memory.md](references/disk-and-memory.md) — Volatility 3, `MemProcFS`, Sleuth Kit, filesystem undelete (`ntfsundelete`/`ext4magic`/`fatcat`/`apfs-fuse`/`libvshadow`), and E01/LUKS mounting.
+- [references/os-logs-and-databases.md](references/os-logs-and-databases.md) — Eric Zimmerman tools, `Chainsaw`/`Hayabusa`/`Zircolite`, Registry/Prefetch/SRUM, Linux/macOS (`mac_apt`/`APOLLO`), `Plaso`/`Timesketch`, and SQLite/MDB/ESE inspection.
+- [references/documents-git-and-niche.md](references/documents-git-and-niche.md) — `qpdf`/`peepdf`/`pdfcpu`/`Origami`, `oletools`/`XLMMacroDeobfuscator`/`pcodedmp`/`msoffcrypto-tool`, `.pst`/`.msg`, Git recovery, and 3D `.gcode`/`.stl`.
+- [scripts/artifact_triage.py](scripts/artifact_triage.py) — Zero-dependency Python 3 magic, entropy, and PNG/JPEG trailer inspector.

@@ -18,3 +18,9 @@
 - **Parity / LSB oracle:** Requires exact binary-search bounds using rational arithmetic (`fractions.Fraction`) to avoid integer rounding drift.
 - **PKCS#1 v1.5 padding oracle:** Confirm exact error distinction between bad padding, invalid UTF-8, and decryption failure before modeling intervals.
 - **External factoring lookup:** Check `factordb` or local `yafu`/`cado-nfs` only for moduli under ~300 bits where small factors or known primes are expected.
+
+## Extended Number Theory & Factoring Tooling (Atlas)
+
+- **Algebra systems:** `PARI/GP` (`gp -q`, fast `factor()`, `znlog()`, `qflll()`), **Magma** (online calculator for high-degree number fields, modular curves, and elliptic-curve/isogeny arithmetic), `rsatool` (reconstruct PEM keys from `p, q, e`).
+- **Factorization scaling:** `ecm` (GMP-ECM for medium prime factors ~20–60 digits) bridges trial division/Pollard rho and full GNFS (`cado-nfs` / `yafu` / `msieve`).
+- **Additional RSA checks:** ROCA fingerprint detection (weak Infineon key generation), Franklin-Reiter related-message attack, partial key exposure via Coppersmith, and parity/Bleichenbacher oracle diagnostics.

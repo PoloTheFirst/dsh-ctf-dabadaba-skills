@@ -1,6 +1,6 @@
-# DeepSeek Harness bundle patch for dsh-ctf-skills.
-# Mounts the bundled CTF skill provider on ctx.skills with all 12 categories enabled.
+# DeepSeek Harness bundle patch for dsh-ctf-dabadaba-skills.
+# Mounts the bundled CTF skill provider on ctx.skills with all 22 categories enabled.
 - insert:
-    - id: dsh-ctf-skills
-      name: dsh-ctf-skills
+    - id: dsh-ctf-dabadaba-skills
+      name: dsh-ctf-dabadaba-skills
       config: {}

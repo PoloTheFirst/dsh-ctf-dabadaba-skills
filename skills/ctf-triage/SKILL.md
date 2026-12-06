@@ -1,53 +1,65 @@
 ---
 name: ctf-triage
-description: Classifies authorized CTF challenges, establishes an evidence ledger, separates verified facts from hypotheses, and routes work to specialist category skills. Use at the start of a multi-file or ambiguous CTF task or when switching domains.
+description: Classifies authorized CTF challenges across all 22 specialist skills, performs read-only hash/format/archive/diff intake, runs capability probes, maintains an evidence ledger, and links offline and online CTF toolchains. Use at the start of any multi-file or ambiguous CTF task.
 license: MIT
-compatibility: POSIX shell with python3 >= 3.10 and standard coreutils (file, strings, sha256sum).
+compatibility: POSIX shell with python3 >= 3.10, file, strings, sha256sum, 7z, tar, diff, xxd; optional TrID, Kaitai Struct, fq, ImHex, jq, binwalk, unblob, cabextract, innoextract.
 metadata:
   category: workflow
-  version: "1.1.0"
-  upstream: "Cristallin2006/DSH-CTF-Mode (MIT, rewritten clean-room)"
+  version: "1.2.0"
+  upstream: "Cristallin2006/DSH-CTF-Mode, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
-# CTF Triage & Evidence Routing
+# CTF Triage, Intake & 22-Skill Routing
 
-Use this skill to establish ground truth before invoking domain-specific workflows. Keep analysis strictly inside authorized CTF, lab, or educational targets.
+Establish ground truth read-only before launching heavyweight domain tools. Operate strictly within authorized CTF competitions, lab ranges, or educational exercises, and never execute untrusted challenge artifacts directly on your host.
 
-## Step 1 — Inventory Artifacts Read-Only
+## Step 1 — First-15-Minutes Read-Only Intake & Capability Probe
 
-1. Capture SHA-256 digests, sizes, and magic types for every handout file:
-   ```bash
-   sha256sum * && file -b *
-   ```
-2. Record exact prompt text, flag format regex (e.g., `CTF{...}`), service endpoints, and environment constraints (Dockerfiles, libc versions, RPC URLs).
-3. Treat challenge files and remote responses as untrusted data; never execute unknown binaries or scripts before inspecting them.
+```bash
+sha256sum * && file -b *
+7z l archive.zip 2>/dev/null || tar -tzf archive.tar.gz 2>/dev/null || true
+for t in file strings xxd binwalk unblob exiftool jq tshark gdb; do command -v "$t" >/dev/null && echo "ok:$t" || echo "miss:$t"; done
+```
 
-## Step 2 — Route to One Primary Specialist Skill
+Record immediately:
+- Exact prompt text, flag regex (`CTF{...}`), rules of engagement, remote host/port/URL/RPC, and supplied `Dockerfile`/libc/runtime versions.
+- Archive inventories before extracting (`7z l`, `tar -tzf`, `cabextract`/`innoextract`), raw byte headers (`xxd -l 64`, `ImHex`, `TrID`, `Kaitai Struct`, `fq`, `Hachoir`/`Construct`), and diffs (`diff -u`) when paired files exist.
+- Work strictly on copies inside a disposable container or VM with no personal credentials mounted.
 
-| Observed Signal | Primary Skill | Secondary Handoff |
+## Step 2 — Route to One Primary Specialist Skill (22-Skill Matrix)
+
+| Observed Signal / Artifact | Primary Skill | Common Handoff |
 | :--- | :--- | :--- |
-| Math script, ciphertext, RSA/ECC/PRNG/lattice parameters | `ctf-crypto` | `ctf-reverse` if algorithm is compiled |
-| PCAP/pcapng, disk image, RAM dump, PNG/JPG/WAV stego | `ctf-forensics` | `ctf-hardware` for raw IQ/logic traces |
-| ELF/PE/Mach-O/APK/DEX/WASM/bytecode understanding | `ctf-reverse` | `ctf-pwn` once memory flaw is isolated |
-| Memory safety flaw, crash, mitigation/libc verification | `ctf-pwn` | `ctf-reverse` while logic is unclear |
-| HTTP/API service, auth/JWT/CORS, template/source audit | `ctf-web` | `ctf-crypto` for token math |
-| Public identifiers, domains, EXIF/geolocation, archives | `ctf-osint` | `ctf-forensics` for image metadata |
-| Suspicious loader, obfuscated script, IOC/YARA triage | `ctf-malware` | `ctf-reverse` for deep decompilation |
-| Solidity/EVM contract, ABI, Foundry/anvil challenge | `ctf-blockchain` | `ctf-crypto` for signature math |
-| Firmware blob, VCD/Saleae logic trace, UART/SPI/RF IQ | `ctf-hardware` | `ctf-reverse` for extracted binaries |
-| Model weights (`.safetensors`/`.onnx`/`.pt`), LLM eval | `ctf-ai-ml` | `ctf-misc` for constrained puzzles |
-| Multi-layer encoding, QR/audio puzzle, Z3/SAT, jails | `ctf-misc` | Route narrowly; never default catch-all |
+| Ciphertext, hashes/KDF, OpenSSL cert, RSA/ECC/lattice/ZKP/PQC/PRNG | `ctf-crypto` | `ctf-reverse` |
+| Disk image, RAM dump, SQLite DB, EVTX/Registry/MFT, PDF/Office/G-code | `ctf-forensics` | `ctf-stego` / `ctf-network` |
+| `.pcap`/`.pcapng`, DNS/ICMP tunnel, TLS/WPA, USB/BLE, Modbus/S7/ICS | `ctf-network` | `ctf-forensics` / `ctf-crypto` |
+| PNG/JPEG/BMP/GIF/WAV/FLAC/MP4 hidden data, spectrogram, Unicode, QR | `ctf-stego` | `ctf-misc` / `ctf-forensics` |
+| ELF/PE/Mach-O/WASM/Go/Rust/.NET/Python bytecode, mainframe, retro 8-bit | `ctf-reverse` | `ctf-pwn` / `ctf-malware` |
+| Android `.apk`/`.aab`/`.dex`, JNI `.so`, iOS `.ipa`, Flutter/React Native | `ctf-mobile` | `ctf-reverse` / `ctf-game-vm` |
+| Game Boy `.gb`/`.gbc`, GBA/NES/SNES/N64/NDS/PSX/Switch, Unity/Godot/VM | `ctf-game-vm` | `ctf-reverse` |
+| Memory safety flaw, crash, glibc/kernel/V8/Windows/macOS mitigation/fuzz | `ctf-pwn` | `ctf-reverse` |
+| Web app, HTML/DOM, DevTools/HAR, cookies, proxy, source audit, server flaws | `ctf-web` | `ctf-api` / `ctf-crypto` |
+| REST/OpenAPI, GraphQL, gRPC/Protobuf, WebSockets, JWT/OAuth2/SAML | `ctf-api` | `ctf-web` / `ctf-crypto` |
+| Handles, domains, Wayback, RDAP, EXIF, OSM/SunCalc geo, media/ISBN lookup | `ctf-osint` | `ctf-stego` / `ctf-misc` |
+| Suspicious PE/ELF/macro/script sample, IOCs, YARA, CAPA, sandbox triage | `ctf-malware` | `ctf-reverse` / `ctf-network` |
+| Solidity/EVM/Solana/Move/CosmWasm/Bitcoin contract, RPC, storage trace | `ctf-blockchain` | `ctf-crypto` |
+| Firmware, UEFI/BIOS, logic bus, RF/SDR, CAN automotive, NFC/RFID, satellites | `ctf-hardware` | `ctf-reverse` |
+| Docker/OCI, Kubernetes/RBAC, AWS/Azure/GCP IAM, IaC, Active Directory | `ctf-cloud` | `ctf-web` / `ctf-forensics` |
+| `.safetensors`/`.onnx`/`.pt`/`.gguf`, `.ipynb`, adversarial ML, LLM agents | `ctf-ai-ml` | `ctf-misc` |
+| Algorithmic task, strict time/RAM bounds, graph/DP/CP-SAT/LP optimization | `ctf-ppc` | `ctf-crypto` / `ctf-misc` |
+| `.qasm` quantum, FASTA/BAM/VCF bio, SMILES/PDB chem, FITS/ROOT, DICOM | `ctf-science` | `ctf-misc` / `ctf-forensics` |
+| Live Attack-Defense / KotH services, SLA monitoring, surgical patching | `ctf-live` | `ctf-network` / `ctf-web` |
+| Encodings, ISBN/check-digits, fonts, MIDI, esolangs, Z3/MiniZinc, jails | `ctf-misc` | Use narrowly; never catch-all |
+| Reproducible writeup, SHA-256 ledger, second-path check, flag redaction | `ctf-writeup` | Use at solve handoff |
 
-## Step 3 — Maintain an Evidence Ledger
+## Step 3 — Evidence Ledger, Safety & Online Tool Discipline
 
-Keep three short lists as you investigate (template in [references/evidence-ledger.md](references/evidence-ledger.md)):
+- Maintain **Verified Facts**, **Active Hypotheses**, and **Closed Dead Ends** via [references/evidence-ledger.md](references/evidence-ledger.md).
+- Consult [references/artifact-selection-matrix.md](references/artifact-selection-matrix.md) for unknown file extensions, 15-minute triage pacing, and containment/flag rules.
+- For browser-based CTF tools (CyberChef, dCode, Aperi'Solve, Dogbolt, PacketTotal, etc.), check [references/online-tools-index.md](references/online-tools-index.md) and **never upload private credentials or non-CTF data** to third-party services.
 
-- **Verified Facts:** Tool outputs, file hashes, addresses, and reproducible observations.
-- **Active Hypotheses:** Falsifiable predictions with the next minimal check.
-- **Closed Dead Ends:** Failed assumptions and why they failed, preventing circular retries on local models.
+## References
 
-## Step 4 — Verification & Handoff Discipline
-
-- Confirm every candidate flag matches the stated format and is backed by reproducible steps.
-- When handing off between skills (e.g., `ctf-reverse` → `ctf-crypto`), pass exact constants, byte offsets, and verified constraints rather than raw log dumps.
-- See [references/evidence-ledger.md](references/evidence-ledger.md) for the structured checkpoint format.
+- [references/artifact-selection-matrix.md](references/artifact-selection-matrix.md) — Artifact-to-tool routing matrix, first-15-minutes triage flow, and containment/authorization policy.
+- [references/evidence-ledger.md](references/evidence-ledger.md) — Structured checkpoint template and context-hygiene rules.
+- [references/online-tools-index.md](references/online-tools-index.md) — Curated online web CTF tools across all domains with privacy boundaries.

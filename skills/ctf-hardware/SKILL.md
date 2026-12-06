@@ -1,40 +1,42 @@
 ---
 name: ctf-hardware
-description: Analyzes embedded firmware blobs, logic-analyzer bus captures (UART, SPI, I2C, CAN, VCD/Saleae), and RF/SDR IQ waveforms using binwalk, sigrok-cli, inspectrum, and Python DSP tools. Use for hardware, IoT, or signal CTF challenges.
+description: Analyzes embedded/UEFI firmware, logic buses (UART/SPI/I2C/JTAG), automotive CAN/UDS, RF/SDR IQ waveforms, satellite telemetry, NFC/RFID/smart-card dumps, Verilog/FPGA circuits, and side-channel traces using unblob, binwalk, UEFITool, chipsec, sigrok-cli, URH, GnuRadio, SavvyCAN, Proxmark3, SatDump, iverilog, and ChipWhisperer.
 license: MIT
-compatibility: python3 >= 3.10 with numpy/scipy, binwalk, unsquashfs, sigrok-cli; optional inspectrum, urh, sox, qemu-user.
+compatibility: python3 >= 3.10 (numpy, scipy), binwalk, unblob, unsquashfs, sigrok-cli; optional UEFITool, chipsec, pulseview, ubi_reader, jefferson, EMBA, inspectrum, urh, gnuradio, rtl_433, SatDump, gpredict, can-utils, SavvyCAN, iverilog, verilator, gtkwave, yosys, nextpnr, proxmark3, libnfc, openocd, esptool, flashrom, qemu-user.
 metadata:
   category: hardware
-  version: "1.1.0"
-  upstream: "clean-room (split from ctf-misc/ctf-forensics + 2026 CTF benchmark)"
+  version: "1.2.0"
+  upstream: "clean-room (awesome-ctf, Kali Everything & CTF Tooling Atlas)"
 ---
 
-# CTF Hardware, Firmware & RF/SDR Analysis
+# CTF Hardware, Firmware, UEFI, RF/SDR, Automotive, RFID & FPGA Analysis
 
-Decode physical-layer captures, bus protocol traces, and embedded firmware dumps reproducibly with modern CLI tools.
+Decode embedded/UEFI firmware, digital logic bus captures, automotive CAN logs, RF/SDR IQ & satellite telemetry, NFC/smart-card dumps, Verilog/FPGA circuits, and side-channel traces reproducibly. Never transmit RF, RFID, or live CAN frames outside a shielded/isolated lab.
 
-## Step 1 — Classify the Hardware Artifact
+## Step 1 — Classify the Hardware / Signal Artifact
 
 | File / Format | Domain | First Diagnostic Command |
 | :--- | :--- | :--- |
-| `.bin`, `.img`, `.rom`, `.fw` | Embedded firmware | `binwalk <file>` and `file -b <file>` |
-| `.vcd`, `.sr`, `.sal`, `.csv` | Logic-analyzer bus trace | `sigrok-cli -i <file> --show` or header inspection |
-| `.iq`, `.cu8`, `.cs8`, `.cf32`, `.raw` | RF / SDR IQ capture | Check sample rate, complex dtype (`uint8`/`int8`/`float32`), spectrogram |
-| `.npy`, `.trs`, `.h5` | Power / EM side-channel trace | Inspect shape (`N_traces x N_samples`) and plaintext/ciphertext arrays |
+| `.bin`, `.img`, `.rom`, `.fw`, `.fd`/`.cap` | Embedded & UEFI/BIOS firmware | `unblob -e ./out <file>`, `binwalk <file>`, or `UEFITool` / `UEFIExtract` |
+| `.vcd`, `.sr`, `.sal`, `.csv`, `.log` | Logic analyzer / CAN bus | `sigrok-cli -i <file> --show` or `candump` / `SavvyCAN` |
+| `.iq`, `.cu8`, `.cs8`, `.cf32`, `.tle` | RF / SDR IQ & satellite passes | Inspect dtype/sample rate (`inspectrum`/`URH`/`SatDump`/`Skyfield`) |
+| `.v`, `.sv`, `.vhd`, `.circ`, `.spice` | Verilog / FPGA / digital circuit | `iverilog`, `verilator`, `gtkwave`, `yosys`, `Logisim`/`Digital`, `ngspice` |
+| `.eml`, `.mfd`, `.nfc`, `.npy`, `.trs` | NFC/RFID/smart card or power trace | `proxmark3` / `libnfc` / `Cardpeek` or Python `numpy`/`scipy` CPA/SPA |
 
-## Step 2 — Run Protocol or Firmware Track
+## Step 2 — Route by Hardware Competition Scenario
 
-Load [references/firmware-bus-and-rf.md](references/firmware-bus-and-rf.md):
+| Scenario | Tool Stack | Reference Guide |
+| :--- | :--- | :--- |
+| Embedded & UEFI/BIOS firmware, flash dumps, JTAG/SWD/UART & emulation | `unblob`, `binwalk`, `firmware-mod-kit`, `unsquashfs`/`jefferson`/`ubi_reader`, `UEFITool`/`UEFIExtract`/`chipsec`/`ME_Cleaner`/`ifdtool`/`EDK2`/`coreboot`, `EMBA`/`FACT`/`FirmAE`, `QEMU`, `OpenOCD`/`J-Link`/`ST-Link`/`Black Magic Probe`/`Bus Pirate`/`GreatFET`, `flashrom`/`esptool`/`avrdude` | [references/firmware-bus-and-rf.md](references/firmware-bus-and-rf.md) |
+| Logic buses, automotive CAN/UDS, RF/SDR & satellite telemetry | `sigrok-cli`/`PulseView`/`Saleae`, `can-utils`/`SocketCAN`/`python-can`/`udsoncan`/`SavvyCAN`/`Caring Caribou`, `inspectrum`/`URH`/`GnuRadio`/`GQRX`/`SDR++`/`rtl_433`, `SatDump`/`gpredict`/`gnss-sdr`/`Skyfield`/`SGP4` | [references/firmware-bus-and-rf.md](references/firmware-bus-and-rf.md) |
+| Verilog/VHDL/FPGA, digital logic, NFC/RFID/EMV smart cards & side-channel CPA/SPA | `iverilog`/`verilator`/`gtkwave`/`yosys`/`nextpnr`/`LiteX`/`Vivado`/`Quartus`, `Logisim`/`Digital`, `ngspice`, `Proxmark3`/`Flipper Zero`/`ChameleonMini`/`ACR122U`/`libnfc`/`nfcpy`/`mfoc`/`GlobalPlatformPro`/`Cardpeek`/`pyemv`/`SIMtrace`, `ChipWhisperer` | [references/hdl-nfc-and-sidechannel.md](references/hdl-nfc-and-sidechannel.md) |
 
-1. **Firmware Extraction:** Scan partitions with `binwalk`, extract SquashFS (`unsquashfs`), UBIFS (`ubireader_extract_files`), JFFS2 (`jefferson`), or CPIO archives into an isolated folder, then inspect `/etc/shadow`, init scripts, and custom binaries (hand off ELF/MIPS/ARM binaries to `ctf-reverse`).
-2. **Digital Bus Decoding (`sigrok-cli`):** Decode UART (baud rate, 8N1, bit order), SPI (CPOL/CPHA, CS polarity, MOSI/MISO), I2C (SDA/SCL, 7-bit addresses), and CAN frames deterministically via `sigrok-cli -P`.
-3. **RF / SDR Demodulation:** Verify modulation scheme visually (`inspectrum` / `urh` or Python FFT/waterfall): OOK/ASK (envelope magnitude `np.abs(iq)`), FSK (instantaneous phase difference `np.angle(iq[1:] * np.conj(iq[:-1]))`), or BPSK/QPSK.
-4. **Side-Channel Analysis:** For SPA/CPA/DPA traces, verify trace alignment first, inspect peak correlation against Hamming-weight leakage models (`scipy.stats.pearsonr`), and validate recovered keys against known plaintext/ciphertext pairs.
+## Step 3 — Verification & Physical Safety Rules
 
-## Step 3 — Verification Rules
-
-- Record exact sample rates, baud rates, clock polarities, and byte endianness so decoding scripts are 100% repeatable.
+- Record exact sample rate, IQ dtype, baud rate, SPI `CPOL`/`CPHA`, bit order, and flash layout; keep original flash dumps read-only before patching.
+- Check voltage levels before probing hardware and never radiate RF or inject CAN frames on live equipment. Hand off extracted MIPS/ARM/RISC-V ELFs to `ctf-reverse`.
 
 ## References
 
-- [references/firmware-bus-and-rf.md](references/firmware-bus-and-rf.md) — `binwalk`, `sigrok-cli` decoders, and Python IQ demodulation reference.
+- [references/firmware-bus-and-rf.md](references/firmware-bus-and-rf.md) — Embedded & UEFI firmware, JTAG/UART/SPI/I2C, automotive CAN/UDS, RF/SDR IQ, and satellite telemetry workflows.
+- [references/hdl-nfc-and-sidechannel.md](references/hdl-nfc-and-sidechannel.md) — Verilog/FPGA (`iverilog`/`yosys`/`nextpnr`/`LiteX`), `Logisim`/`Digital`, NFC/RFID/EMV smart cards, and SPA/CPA power-trace math.

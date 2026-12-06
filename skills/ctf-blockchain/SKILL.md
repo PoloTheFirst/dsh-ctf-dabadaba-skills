@@ -1,49 +1,44 @@
 ---
 name: ctf-blockchain
-description: Audits EVM and Solidity smart contract CTF challenges using Foundry (cast, forge, anvil), Slither, and Halmos to inspect storage slots, ABI invariants, access controls, and accounting bugs. Use for Web3 or smart contract CTF tasks.
+description: Audits EVM/Solidity/Vyper, Solana, Move, CosmWasm, NEAR, Substrate, TON, Cairo, and Bitcoin CTF challenges using Foundry, Hardhat, Slither, Aderyn, Halmos, Echidna, hevm, Heimdall-rs, solana-cli, Anchor, Bankrun, bitcoin-cli, and Dedaub/Tenderly/mempool.space.
 license: MIT
-compatibility: foundry (forge, cast, anvil), python3 >= 3.10; optional slither and halmos.
+compatibility: foundry (forge, cast, anvil, chisel), python3 >= 3.10; optional hardhat, solc, vyper, slither, aderyn, mythril, halmos, echidna, medusa, hevm, heimdall, web3.py, solana-cli, anchor, sui, aptos, starkli, bitcoin-cli, bitcoinlib.
 metadata:
   category: blockchain
-  version: "1.1.0"
-  upstream: "clean-room (2026 CTF benchmark)"
+  version: "1.2.0"
+  upstream: "clean-room (awesome-ctf, 2026 Web3 CTF benchmark & CTF Tooling Atlas)"
 ---
 
 # CTF Blockchain & Smart Contract Analysis
 
-Audit EVM smart contracts, local Anvil/Foundry forks, ABI interfaces, and on-chain storage state cleanly and deterministically.
+Audit EVM smart contracts, unverified bytecode, local Anvil/Hardhat forks, and multi-chain targets (Solana, Move, CosmWasm, NEAR, Substrate, TON, Cairo, Bitcoin) deterministically in authorized CTF environments.
 
-## Step 1 — Contract & Chain Intake
-
-1. Inspect Solidity compiler version (`pragma solidity`), imported libraries, deployment script (`Setup.sol`), and win predicate (`isSolved()`).
-2. Read live state cleanly on the authorized challenge RPC with Foundry `cast`:
-   ```bash
-   cast chain-id --rpc-url "$RPC_URL"
-   cast call <setup-addr> "isSolved()(bool)" --rpc-url "$RPC_URL"
-   cast storage <contract-addr> 0 --rpc-url "$RPC_URL"
-   forge inspect <ContractName> storageLayout
-   ```
-
-## Step 2 — Static & Invariant Audit
-
-Load [references/evm-audit-and-storage.md](references/evm-audit-and-storage.md) and run static analysis before simulating transactions:
+## Step 1 — Contract, Bytecode & Chain Intake
 
 ```bash
-slither . --exclude-dependencies
-forge test -vvv
+cast chain-id --rpc-url "$RPC_URL"
+cast call <setup-addr> "isSolved()(bool)" --rpc-url "$RPC_URL"
+cast storage <contract-addr> 0 --rpc-url "$RPC_URL"
+forge inspect <ContractName> storageLayout
 ```
 
-Audit the highest-yield smart contract flaw classes:
-- **Access Control & Initialization:** Missing `onlyOwner` / role checks, uninitialized proxy `initialize()`, `tx.origin` authentication confusion, or unchecked `delegatecall` context.
-- **State Ordering & Reentrancy:** External calls before state updates (violating Checks-Effects-Interactions), cross-function or read-only reentrancy.
-- **Accounting, Precision & Oracles:** Rounding truncation (division before multiplication), ERC-4626 share inflation / first-depositor edge cases, spot-price AMM oracle reliance, unchecked ERC-20 return values or fee-on-transfer tokens.
-- **Storage & Cryptography:** Proxy storage-slot collisions, `abi.encodePacked` hash collisions, missing nonce/chainId replay protection (EIP-712), and weak on-chain randomness (`block.timestamp`/`blockhash`).
+- **Unverified bytecode:** Fetch runtime code with `cast code <addr> --rpc-url "$RPC_URL"` and decompile locally via **`heimdall decompile`** (`heimdall-rs`) or inspect via **Dedaub** and **OpenChain / 4byte**.
+- **Compiler & fork parity:** Pin exact `solc`/`vyper` versions, optimizer runs, and EVM hardfork before tracing reverts.
 
-## Step 3 — Local Fork Verification & Mitigation
+## Step 2 — Route by Web3 Competition Scenario
 
-- Always reproduce and verify state transitions on a local `anvil --fork-url "$RPC_URL"` instance before sending any transaction to the challenge endpoint.
-- Summarize the broken invariant alongside the canonical Solidity fix (`ReentrancyGuard`, CEI ordering, OpenZeppelin `Ownable`/`SafeERC20`, TWAP oracle, EIP-712 domain separator).
+| Scenario | Local & Online Tools | Reference Guide |
+| :--- | :--- | :--- |
+| EVM storage layout, ABI decoding, local forks, static/symbolic/property auditing | `Foundry` (`forge`/`cast`/`anvil`/`chisel`), `Hardhat`/`Truffle`/`Ganache`/`Brownie`/`Ape`, `solc`/`vyper`, `Slither`, `Aderyn`, `4naly3er`, `Halmos`, `hevm`, `Echidna`, `Medusa`, `Mythril`, `Oyente`/`Securify`, **Remix IDE** | [references/evm-audit-and-storage.md](references/evm-audit-and-storage.md) |
+| Unverified bytecode, tx traces, DeFi/AMM/ERC-4626/proxy/EIP-712/bridge/ZK audits | `heimdall-rs`, `cast run --trace`, **Dedaub**, **Tenderly**, **Phalcon**, **OpenChain**, `web3.py`/`ethers.js`/`viem`, **SWC Registry**, **Solodit** | [references/defi-bytecode-and-multichain.md](references/defi-bytecode-and-multichain.md) |
+| Non-EVM & Bitcoin: Solana, Move, CosmWasm, NEAR, Substrate, TON, Cairo, zkSync, BTC | `solana-cli`/`Anchor`/`Bankrun`, `aptos`/`sui`/`Move Prover`, `cosmwasm`, `near-cli`, `substrate`, `toncli`, `scarb`/`starkli`, `zksync-cli`, `bitcoin-cli`/`Electrum`/`bitcoinlib`, **mempool.space**/**OXT** | [references/defi-bytecode-and-multichain.md](references/defi-bytecode-and-multichain.md) |
+
+## Step 3 — Fork-First Verification & Mitigation
+
+- Validate every state transition on a local `anvil --fork-url "$RPC_URL"` fork via `forge test -vvv` before interacting with the live challenge RPC.
+- Document the exact broken invariant and canonical fix (`ReentrancyGuard`, CEI ordering, `SafeERC20`, TWAP oracles, EIP-712 domain separation, OpenZeppelin UUPS storage gaps, Solana signer/owner/PDA checks).
 
 ## References
 
-- [references/evm-audit-and-storage.md](references/evm-audit-and-storage.md) — EVM storage-slot calculations, `cast`/`forge` inspection commands, and invariant checklists.
+- [references/evm-audit-and-storage.md](references/evm-audit-and-storage.md) — EVM storage math, Foundry/Hardhat commands, and `Slither`/`Halmos`/`hevm`/`Echidna` invariant checks.
+- [references/defi-bytecode-and-multichain.md](references/defi-bytecode-and-multichain.md) — `heimdall-rs`/Dedaub bytecode reversing, DeFi bug taxonomy, and Solana/Move/CosmWasm/Cairo/Bitcoin audit checklists.

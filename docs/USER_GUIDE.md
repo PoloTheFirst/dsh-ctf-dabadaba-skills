@@ -1,6 +1,6 @@
 # User Guide
 
-Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-skills` (`v1.1.0`).
+Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.2.0`).
 
 ---
 
@@ -15,7 +15,7 @@ Complete installation, prerequisite setup, configuration, verification, and trou
 
 ### Optional Domain CTF Tooling
 
-The 4 bundled helper scripts use Python 3 standard library only. Install domain CLI tools as needed for your active CTF categories:
+The 6 bundled helper scripts (`crypto_triage.py`, `artifact_triage.py`, `binary_triage.py`, `decode_chain.py`, `pcap_triage.py`, `jwt_inspect.py`) use Python 3 standard library only. Install domain CLI tools as needed for your active CTF categories (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md) for the complete 400+ tool list and base-image smoke test):
 
 #### Arch Linux / CachyOS
 
@@ -51,13 +51,13 @@ For `ctf-blockchain`, install Foundry via `foundryup` (`forge`, `cast`, `anvil`)
 
 ```bash
 # Recommended: prebuilt GitHub Release tarball (zero build approval needed)
-dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-skills/releases/download/v1.1.0/dsh-ctf-skills-1.1.0.tgz
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.2.0/dsh-ctf-dabadaba-skills-1.2.0.tgz
 
 # Or directly from GitHub main branch
-dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-skills#main
+dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-dabadaba-skills#main
 ```
 
-*(In **DSH Desktop** or `dsh web` with `dshmarket` installed, open **Plugins → Plugin Market** and install `PoloTheFirst/dsh-ctf-skills` in one click; or use **Plugins → Add plugin** with the tarball URL or `github:PoloTheFirst/dsh-ctf-skills#main`.)*
+*(In **DSH Desktop** or `dsh web` with `dshmarket` installed, open **Plugins → Plugin Market** and install `PoloTheFirst/dsh-ctf-dabadaba-skills` in one click; or use **Plugins → Add plugin** with the tarball URL or `github:PoloTheFirst/dsh-ctf-dabadaba-skills#main`.)*
 
 ### Option B — Non-Persistent `--patch` Overlay
 
@@ -65,12 +65,13 @@ Create `local-ctf.patch.yml` pointing at a local clone:
 
 ```yaml
 - insert:
-    - id: dsh-ctf-skills
-      name: /absolute/path/to/dsh-ctf-skills/lib/index.js
+    - id: dsh-ctf-dabadaba-skills
+      name: /absolute/path/to/dsh-ctf-dabadaba-skills/lib/index.js
       config:
         categories:
           blockchain: true
           hardware: true
+          science: true
 ```
 
 Launch or inspect with:
@@ -92,23 +93,33 @@ cp -r skills/* ~/.dsh/skills/
 In your profile's `cordis.patch.yml` (remember DSH replaces the `config` block rather than deep-merging partial keys):
 
 ```yaml
-- id: dsh-ctf-skills
-  name: dsh-ctf-skills
+- id: dsh-ctf-dabadaba-skills
+  name: dsh-ctf-dabadaba-skills
   config:
-    providerName: dsh-ctf-skills
+    providerName: dsh-ctf-dabadaba-skills
     categories:
       ai-ml: true
+      api: true
       blockchain: true
+      cloud: true
       crypto: true
       forensics: true
+      game-vm: true
       hardware: true
+      live: true
       malware: true
       misc: true
+      mobile: true
+      network: true
       osint: true
+      ppc: true
       pwn: true
       reverse: true
+      science: true
+      stego: true
       web: true
       workflow: true
+      writeup: true
     disabledSkills:
       - ctf-osint
     overrides:
@@ -119,9 +130,9 @@ In your profile's `cordis.patch.yml` (remember DSH replaces the `config` block r
 
 | Field | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `providerName` | `string` | `"dsh-ctf-skills"` | Unique provider label in `ctx.skills`. |
+| `providerName` | `string` | `"dsh-ctf-dabadaba-skills"` | Unique provider label in `ctx.skills`. |
 | `skillsDir` | `string` | `""` | Optional absolute path overriding the packaged `skills/` root. |
-| `categories` | `object` | All `true` | Enable or disable any of the 12 skill categories. |
+| `categories` | `object` | All `true` | Enable or disable any of the 22 skill categories. |
 | `disabledSkills` | `string[]` | `[]` | Exact kebab-case skill names to omit from registration. |
 | `overrides` | `Record<string, object>` | `{}` | Override `description`, `modelInvocable`, or `userInvocable` per skill. |
 
@@ -131,11 +142,11 @@ In your profile's `cordis.patch.yml` (remember DSH replaces the `config` block r
 
 1. **Confirm plugin wiring:**
    ```bash
-   dsh --profile web --dump-config | grep -A 5 "dsh-ctf-skills"
+   dsh --profile web --dump-config | grep -A 5 "dsh-ctf-dabadaba-skills"
    ```
 2. **Automatic vs. Explicit Invocation:**
-   - **Automatic:** Ask a domain question (e.g., *"Inspect this PCAP and memory dump"*); DSH matches startup descriptions and loads `ctf-forensics` on demand.
-   - **Explicit Slash Command:** Type `/ctf-crypto`, `/ctf-reverse`, `/ctf-triage`, etc., directly in the DSH prompt to inject that skill immediately.
+   - **Automatic:** Ask a domain question (e.g., *"Inspect this PCAP and memory dump"*); DSH matches startup descriptions and loads `ctf-network` / `ctf-forensics` on demand.
+   - **Explicit Slash Command:** Type `/ctf-crypto`, `/ctf-reverse`, `/ctf-triage`, `/ctf-ppc`, `/ctf-science`, `/ctf-live`, `/ctf-writeup`, etc., directly in the DSH prompt to inject that skill immediately.
    - **Local Overrides:** Placing a custom `SKILL.md` in `<project>/.dsh/skills/ctf-web/SKILL.md` (rank `100`) automatically overrides the bundled plugin version (rank `600`).
 
 ---

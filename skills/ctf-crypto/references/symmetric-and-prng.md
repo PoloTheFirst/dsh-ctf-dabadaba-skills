@@ -18,3 +18,9 @@
 - **LCG (`x_{i+1} = (a*x_i + c) mod m`):** Compute `t_i = x_{i+1} - x_i`; `m` divides `gcd(t_{i+2}*t_i - t_{i+1}^2)` across consecutive outputs.
 - **MT19937 (Python `random`):** 624 consecutive 32-bit outputs completely determine internal state via invertible tempering steps.
 - **Xorshift / LFSR:** Linear over `GF(2)`; recover recurrence polynomial with Berlekamp-Massey (`sagemath`).
+
+## CRC, Statistical PRNG & SAT/SMT Modeling (Atlas)
+
+- **CRC parameter recovery & forgery:** `reveng` (`reveng -w 32 -s ...` recovers unknown CRC polynomial/init/xorout from sample pairs) and `pycrc` for verifying custom CRC widths.
+- **Randomness & state analysis:** `Dieharder` and `PractRand` detect weak statistical randomness; `mt19937predictor` / `randcrack` clone MT19937 state after 624 32-bit outputs; Berlekamp-Massey recovers shortest LFSR feedback polynomials over GF(2) or GF(p).
+- **SAT / CP / ASP solvers for custom ciphers:** Alongside `z3-solver`, use `PySAT` (`CaDiCaL`, `kissat`, `CryptoMiniSat` for native XOR clauses), `MiniZinc` (`Gecode`/`Chuffed`), or `clingo` when custom toy ciphers or round equations reduce to CNF/CP constraints.

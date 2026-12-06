@@ -1,10 +1,10 @@
 # Third-Party Notices & Upstream Attribution
 
-`dsh-ctf-skills` is licensed under the **MIT License** ([LICENSE](LICENSE)). All skills were audited, refactored, modernized, and rewritten to comply with AAIF `agentskills.io` and DeepSeek Harness (`@deepseek-ai/dsh`) contracts.
+`dsh-ctf-dabadaba-skills` is licensed under the **MIT License** ([LICENSE](LICENSE)). All skills were audited, refactored, modernized, and rewritten to comply with AAIF `agentskills.io` and DeepSeek Harness (`@deepseek-ai/dsh`) contracts.
 
 ## Upstream Skill & Design Sources
 
-| Upstream Project | Author / Maintainer | License | Relationship to `dsh-ctf-skills` |
+| Upstream Project | Author / Maintainer | License | Relationship to `dsh-ctf-dabadaba-skills` |
 | :--- | :--- | :--- | :--- |
 | [ljagiello/ctf-skills](https://github.com/ljagiello/ctf-skills) | Lukasz Jagiello | MIT | Audited baseline for `ctf-ai-ml`, `ctf-crypto`, `ctf-forensics`, `ctf-malware`, `ctf-misc`, `ctf-osint`, `ctf-pwn`, `ctf-reverse`, and `ctf-web`. Rewritten for DSH flags, `<250`-line budgets, `references/` disclosure, and 2026 tooling. |
 | [Cristallin2006/DSH-CTF-Mode](https://github.com/Cristallin2006/DSH-CTF-Mode) | Cristallin2006 (with portions from zhaoxuya520/reverse-skill) | MIT | Conceptual methodology reference for evidence-ledger triage (`ctf-triage`), PCAP/RE checklists, and DSH skill integration. Proprietary runtime hooks and vendored engines were excluded. |

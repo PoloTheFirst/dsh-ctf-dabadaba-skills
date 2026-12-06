@@ -23,3 +23,9 @@
 
 - Declare integer/bitvector domains explicitly (`0 <= x < N`) so the solver stays fast.
 - For interactive game-theory servers, verify winning states mathematically on small board sizes before generalizing.
+
+## Extended Esolangs, Constraint Solvers & Sandbox Boundary Audits (Atlas)
+
+- **Esolangs & code-golf languages:** Identify syntax via **esolangs.org** and test safely in **tio.run** (`cfunge` Befunge, `npiet` Piet, `Brainfuck`/`Ook`, `Whitespace`, `Malbolge`, `Shakespeare`, `Chef`, `INTERCAL`, `GolfScript`, `Jelly`, `05AB1E`, `APL`, `J`, `K`).
+- **Additional constraint & logic solvers:** `MiniZinc` (`Gecode`/`Chuffed`), `PySAT` (`CaDiCaL`/`kissat`/`CryptoMiniSat`), `Prolog` / `clingo` (ASP), `PuLP` / `cvxpy` (LP/MIP/convex), and `python-constraint`. Prefer modeling constraints over manual backtracking.
+- **Restricted-environment architecture review:** Inspect allowed builtins, `seccomp-tools` filters, capabilities (`capsh --print`), mounts, inherited file descriptors (`/proc/self/fd`), and architectural reference catalogs (**GTFOBins**, **LOLBAS**) to identify policy gaps in authorized CTF sandbox puzzles.
