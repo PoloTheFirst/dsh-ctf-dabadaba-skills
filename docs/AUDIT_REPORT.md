@@ -1,0 +1,104 @@
+# Audit Report & Curation Matrix (`dsh-ctf-skills`)
+
+**Release:** `1.0.0`  
+**Audit Date:** 2026-12-06  
+**Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `0.2.2-rc.5`), AAIF `agentskills.io` v1  
+**License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
+
+---
+
+## 1. Local Raw Inventory Summary (Read-Only Raw CTF Skills Archive)
+
+The read-only archive contained **26 `SKILL.md` directories** from two distinct MIT-licensed upstream collections:
+
+1. **Top-level 9 skills (`ljagiello/ctf-skills`, MIT):** `ctf-ai-ml`, `ctf-crypto`, `ctf-forensics`, `ctf-malware`, `ctf-misc`, `ctf-osint`, `ctf-pwn`, `ctf-reverse`, `ctf-web`.
+2. **Nested repository (`Cristallin2006/DSH-CTF-Mode`, MIT, 17 skills):** `analysis-memory`, `analysis-orchestration`, `analysis-session`, `android-re`, `ctf-attack-chain`, `ctf-crypto`, `ctf-misc`, `ctf-mode`, `ctf-web`, `ghidra-core`, `ghidra-static`, `pwn-exploit`, `re-dynamic`, `re-triage`, `re-unpack`, `traffic-analysis`, `vuln-audit`.
+
+### Key Defects Identified in Raw Inputs
+
+| Defect Class | Affected Sources | Verified Findings | Remediation |
+| :--- | :--- | :--- | :--- |
+| **Broken DSH Invocation Flags** | `ctf-ai-ml`, `ctf-malware`, `ctf-osint`, `ctf-web` (all 9 top-level) | `disable-model-invocation: true` disables auto-routing on 4 core categories; `metadata.user-invocable: "false"` uses string values nested under `metadata` instead of top-level booleans. | Remove broken overrides; rely on DSH boolean defaults (`modelInvocable: true`, `userInvocable: true`) and only emit top-level boolean flags when intentionally overriding. |
+| **Hardcoded Non-DSH Tooling** | All 9 top-level skills | `allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch` and Claude-Code-specific `compatibility` strings. | Replace with portable CLI tool requirements in `compatibility` and omit Claude-only `allowed-tools`. |
+| **Line & Token Budget Overruns** | `ctf-misc` (515 lines), `ctf-forensics` (381 lines), `ctf-crypto` (334 lines); 70–90-word descriptions | Exceeds AAIF 500-line hard limit (`ctf-misc`) and ~100-token startup catalog budget; degrades local-LLM skill selection. | Rewrite all `SKILL.md` bodies under `<220` lines with concise third-person descriptions (`<=45` words) and move tables/details to `references/`. |
+| **Flat Sibling `.md` Dump & Broken Links** | All 9 top-level skills; `ctf-malware` (5 broken links) | 13–23 `.md` files dumped at skill root instead of `references/`; `ctf-malware/SKILL.md` links to nonexistent `scripts-and-obfuscation.md`. | Consolidate into AAIF `references/` subdirectories; verify 0 broken relative links via `scripts/validate-repo.mjs`. |
+| **Technical Rot & Host Coupling** | `ctf-forensics`, `ctf-reverse`, `ctf-pwn`, `ctf-misc`, `DSH-CTF-Mode/ghidra-core`, `analysis-session` | Legacy Volatility 2 (`vol.py` / `volatility -f`), Python 2 syntax, ambiguous `pycrypto` vs. `pycryptodome`, hardcoded user/home paths, and 105-file vendored `ghidra-rpc` daemon. | Modernize to Volatility 3 (`vol -f`), `ffuf`/`feroxbuster`, Python 3 (`pycryptodome`, `z3`, `pwntools`), `tshark`, `ghidra` headless CLI, and zero hardcoded paths. |
+| **Language & Runtime Coupling** | All 17 `DSH-CTF-Mode` skills | Chinese-only prose coupled to proprietary host hooks (`plugins/analysis-orchestration`, `runtime/analysis-v1`), plus 3 duplicate slugs (`ctf-crypto`, `ctf-misc`, `ctf-web`). | Extract high-signal analytical methodology into clean English skills; drop host-coupled orchestration plugins. |
+| **Prompt/Security Hygiene** | `ctf-ai-ml`, `ctf-web`, `DSH-CTF-Mode/ctf-web` | Raw prompt-injection phrases inside markdown bodies and offensive payload/attack-chain snippets. | Reframe into conceptual analysis, root-cause diagnostics, and defensive verification with zero prompt-injection triggers or offensive payloads. |
+
+---
+
+## 2. 2026 Internet Research & Benchmarking Findings
+
+1. **AAIF `agentskills.io` Standard:** Enforces flat `skills/<name>/SKILL.md`, regex `^[a-z0-9]+(?:-[a-z0-9]+)*$` (1–64 chars matching directory), 3-tier progressive disclosure (Startup metadata ~50–100 tokens → Body `<500` lines → `references/` & `scripts/` on demand).
+2. **DeepSeek Harness (`@deepseek-ai/dsh` `0.2.2-rc.5`) Runtime Conventions:** Verified directly from installed `@deepseek-ai/dsh-skill`, `@deepseek-ai/dsh-skill-office`, and `@deepseek-ai/dsh-package-manifest`:
+   - Bundle plugins declare `"dsh": { "manifestVersion": 1, "bundle": { "patch": "./cordis.patch.yml" } }` and `"engines": { "dsh": ">=0.2.2-rc.1 <0.3.0" }`.
+   - `ctx.skills.registerProvider()` registers lazy providers at `BUNDLED_SKILL_RANK` (`600`), allowing user `.dsh/skills/` (rank 100/400) overrides while providing `resourceBase` directory paths for progressive references.
+   - Pre-building and committing `lib/` without a `prepare` script eliminates pnpm's `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED` friction on `github:` installs.
+3. **2026 CTF Coverage Gaps Identified:**
+   - **Blockchain / Smart Contracts (`ctf-blockchain`):** Modern CTFs heavily test EVM/Solidity accounting, storage layout, access control, and invariant checks via Foundry (`cast`/`forge`), `slither`, and `halmos` (benchmarked against `guaidao2/CTF-SKILL` taxonomy; authored clean-room).
+   - **Hardware / Firmware / RF (`ctf-hardware`):** Previously buried across bloated `ctf-misc` and `ctf-forensics`; warrants a dedicated skill covering `sigrok-cli`, `binwalk`, `unsquashfs`, `inspectrum`, and `urh`.
+   - **Rejected Web Bloat:** Large aggregators (`VoltAgent/awesome-agent-skills`, `sickn33/agentic-awesome-skills`, `Eyadkelleh/awesome-skills-security`) were rejected due to mixed/unverified licenses, excessive token footprints, and bundled offensive web shells/wordlists incompatible with clean MIT packaging.
+
+---
+
+## 3. Complete Triage Matrix
+
+### 3.1 Local Archive Skills (26 Raw Entries)
+
+| # | Raw Skill Path | Source | Verdict | Target Skill | Reasoning & Modernization | License / Security |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `ctf-crypto` | `local` (`ljagiello`) | `MERGE` + `REWRITE` | `ctf-crypto` | Solid math coverage but 334 lines, 19 root `.md` files, ambiguous `pycrypto`, non-DSH frontmatter. Rewritten `<200` lines with `references/` + `scripts/crypto_triage.py` (`pycryptodome`, `sympy`, `z3`, `sage`). | MIT · Clear |
+| 2 | `ctf-forensics` | `local` (`ljagiello`) | `MERGE` + `REWRITE` | `ctf-forensics` | 381 lines, legacy Volatility 2 (`vol.py`), Python 2 snippets, hardcoded home paths. Modernized to Volatility 3 (`vol -f`), `tshark`, Sleuth Kit, `steghide`/`zsteg`/`stegseek`, + `scripts/artifact_triage.py`. | MIT · Clear |
+| 3 | `ctf-reverse` | `local` (`ljagiello`) | `MERGE` + `REWRITE` | `ctf-reverse` | 22 flat `.md` files, Python 2/home path rot, verbose 89-word description. Unified with `DSH-CTF-Mode` RE triage/Ghidra/Android methodology into `<200` lines + `scripts/binary_triage.py`. | MIT · Clear |
+| 4 | `ctf-pwn` | `local` (`ljagiello`) | `MERGE` + `REWRITE` | `ctf-pwn` | 73 files with Python 2/home paths and raw exploit templates. Rewritten into concise analytical mitigation, memory-bug root-cause, and GDB/checksec verification workflow. | MIT · Clear |
+| 5 | `ctf-web` | `local` (`ljagiello`) | `MERGE` + `REWRITE` | `ctf-web` | Broken `disable-model-invocation: true`, legacy dir-buster hints, prompt-injection text. Fixed flags, modernized to `ffuf`/`feroxbuster`/`httpx`/`curl`, focused on HTTP/auth/code-review analysis. | MIT · Clear |
+| 6 | `ctf-osint` | `local` (`ljagiello`) | `REWRITE` | `ctf-osint` | Broken `disable-model-invocation: true` and Claude-only tool list. Rewritten into concise passive DNS/EXIF/archive/geolocation verification playbook with ethics scope checks. | MIT · Clear |
+| 7 | `ctf-malware` | `local` (`ljagiello`) | `REWRITE` | `ctf-malware` | 5 broken links (`scripts-and-obfuscation.md` missing) and `disable-model-invocation: true`. Rewritten for safe static/sandboxed sample triage, deobfuscation analysis, and IOC/YARA concepts. | MIT · Clear |
+| 8 | `ctf-misc` | `local` (`ljagiello`) | `MERGE` + `REWRITE` | `ctf-misc` | Violated 500-line cap (515 lines) and mixed RF/SDR with encodings/jails. Trimmed to `<160` lines, split RF/SDR into `ctf-hardware`, added `scripts/decode_chain.py`. | MIT · Clear |
+| 9 | `ctf-ai-ml` | `local` (`ljagiello`) | `REWRITE` | `ctf-ai-ml` | Broken `disable-model-invocation: true` and raw prompt-injection strings. Rewritten for model-format safety (`safetensors`/ONNX/pickle), robustness analysis, and guardrail testing concepts. | MIT · Clear |
+| 10 | `DSH-CTF-Mode/skills/ctf-crypto` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-crypto` | Duplicate slug in Chinese; retained its CRC-model & oracle-contract analytical rigor inside `ctf-crypto/references/` and `crypto_triage.py`. | MIT · Clear |
+| 11 | `DSH-CTF-Mode/skills/ctf-web` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-web` | Duplicate slug in Chinese; folded WAF/allowlist differential analysis concepts into `ctf-web/references/`. | MIT · Clear |
+| 12 | `DSH-CTF-Mode/skills/ctf-misc` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-misc` | Duplicate slug in Chinese; merged strict fallback-boundary framing ("do not use as universal catch-all") into `ctf-misc`. | MIT · Clear |
+| 13 | `DSH-CTF-Mode/skills/traffic-analysis` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-forensics` | Strong PCAP stream-reassembly decision tree; consolidated into `ctf-forensics/references/network-and-pcap.md` to avoid startup token fragmentation. | MIT · Clear |
+| 14 | `DSH-CTF-Mode/skills/re-triage` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-reverse` | Clean file-identification/packer-evidence triage checklist merged into `ctf-reverse` and `scripts/binary_triage.py`. | MIT · Clear |
+| 15 | `DSH-CTF-Mode/skills/re-unpack` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-reverse` | Unpacking verification criteria merged into `ctf-reverse/references/dynamic-and-unpacking.md`. | MIT · Clear |
+| 16 | `DSH-CTF-Mode/skills/re-dynamic` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-reverse` | GDB/Frida/Qiling observation-boundary discipline merged into `ctf-reverse/references/dynamic-and-unpacking.md`. | MIT · Clear |
+| 17 | `DSH-CTF-Mode/skills/ghidra-core` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-reverse` | Dropped 105-file vendored `ghidra-rpc` engine (hardcoded paths, heavy runtime); kept headless Ghidra workflow concepts in `ctf-reverse/references/static-and-ghidra.md`. | MIT · Clear |
+| 18 | `DSH-CTF-Mode/skills/ghidra-static` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-reverse` | Decompiler caveat & P-code width verification concepts merged into `ctf-reverse/references/static-and-ghidra.md`. | MIT · Clear |
+| 19 | `DSH-CTF-Mode/skills/android-re` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-reverse` | APK/DEX/Manifest/JNI separation workflow merged into `ctf-reverse/references/android-and-bytecode.md`. | MIT · Clear |
+| 20 | `DSH-CTF-Mode/skills/pwn-exploit` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-pwn` | Retained environment/libc/seccomp verification checklists; removed offensive exploit construction scripts. | MIT · Clear |
+| 21 | `DSH-CTF-Mode/skills/vuln-audit` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-pwn` | Root-cause vulnerability verification and crash attribution principles merged into `ctf-pwn`. | MIT · Clear |
+| 22 | `DSH-CTF-Mode/skills/ctf-mode` | `local` (`DSH-CTF-Mode`) | `MERGE` + `REWRITE` | `ctf-triage` | Clean entry routing concept rewritten in English for portable DSH sessions without host preset lock-in. | MIT · Clear |
+| 23 | `DSH-CTF-Mode/skills/analysis-session` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-triage` | Evidence checkpoint & handoff structure distilled into `ctf-triage/references/evidence-ledger.md` without hardcoded paths. | MIT · Clear |
+| 24 | `DSH-CTF-Mode/skills/analysis-memory` | `local` (`DSH-CTF-Mode`) | `MERGE` | `ctf-triage` | Fact-vs-hypothesis separation and failure-boundary logging folded into `ctf-triage`. | MIT · Clear |
+| 25 | `DSH-CTF-Mode/skills/analysis-orchestration` | `local` (`DSH-CTF-Mode`) | `DROP` | — | Hard-coupled to proprietary DSH-CTF-Mode runtime daemon/hooks; fails standalone and confuses local LLMs. | MIT · Dropped |
+| 26 | `DSH-CTF-Mode/skills/ctf-attack-chain` | `local` (`DSH-CTF-Mode`) | `DROP` | — | Multi-stage pivoting/privesc chaining outside safe analytical CTF skill boundaries; superseded by specialist category skills. | MIT · Dropped |
+
+### 3.2 Internet Candidates & Gap Fills
+
+| Candidate / Domain | Source | Verdict | Target Skill | Reasoning | License / Security |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| EVM / Solidity Smart Contract Analysis (`guaidao2/CTF-SKILL` gap benchmark) | `internet-inspired clean-room` | `ADD_NEW` | `ctf-blockchain` | Major 2026 CTF category absent from raw archive; authored clean-room around Foundry (`cast`/`forge`), `slither`, and `halmos`. | MIT · Clean-room |
+| Embedded Firmware, Bus Protocols & RF/SDR (`sigrok-cli`/`urh`/`binwalk`) | `internet-inspired clean-room` | `ADD_NEW` | `ctf-hardware` | Separated from overloaded `ctf-misc`/`ctf-forensics` to improve local-LLM routing precision on firmware, VCD/UART/SPI/I2C, and IQ captures. | MIT · Clean-room |
+| `Eyadkelleh/awesome-skills-security` | `internet` | `DROP` | — | Bundles offensive web shells and SecLists dumps; unsuitable for clean analytical MIT plugin. | Rejected |
+| `VoltAgent/awesome-agent-skills` & `sickn33/agentic-awesome-skills` | `internet` | `DROP` | — | High startup token bloat and heterogeneous/unverified upstream licenses. | Rejected |
+
+### 3.3 Verdict Totals
+
+- **Local Skills Audited:** 26 (`KEEP`: 0 verbatim, `REWRITE`: 4 standalone, `MERGE`: 20 consolidated into 6 skills, `DROP`: 2)
+- **Internet Candidates Benchmarked:** 4 (`ADD_NEW`: 2 clean-room, `DROP`: 2)
+- **Final Shipped Flat Catalog:** **12 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-blockchain`, `ctf-crypto`, `ctf-forensics`, `ctf-hardware`, `ctf-malware`, `ctf-misc`, `ctf-osint`, `ctf-pwn`, `ctf-reverse`, `ctf-triage`, `ctf-web`).
+
+---
+
+## 4. Atelier Cockpit Documentation & Governance Audit
+
+Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scripts/validate-repo.mjs`), live `@deepseek-ai/cordis` + `@deepseek-ai/dsh-skill` integration, `dsh --dump-config` overlay check, and Atelier Cockpit blueprint validation:
+
+- [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
+- [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/USER_GUIDE.md`) and all 12 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
+- [x] Pure SemVer `"1.0.0"` on all public surfaces (`package.json`, `README.md`, `CHANGELOG.md`, `skills/*/SKILL.md`, Git tag `v1.0.0`), while Atelier Cockpit's internal 7-digit code is tracked exclusively in `atelier.yaml` (`versions[version-code]`) and verified by `scripts/validate-repo.mjs`. *(Note: `CHANGELOG.md` intentionally follows standard Keep-a-Changelog SemVer `## [1.0.0]` without an internal numeric footer to enforce public-SemVer isolation.)*
+- [x] All 12 `skills/*/SKILL.md` pass AAIF schema, `<250`-line target (`<500` hard cap), strict boolean DSH flag, relative link, and zero-host-path checks.
+- [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
+- [x] All 4 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` + functional smoke tests; secret/PII/host-path scan passes with zero findings across all repository files.

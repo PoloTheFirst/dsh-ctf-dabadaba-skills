@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390" role="img" aria-labelledby="inst-title inst-desc">
+  <title id="inst-title">DSH CTF Skills Installation Flows</title>
+  <desc id="inst-desc">Comparison of three supported installation methods: DSH Plugin Manager / CLI, temporary --patch overlay, and standalone .dsh/skills or .agents/skills copy.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .lane { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 12; }
+      .codebox { fill: #020617; stroke: #334155; stroke-width: 1; rx: 8; }
+      .title { font: 700 20px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 13px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #94a3b8; }
+      .lhdr { font: 700 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #0f172a; }
+      .h4 { font: 700 13px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f8fafc; }
+      .body { font: 400 12px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #cbd5e1; }
+      .mono { font: 600 11px ui-monospace, 'Cascadia Mono', monospace; fill: #38bdf8; }
+      .mono2 { font: 600 11px ui-monospace, 'Cascadia Mono', monospace; fill: #2dd4bf; }
+      .mono3 { font: 600 11px ui-monospace, 'Cascadia Mono', monospace; fill: #fbbf24; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="980" height="390" rx="14" />
+  <text x="32" y="38" class="title">Installation Flows — Plugin Bundle, Patch Overlay &amp; Standalone Skills</text>
+  <text x="32" y="59" class="subtitle">Choose managed DSH plugin lifecycle, non-persistent CLI overlay, or direct AAIF directory drop-in</text>
+
+  <!-- Path A: Managed DSH Plugin -->
+  <rect class="lane" x="26" y="82" width="300" height="282" />
+  <rect x="42" y="96" width="268" height="28" rx="7" fill="#38bdf8" />
+  <text x="54" y="115" class="lhdr">Path A — DSH Plugin (Recommended)</text>
+  <text x="42" y="148" class="h4">1. Install from GitHub source</text>
+  <rect class="codebox" x="42" y="158" width="268" height="50" />
+  <text x="52" y="178" class="mono">dsh plugin --profile web add \</text>
+  <text x="52" y="196" class="mono">  github:PoloTheFirst/dsh-ctf-skills#main</text>
+  <text x="42" y="230" class="h4">Or via DSH Desktop Settings</text>
+  <text x="42" y="248" class="body">Settings -&gt; Plugins -&gt; Repository source</text>
+  <text x="42" y="266" class="body">Prebuilt lib/ needs zero build approval.</text>
+  <text x="42" y="294" class="h4">Benefits</text>
+  <text x="42" y="314" class="body">- Toggle categories &amp; overrides in UI</text>
+  <text x="42" y="332" class="body">- Clean ctx.effect() unregister</text>
+  <text x="42" y="350" class="body">- Auto-applied via dsh.bundle.patch</text>
+
+  <!-- Path B: CLI patch Overlay -->
+  <rect class="lane" x="340" y="82" width="300" height="282" />
+  <rect x="356" y="96" width="268" height="28" rx="7" fill="#2dd4bf" />
+  <text x="368" y="115" class="lhdr">Path B — CLI --patch Overlay</text>
+  <text x="356" y="148" class="h4">1. Clone locally &amp; pass overlay</text>
+  <rect class="codebox" x="356" y="158" width="268" height="50" />
+  <text x="366" y="178" class="mono2">dsh --profile web \</text>
+  <text x="366" y="196" class="mono2">  --patch ./local-ctf.patch.yml</text>
+  <text x="356" y="230" class="h4">2. Verify composed tree</text>
+  <rect class="codebox" x="356" y="240" width="268" height="34" />
+  <text x="366" y="261" class="mono2">dsh --profile web --patch ... --dump-config</text>
+  <text x="356" y="294" class="h4">Best For</text>
+  <text x="356" y="314" class="body">- Ephemeral CTF competition sessions</text>
+  <text x="356" y="332" class="body">- Testing custom skillsDir overrides</text>
+  <text x="356" y="350" class="body">- Zero edits to default DSH profile</text>
+
+  <!-- Path C: Standalone Copy -->
+  <rect class="lane" x="654" y="82" width="300" height="282" />
+  <rect x="670" y="96" width="268" height="28" rx="7" fill="#fbbf24" />
+  <text x="682" y="115" class="lhdr">Path C — Standalone AAIF Skills</text>
+  <text x="670" y="148" class="h4">1. Copy skills/ directly</text>
+  <rect class="codebox" x="670" y="158" width="268" height="50" />
+  <text x="680" y="178" class="mono3">cp -r skills/* ~/.dsh/skills/</text>
+  <text x="680" y="196" class="mono3"># or ./.agents/skills/ per project</text>
+  <text x="670" y="230" class="h4">2. Override individual skills</text>
+  <text x="670" y="248" class="body">Project/user roots (rank 100-500)</text>
+  <text x="670" y="266" class="body">outrank bundled plugin (rank 600).</text>
+  <text x="670" y="294" class="h4">Best For</text>
+  <text x="670" y="314" class="body">- Cross-agent use (DSH, Codex, Claude)</text>
+  <text x="670" y="332" class="body">- Air-gapped CTF boxes without Node</text>
+  <text x="670" y="350" class="body">- Selective copy of 1-2 skill folders</text>
+</svg>

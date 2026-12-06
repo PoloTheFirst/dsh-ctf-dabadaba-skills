@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">DSH CTF Skills Categorized Taxonomy Map</title>
+  <desc id="map-desc">Categorized taxonomy of all 12 curated AAIF CTF skills across four domains: Workflow, Core Analysis, Systems and Binary, and Modern Specialized.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .col { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 12; }
+      .card { fill: #0f172a; stroke: #475569; stroke-width: 1.2; rx: 8; }
+      .title { font: 700 20px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 13px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #94a3b8; }
+      .col-hdr { font: 700 13.5px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #0f172a; }
+      .sname { font: 700 13px ui-monospace, 'Cascadia Mono', monospace; fill: #f8fafc; }
+      .sdesc { font: 400 11.5px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #cbd5e1; }
+      .stag { font: 600 10.5px ui-monospace, 'Cascadia Mono', monospace; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="980" height="460" rx="14" />
+  <text x="32" y="38" class="title">DSH CTF Skills — Curated 12-Skill Taxonomy (v1.0.0)</text>
+  <text x="32" y="59" class="subtitle">Flat AAIF agentskills.io layout (skills/&lt;skill-name&gt;/SKILL.md) — zero duplicate slugs, zero runtime lock-in</text>
+
+  <!-- Column 1: Core Classic -->
+  <rect class="col" x="26" y="80" width="222" height="356" />
+  <rect x="38" y="92" width="198" height="28" rx="7" fill="#38bdf8" />
+  <text x="50" y="111" class="col-hdr">Core Cryptography &amp; Web</text>
+
+  <rect class="card" x="38" y="132" width="198" height="90" />
+  <text x="50" y="154" class="sname">ctf-crypto</text>
+  <text x="50" y="173" class="sdesc">RSA, symmetric, ECC, PRNG,</text>
+  <text x="50" y="189" class="sdesc">lattices &amp; crypto_triage.py</text>
+  <text x="50" y="210" class="stag">category: crypto | MERGE+REWRITE</text>
+
+  <rect class="card" x="38" y="234" width="198" height="90" />
+  <text x="50" y="256" class="sname">ctf-web</text>
+  <text x="50" y="275" class="sdesc">HTTP, JWT/OAuth, ffuf/httpx,</text>
+  <text x="50" y="291" class="sdesc">proxy &amp; server-side review</text>
+  <text x="50" y="312" class="stag">category: web | MERGE+REWRITE</text>
+
+  <rect class="card" x="38" y="336" width="198" height="88" />
+  <text x="50" y="358" class="sname">ctf-osint</text>
+  <text x="50" y="377" class="sdesc">Passive DNS/CT, Wayback,</text>
+  <text x="50" y="393" class="sdesc">EXIF &amp; visual geolocation</text>
+  <text x="50" y="413" class="stag">category: osint | REWRITE</text>
+
+  <!-- Column 2: Binary & Systems -->
+  <rect class="col" x="262" y="80" width="222" height="356" />
+  <rect x="274" y="92" width="198" height="28" rx="7" fill="#2dd4bf" />
+  <text x="286" y="111" class="col-hdr">Binary, RE &amp; Malware</text>
+
+  <rect class="card" x="274" y="132" width="198" height="90" />
+  <text x="286" y="154" class="sname">ctf-reverse</text>
+  <text x="286" y="173" class="sdesc">Ghidra, r2, APK/WASM, z3,</text>
+  <text x="286" y="189" class="sdesc">&amp; binary_triage.py</text>
+  <text x="286" y="210" class="stag">category: reverse | MERGE+REWRITE</text>
+
+  <rect class="card" x="274" y="234" width="198" height="90" />
+  <text x="286" y="256" class="sname">ctf-pwn</text>
+  <text x="286" y="275" class="sdesc">Mitigations, libc parity,</text>
+  <text x="286" y="291" class="sdesc">seccomp &amp; memory root-cause</text>
+  <text x="286" y="312" class="stag">category: pwn | MERGE+REWRITE</text>
+
+  <rect class="card" x="274" y="336" width="198" height="88" />
+  <text x="286" y="358" class="sname">ctf-malware</text>
+  <text x="286" y="377" class="sdesc">Static PE/macro triage,</text>
+  <text x="286" y="393" class="sdesc">deobfuscation &amp; YARA rules</text>
+  <text x="286" y="413" class="stag">category: malware | REWRITE</text>
+
+  <!-- Column 3: Forensics & Modern Hardware/Web3 -->
+  <rect class="col" x="498" y="80" width="222" height="356" />
+  <rect x="510" y="92" width="198" height="28" rx="7" fill="#fbbf24" />
+  <text x="522" y="111" class="col-hdr">DFIR, Web3 &amp; Hardware</text>
+
+  <rect class="card" x="510" y="132" width="198" height="90" />
+  <text x="522" y="154" class="sname">ctf-forensics</text>
+  <text x="522" y="173" class="sdesc">Volatility 3, tshark, TSK,</text>
+  <text x="522" y="189" class="sdesc">stego &amp; artifact_triage.py</text>
+  <text x="522" y="210" class="stag">category: forensics | MERGE</text>
+
+  <rect class="card" x="510" y="234" width="198" height="90" />
+  <text x="522" y="256" class="sname">ctf-blockchain</text>
+  <text x="522" y="275" class="sdesc">EVM/Solidity, Foundry cast,</text>
+  <text x="522" y="291" class="sdesc">Slither, Halmos &amp; storage</text>
+  <text x="522" y="312" class="stag">category: blockchain | ADD_NEW</text>
+
+  <rect class="card" x="510" y="336" width="198" height="88" />
+  <text x="522" y="358" class="sname">ctf-hardware</text>
+  <text x="522" y="377" class="sdesc">Firmware, sigrok-cli bus</text>
+  <text x="522" y="393" class="sdesc">decoding &amp; RF/SDR IQ DSP</text>
+  <text x="522" y="413" class="stag">category: hardware | ADD_NEW</text>
+
+  <!-- Column 4: AI, Misc & Workflow -->
+  <rect class="col" x="734" y="80" width="220" height="356" />
+  <rect x="746" y="92" width="196" height="28" rx="7" fill="#a78bfa" />
+  <text x="758" y="111" class="col-hdr">AI, Misc &amp; Workflow</text>
+
+  <rect class="card" x="746" y="132" width="196" height="90" />
+  <text x="758" y="154" class="sname">ctf-ai-ml</text>
+  <text x="758" y="173" class="sdesc">Safetensors/ONNX safety,</text>
+  <text x="758" y="189" class="sdesc">robustness &amp; LLM guardrails</text>
+  <text x="758" y="210" class="stag">category: ai-ml | REWRITE</text>
+
+  <rect class="card" x="746" y="234" width="196" height="90" />
+  <text x="758" y="256" class="sname">ctf-misc</text>
+  <text x="758" y="275" class="sdesc">Multi-layer encodings, QR,</text>
+  <text x="758" y="291" class="sdesc">Z3 puzzles &amp; decode_chain.py</text>
+  <text x="758" y="312" class="stag">category: misc | MERGE+REWRITE</text>
+
+  <rect class="card" x="746" y="336" width="196" height="88" />
+  <text x="758" y="358" class="sname">ctf-triage</text>
+  <text x="758" y="377" class="sdesc">Read-only intake, routing</text>
+  <text x="758" y="393" class="sdesc">matrix &amp; evidence ledger</text>
+  <text x="758" y="413" class="stag">category: workflow | MERGE</text>
+</svg>

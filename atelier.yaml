@@ -1,0 +1,74 @@
+schema_version: 1
+project:
+  id: dsh-ctf-skills
+  name: DSH CTF Skills
+  lifecycle: active
+  github: PoloTheFirst/dsh-ctf-skills
+  release_tag_pattern: "v*"
+blueprint:
+  archetype: ai-agents-skills-and-plugins
+  tier: public-oss
+  skills:
+    - skills/ctf-ai-ml
+    - skills/ctf-blockchain
+    - skills/ctf-crypto
+    - skills/ctf-forensics
+    - skills/ctf-hardware
+    - skills/ctf-malware
+    - skills/ctf-misc
+    - skills/ctf-osint
+    - skills/ctf-pwn
+    - skills/ctf-reverse
+    - skills/ctf-triage
+    - skills/ctf-web
+docs:
+  index: README.md
+  include:
+    - README.md
+    - CHANGELOG.md
+    - CONTRIBUTING.md
+    - SECURITY.md
+    - THIRD_PARTY_NOTICES.md
+    - docs/ARCHITECTURE.md
+    - docs/AUDIT_REPORT.md
+    - docs/GUIDELINES.md
+    - docs/USER_GUIDE.md
+    - ":(glob)skills/*/SKILL.md"
+  exclude: []
+drift_rules:
+  - id: plugin-core
+    code:
+      - ":(glob)src/**/*.ts"
+      - cordis.patch.yml
+      - package.json
+    docs:
+      - README.md
+      - docs/ARCHITECTURE.md
+      - docs/USER_GUIDE.md
+    max_commits: 5
+    max_days: 30
+  - id: skill-catalog
+    code:
+      - ":(glob)skills/**"
+    docs:
+      - README.md
+      - docs/AUDIT_REPORT.md
+      - docs/GUIDELINES.md
+    max_commits: 5
+    max_days: 30
+versions:
+  - id: version-name
+    kind: semver
+    file: package.json
+    regex: '"version"\s*:\s*"([^"]+)"'
+    pattern: '^\d+\.\d+\.\d+(-dev\.\d+)?$'
+  - id: version-code
+    kind: bcm_version_code
+    file: package.json
+    regex: '"version"\s*:\s*"([^"]+)"'
+    transform: bcm_version_code
+    pattern: '^1000000$'
+couplings: []
+links:
+  - label: GitHub Repository
+    url: https://github.com/PoloTheFirst/dsh-ctf-skills

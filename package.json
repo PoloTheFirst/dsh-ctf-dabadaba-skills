@@ -1,0 +1,74 @@
+{
+  "name": "dsh-ctf-skills",
+  "version": "1.0.0",
+  "description": "Curated, AAIF-compliant CTF agent skills packaged as a DeepSeek Harness (DSH) Cordis plugin bundle.",
+  "license": "MIT",
+  "author": "PoloTheFirst",
+  "homepage": "https://github.com/PoloTheFirst/dsh-ctf-skills",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PoloTheFirst/dsh-ctf-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PoloTheFirst/dsh-ctf-skills/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-skills",
+    "ctf",
+    "cordis",
+    "security"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./skills/*": "./skills/*"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "src",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "validate": "node scripts/validate-repo.mjs",
+    "check": "pnpm run typecheck && pnpm run build && pnpm run validate"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0",
+    "yaml": "^2.4.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-skill": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.2"
+  }
+}
