@@ -127,12 +127,46 @@ function checkVersionSyncAndAtelier() {
     }
   }
 
-  // Ensure public files never leak the internal integer code
+  const versionTxtPath = join(ROOT, 'version.txt');
+  if (existsSync(versionTxtPath)) {
+    const versionTxt = readFileSync(versionTxtPath, 'utf8').trim();
+    if (versionTxt !== pubVersion) {
+      fail(`version.txt "${versionTxt}" does not match package.json "${pubVersion}"`);
+    } else {
+      pass(`version.txt agrees with package.json ("${pubVersion}")`);
+    }
+  }
+
+  // Validate canonical single-current-release CHANGELOG.md contract
+  const changelogText = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
+  const chLines = changelogText.split(/\r?\n/);
+  const h2 = chLines.map((l, i) => [i, l]).filter(([, l]) => l.startsWith('## '));
+  const h1 = chLines.map((l, i) => [i, l]).filter(([, l]) => l.startsWith('# '));
+  const h3 = chLines.map((l, i) => [i, l]).filter(([, l]) => l.startsWith('### ')).map(([, l]) => l.slice(4));
+  const expectedSections = ['Added', 'Changed', 'Fixed', 'Removed', 'Tests', 'Verified', 'Known limitations'];
+  const nonEmptyLines = chLines.filter((l) => l.trim().length > 0);
+  const lastLine = nonEmptyLines[nonEmptyLines.length - 1] ?? '';
+  const expectedFooter = `**Version code/name: ${expectedCode} / ${pubVersion}.**`;
+  const headingOk =
+    h2.length === 1 &&
+    h2[0][0] === 0 &&
+    new RegExp(`^## v${pubVersion.replace(/\./g, '\\.')} \\(\\d{4}-\\d{2}-\\d{2}\\)$`).test(h2[0][1]) &&
+    chLines[1]?.trim() === '' &&
+    h1.length === 1 &&
+    h1[0][0] === 2 &&
+    JSON.stringify(h3) === JSON.stringify(expectedSections) &&
+    lastLine === expectedFooter;
+  if (!headingOk) {
+    fail(`CHANGELOG.md does not match single-current-release seven-section format or footer "${expectedFooter}"`);
+  } else {
+    pass(`CHANGELOG.md matches canonical single-release contract (${expectedFooter})`);
+  }
+
+  // Ensure package/README/guide public files keep pure SemVer without internal integer leaks
   const codeStr = String(expectedCode);
   const publicFiles = [
     'package.json',
     'README.md',
-    'CHANGELOG.md',
     'docs/USER_GUIDE.md',
     'docs/GUIDELINES.md',
     'docs/ARCHITECTURE.md',
