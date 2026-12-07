@@ -1,7 +1,7 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.2.0`  
-**Audit Date:** 2026-12-06  
+**Release:** `1.3.0`  
+**Audit Date:** 2026-12-07  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `0.2.2-rc.5`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
 
@@ -88,7 +88,7 @@ The read-only archive contained **26 `SKILL.md` directories** from two distinct 
 
 - **Local Skills Audited:** 26 (`KEEP`: 0 verbatim, `REWRITE`: 4 standalone, `MERGE`: 20 consolidated into 6 skills, `DROP`: 2)
 - **Internet & Atlas Candidates Benchmarked:** CTF Tooling Atlas (23 sections + 7 appendices), Kali Everything, Ehekatl CTF Tools (`79/79` tools matched), `awesome-ctf`, `ctf-wiki`, and 2025–2026 competition archives (`ADD_NEW`: 12 clean-room specialist skills total, `DROP`: 2 bloated aggregators).
-- **Final Shipped Flat Catalog (`v1.2.0`):** **22 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-api`, `ctf-blockchain`, `ctf-cloud`, `ctf-crypto`, `ctf-forensics`, `ctf-game-vm`, `ctf-hardware`, `ctf-live`, `ctf-malware`, `ctf-misc`, `ctf-mobile`, `ctf-network`, `ctf-osint`, `ctf-ppc`, `ctf-pwn`, `ctf-reverse`, `ctf-science`, `ctf-stego`, `ctf-triage`, `ctf-web`, `ctf-writeup`) covering **400+ CTF tools** across Linux/Kali, Windows/Active Directory, niche competition platforms (Game Boy `.gb`/`.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN/check-digits, quantum/bio/chem/astro/healthcare), live Attack-Defense/KotH, reproducible writeups, and curated online web tools (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md)).
+- **Final Shipped Flat Catalog (`v1.3.0`):** **23 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-api`, `ctf-blockchain`, `ctf-cloud`, `ctf-crypto`, `ctf-forensics`, `ctf-game-vm`, `ctf-hardware`, `ctf-jail`, `ctf-live`, `ctf-malware`, `ctf-misc`, `ctf-mobile`, `ctf-network`, `ctf-osint`, `ctf-ppc`, `ctf-pwn`, `ctf-reverse`, `ctf-science`, `ctf-stego`, `ctf-triage`, `ctf-web`, `ctf-writeup`) covering **400+ CTF tools** across Linux/Kali, Windows/Active Directory, niche competition platforms (Game Boy `.gb`/`.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN/check-digits, quantum/bio/chem/astro/healthcare), live Attack-Defense/KotH, reproducible writeups, and curated online web tools (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md)).
 
 ---
 
@@ -97,8 +97,39 @@ The read-only archive contained **26 `SKILL.md` directories** from two distinct 
 Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scripts/validate-repo.mjs`), live `@deepseek-ai/cordis` + `@deepseek-ai/dsh-skill` integration, `dsh --dump-config` overlay check, and Atelier Cockpit blueprint validation:
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
-- [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 22 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.2.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` and `docs/history/v1.1.0.md`.
-- [x] All 22 `skills/*/SKILL.md` pass AAIF schema, `<250`-line target (`<500` hard cap), strict boolean DSH flag, relative link, and zero-host-path checks.
+- [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.3.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` and `docs/history/v1.1.0.md`.
+- [x] All 23 `skills/*/SKILL.md` pass AAIF schema, `<250`-line target (`<500` hard cap), strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
-- [x] All 6 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` + functional smoke tests; secret/PII/host-path scan passes with zero findings across all repository files.
+- [x] All 7 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` + functional smoke tests; secret/PII/host-path scan passes with zero findings across all repository files.
+
+---
+
+## 5. v1.3.0 Delta Audit (2026-12-07)
+
+Scope: the `ctf-jail` category gap, the machine-readable registry, validator v2, and the Phase 0 prompt-archive move.
+
+### 5.1 New Skill & Gap Evidence
+
+- `skills/ctf-jail/` is the 23rd skill: `references/jail-taxonomy-and-primitives.md`, `references/python-jail-escape-patterns.md`, `references/sandbox-audit-checklist.md`, and the stdlib-only `scripts/jail_static_matrix.py` (AST scan of blocked names, reachable imports, and attribute chains).
+- Gap evidence: jail work was one table row in `skills/ctf-misc/SKILL.md:34` plus a single route line in `skills/ctf-triage/SKILL.md:52`, so the broadest catch-all skill absorbed a first-class category. Both rows now hand off to `ctf-jail`.
+- `skills/ctf-ai-ml/references/llm-jailbreak-and-agent-safety.md` keeps model prompt-injection material in the AI/ML lane, separate from interpreter jails.
+
+### 5.2 Source Verdicts (Abbreviated)
+
+| Candidate | Verdict | Target | License |
+| :--- | :--- | :--- | :--- |
+| `naravid19/claude-ctf-skills` | `REFERENCE` | specialist routing pattern for `ctf-jail` | MIT |
+| `mukul975/anthropic-cybersecurity-skills` | `REFERENCE` | `index.json` schema shape | MIT |
+| `EvanThomasLuke/Awesome-AI-Hacking-Agents` | `REFERENCE` | agentic attack taxonomy for `ctf-jail` | MIT |
+| `ctf-wiki.org`, `hacktricks.wiki`, PayloadsAllTheThings, SecLists | `LINK_ONLY` | tool references | CC BY-SA, no text reproduced |
+| `ctf101.org` | `EXCLUDED` | probe returned HTTP 500 at audit time | link excluded |
+
+### 5.3 Registry, Validator v2 & Housekeeping
+
+- `index.json` is generated by `node scripts/generate-index.mjs` from the sorted `skills/*/SKILL.md` frontmatter with a fixed `generated_at`; `--check` fails on any drift, so hand edits are rejected.
+- Validator v2 emits 21 rows. V1-V9 are unchanged; new rows: V10 disclosure linkage, V11 derived counts, V12 registry contract, V13 registry determinism, V14 docs-count drift, V15 prompt-archive hygiene, V16 zero workstation paths, V20 seven helper scripts; V17-V19 and V21 are the updated runtime, asset, locale, and secret rows.
+- V16 and V21 skip `docs/prompts/local` explicitly; that skip is the one security-relevant exception, justified by the gitignore rule it protects.
+- Helpers stay stdlib-only: all 7 scripts are executable, compile cleanly, answer `--help` offline, and never open a socket.
+- Phase 0 moved planner prompts to the gitignored `docs/prompts/local/` (`sha256 cf4db700...` and `79095a0d...` re-verified after the move).
+- Totals: **23 skills**, **23 categories** (22 domain/category skills including `ctf-triage` under `workflow`, plus `jail`), **7 Python helpers**, and **zero new runtime dependencies**.

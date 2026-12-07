@@ -33,6 +33,7 @@ export const CTF_CATEGORIES = [
   'forensics',
   'game-vm',
   'hardware',
+  'jail',
   'live',
   'malware',
   'misc',
@@ -66,6 +67,7 @@ export interface CategoriesConfig {
   forensics?: boolean;
   'game-vm'?: boolean;
   hardware?: boolean;
+  jail?: boolean;
   live?: boolean;
   malware?: boolean;
   misc?: boolean;
@@ -105,6 +107,7 @@ const CategoriesSchema = z.object({
   forensics: z.boolean().default(true).description('Enable disk, memory, Windows/Linux/macOS DFIR, database & document skills.'),
   'game-vm': z.boolean().default(true).description('Enable console ROM (Game Boy/NES/GBA/Switch/PSX), engine, shader & VM skills.'),
   hardware: z.boolean().default(true).description('Enable firmware, UEFI, bus, automotive CAN, RF/SDR, satellite, NFC & HDL skills.'),
+  jail: z.boolean().default(true).description('Enable Pyjail, Bashjail, JS-jail, seccomp & sandbox-boundary escape skills.'),
   live: z.boolean().default(true).description('Enable live Attack-Defense & King-of-the-Hill SLA/patching operation skills.'),
   malware: z.boolean().default(true).description('Enable static and sandboxed malware artifact triage skills.'),
   misc: z.boolean().default(true).description('Enable encodings, ISBN/check-digits, fonts/MIDI, esolangs & constraint skills.'),
@@ -117,7 +120,7 @@ const CategoriesSchema = z.object({
   science: z.boolean().default(true).description('Enable quantum, bioinformatics, chemistry, astronomy & healthcare CTF skills.'),
   stego: z.boolean().default(true).description('Enable image, audio, video, Unicode & polyglot steganography skills.'),
   web: z.boolean().default(true).description('Enable web application, browser/HAR, static audit & HTTP security skills.'),
-  workflow: z.boolean().default(true).description('Enable CTF triage, 22-skill router, artifact matrix & online tool index skills.'),
+  workflow: z.boolean().default(true).description('Enable CTF triage, 23-skill router, artifact matrix & online tool index skills.'),
   writeup: z.boolean().default(true).description('Enable reproducible CTF writeup, evidence ledger & disclosure skills.'),
 });
 

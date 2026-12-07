@@ -33,7 +33,7 @@
   <text x="42" y="248" class="body">Plugins -&gt; Plugin Market / Tarball URL</text>
   <text x="42" y="266" class="body">Prebuilt lib/ needs zero build approval.</text>
   <text x="42" y="294" class="h4">Benefits</text>
-  <text x="42" y="314" class="body">- Toggle 22 categories &amp; overrides in UI</text>
+  <text x="42" y="314" class="body">- Toggle 23 categories &amp; overrides in UI</text>
   <text x="42" y="332" class="body">- Clean ctx.effect() unregister</text>
   <text x="42" y="350" class="body">- Auto-applied via dsh.bundle.patch</text>
 

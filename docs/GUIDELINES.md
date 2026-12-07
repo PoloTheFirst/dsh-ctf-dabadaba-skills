@@ -26,14 +26,14 @@ license: MIT
 compatibility: python3 >= 3.10, tool-a, tool-b.
 metadata:
   category: misc
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "clean-room"
 ---
 ```
 
 - **`description`:** Third-person, action-led, `<=55` words (`<=400` chars, ~100-token startup budget). State *what the skill does* and *when to use it* (plus negative scope if needed to stop over-triggering).
 - **DSH Invocation Flags (`user-invocable`, `disable-model-invocation`):** Omit when using defaults (`true` / `false`). When intentionally overriding, emit **top-level strict YAML booleans** (`true`/`false`), never quoted strings or camelCase keys.
-- **`metadata.category`:** Must match one of the 22 schema categories in `src/index.ts`.
+- **`metadata.category`:** Must match one of the 23 schema categories in `src/index.ts`.
 
 ## 3. Body & Local-LLM Clarity Rules
 
@@ -49,8 +49,18 @@ metadata:
 - Prefer Python 3 standard library; document any external dependency in `SKILL.md` `compatibility`.
 - Must pass `python3 -m py_compile` and `node scripts/validate-repo.mjs`.
 
-## 5. Versioning & Release Hygiene
+## 5. Skill Registry (`index.json`)
 
-- Public surfaces (`package.json`, `README.md`, `skills/*/SKILL.md`, Git tags) use standard **SemVer** (`1.2.0` / `v1.2.0`).
+- `index.json` at the repository root is **generated, never hand-edited**. Regenerate it with `node scripts/generate-index.mjs` after any skill or frontmatter change.
+- `node scripts/generate-index.mjs --check` fails when the committed file differs from a fresh generation, and `scripts/validate-repo.mjs` runs the same comparison, so a stale registry blocks the release.
+
+## 6. Progressive Disclosure Budget
+
+- Every file under `skills/<name>/references/` and `skills/<name>/scripts/` must be linked from that skill's `SKILL.md`; an unlinked file is unreachable and fails validation.
+- For new or edited skills, `SKILL.md` stays `<=150` lines, each `references/*.md` stays `<=150` lines, and a skill carries at most 2 helper scripts. The section 3 caps (250 target, 500 hard fail) still apply to untouched skills.
+
+## 7. Versioning & Release Hygiene
+
+- Public surfaces (`package.json`, `README.md`, `skills/*/SKILL.md`, Git tags) use standard **SemVer** (`1.3.0` / `v1.3.0`).
 - Root `CHANGELOG.md` follows the single-current-release seven-section format, with earlier releases archived under `docs/history/`.
 - Update `atelier.yaml` and `version.txt`, and run `pnpm run check` before opening a release PR.

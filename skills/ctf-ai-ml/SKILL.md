@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (numpy, scipy, safetensors, onnx, onnxruntime, h5py); optional torch, tensorflow, jax, fickling, modelscan, netron, scikit-learn, adversarial-robustness-toolbox, foolbox, cleverhans, textattack, shap, lime, captum, garak, pyrit, promptfoo, llm-guard, tiktoken, ollama, vllm, gguf, jq.
 metadata:
   category: ai-ml
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "ljagiello/ctf-skills & CTF Tooling Atlas (MIT, expanded clean-room)"
 ---
 
@@ -42,3 +42,4 @@ jq '.cells[] | {type: .cell_type, src: .source}' notebook.ipynb 2>/dev/null || t
 
 - [references/model-formats-and-robustness.md](references/model-formats-and-robustness.md) — Safe tensor/ONNX/HDF5/GGUF/pickle/`.ipynb` inspection, `SHAP`/`LIME`/`Captum`, and adversarial norm checklists.
 - [references/llm-guardrails-and-tokenizers.md](references/llm-guardrails-and-tokenizers.md) — LLM evaluation harnesses (`garak`/`pyrit`/`promptfoo`/`Counterfit`), `Rebuff`/`NeMo Guardrails`, `LangChain`/`LlamaIndex` RAG boundaries, and **OWASP LLM Top 10** / **MITRE ATLAS**.
+- [references/llm-jailbreak-and-agent-safety.md](references/llm-jailbreak-and-agent-safety.md) - Prompt-injection classes, guardrail bypass evaluation, agent tool-boundary checks, and OWASP LLM Top 10 / MITRE ATLAS mapping for authorized labs.

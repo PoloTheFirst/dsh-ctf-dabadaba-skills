@@ -1,10 +1,10 @@
-# Comprehensive CTF Tool Catalog (`v1.2.0`)
+# Comprehensive CTF Tool Catalog (`v1.3.0`)
 
-Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientific, live-ops, and online web CTF tools** integrated across all **22 skills** in `dsh-ctf-dabadaba-skills`—synthesized from the CTF Tooling Atlas, Kali Linux (`kali-linux-everything`), Ehekatl CTF Tools, `awesome-ctf`, `ctf-wiki`, `DSH-CTF-Mode`, and 2025–2026 competition archives.
+Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientific, live-ops, and online web CTF tools** integrated across all **23 skills** in `dsh-ctf-dabadaba-skills`—synthesized from the CTF Tooling Atlas, Kali Linux (`kali-linux-everything`), Ehekatl CTF Tools, `awesome-ctf`, `ctf-wiki`, `DSH-CTF-Mode`, and 2025–2026 competition archives.
 
 ---
 
-## 1. Domain Tool Matrix (Mapped to All 22 Skills)
+## 1. Domain Tool Matrix (Mapped to All 23 Skills)
 
 | Skill | Core Linux / Kali CLI & Libraries | Windows-on-Linux / Native Windows | Niche, Specialized & Online Web Tools |
 | :--- | :--- | :--- | :--- |
@@ -30,6 +30,16 @@ Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientifi
 | **`ctf-blockchain`** | `Foundry` (`forge`/`cast`/`anvil`/`chisel`), `Hardhat`/`Truffle`/`Ganache`/`Brownie`/`Ape`, `solc`/`vyper`, `Slither`, `Aderyn`, `4naly3er`, `Mythril`, `Oyente`/`Securify`, `Halmos`, `hevm`, `Echidna`, `Medusa`, `Heimdall-rs`, `web3.py`/`ethers`/`viem`, `solana-cli`/`Anchor`/`Bankrun`, `aptos`/`sui`/`Move Prover`, `cosmwasm`, `near-cli`, `substrate`, `toncli`, `scarb`/`starkli`, `zksync-cli`, `bitcoin-cli`/`Electrum`/`bitcoinlib` | Cross-platform | **Etherscan**, **Dedaub**, **Tenderly**, **Phalcon**, **OpenChain**, **Remix IDE**, **Solana Playground**, **mempool.space**, **OXT**, **SWC Registry**, **Solodit**, **Ethernaut**, **Damn Vulnerable DeFi** |
 | **`ctf-hardware`** | `unblob`, `binwalk`, `firmware-mod-kit`, `unsquashfs`/`sasquatch`/`ubi_reader`/`jefferson`, `UEFITool`/`UEFIExtract`/`chipsec`/`ME_Cleaner`/`ifdtool`/`EDK2`/`coreboot`, `EMBA`/`FACT`/`FirmAE`, `QEMU`, `sigrok-cli`/`PulseView`, `can-utils`/`SocketCAN`/`python-can`/`udsoncan`/`SavvyCAN`/`Caring Caribou`, `inspectrum`/`URH`/`GnuRadio`/`gqrx`/`sdr++`/`rtl_433`, `SatDump`/`gpredict`/`gnss-sdr`/`Skyfield`, `iverilog`/`verilator`/`gtkwave`/`yosys`/`nextpnr`/`LiteX`/`Logisim`/`Digital`, `ngspice`, `Proxmark3`/`libnfc`/`nfcpy`/`mfoc`/`GlobalPlatformPro`/`Cardpeek`/`pyemv`/`SIMtrace`, `OpenOCD`/`esptool`/`flashrom`/`Bus Pirate`, `ChipWhisperer` | `Saleae Logic 2`, `PulseView`, `SavvyCAN`, `Vivado`/`Quartus`, `Proxmark3` | `Flipper Zero`, `ChameleonMini`, `TLE`/`APRS`/`ADS-B` telemetry |
 | **`ctf-cloud`** | `docker`/`podman`, `dive`, `skopeo`, `umoci`, `crane`, `trivy`, `grype`, `syft`, `hadolint`, `docker-bench-security`, `kubectl`, `k9s`/`kubectx`/`stern`, `kind`/`k3s`, `kube-bench`/`kube-hunter`/`kubeaudit`, `checkov`/`tfsec`, `ScoutSuite`/`Prowler`, `CloudMapper`/`PMapper`/`enumerate-iam`, `Steampipe`/`CloudQuery`, `AzureHound`/`ROADTools`/`Stormspotter`, `S3Scanner`/`CloudEnum`/`GCPBucketBrute`, `aws`/`gcloud`/`az`, `helm`, `BloodHound`, `Impacket`, `NetExec`, `enum4linux-ng`, `ldapsearch`, `Certipy` | `SharpHound`, `ADExplorer`, `PingCastle`, `Purple Knight` | Cloud console policy simulators & OCI registry APIs |
+| **`ctf-jail`** | `python3` (`ast`, `sys.audit` hooks), `seccomp-tools`, `strace`/`ltrace`, `capsh`/`getcap`, `bwrap`/`nsjail`/`firejail`, `docker inspect`/`podman`, `ldd`, GTFOBins lookups, `jail_static_matrix.py` | AppContainer and Job Object probes, LOLBAS lookups | **GTFOBins**, **LOLBAS**, `seccomp-tools dump`, AST explorers |
+
+### 1.1 Jail / Sandbox Depth Payload (`ctf-jail`)
+
+| Reference / Helper | Purpose |
+| :--- | :--- |
+| `references/jail-taxonomy-and-primitives.md` | Interpreter, builtins-allowlist, seccomp, and container jail families with their primitive vocabulary |
+| `references/python-jail-escape-patterns.md` | Attribute chains, `__subclasses__` walks, format-string and audit-hook escape patterns with static checks |
+| `references/sandbox-audit-checklist.md` | Capability, namespace, and policy audit checklist plus evidence capture for writeups |
+| `scripts/jail_static_matrix.py` | Stdlib AST scan of blocked names, reachable imports, and attribute chains read from a path or stdin |
 
 ---
 

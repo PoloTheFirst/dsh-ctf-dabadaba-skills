@@ -49,7 +49,7 @@
   <text x="294" y="170" class="mono">inject = ['skills']</text>
   <text x="294" y="188" class="mono">import.meta.url -&gt; ../skills</text>
   <text x="294" y="214" class="body">Validates Schemastery Config:</text>
-  <text x="294" y="232" class="body">- category toggles (22)</text>
+  <text x="294" y="232" class="body">- category toggles (23)</text>
   <text x="294" y="250" class="body">- disabledSkills &amp; overrides</text>
   <text x="294" y="268" class="body">- ctx.effect() clean disposal</text>
 

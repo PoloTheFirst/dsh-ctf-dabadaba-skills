@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, tshark, dumpcap, capinfos, editcap, mergecap, reordercap, text2pcap, scapy; optional wireshark, termshark, zeek, suricata, tcpflow, ngrep, dpkt, pyshark, NetworkMiner, Arkime, aircrack-ng, pymodbus, snmpwalk.
 metadata:
   category: network
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, ljagiello/ctf-skills & CTF Tooling Atlas (MIT)"
 ---
 

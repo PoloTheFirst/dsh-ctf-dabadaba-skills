@@ -9,7 +9,7 @@
 import type { Context } from '@deepseek-ai/cordis';
 import { type SkillInvocationPolicy, type SkillProviderObservation } from '@deepseek-ai/dsh-skill';
 import z from '@deepseek-ai/schemastery';
-export declare const CTF_CATEGORIES: readonly ["ai-ml", "api", "blockchain", "cloud", "crypto", "forensics", "game-vm", "hardware", "live", "malware", "misc", "mobile", "network", "osint", "ppc", "pwn", "reverse", "science", "stego", "web", "workflow", "writeup"];
+export declare const CTF_CATEGORIES: readonly ["ai-ml", "api", "blockchain", "cloud", "crypto", "forensics", "game-vm", "hardware", "jail", "live", "malware", "misc", "mobile", "network", "osint", "ppc", "pwn", "reverse", "science", "stego", "web", "workflow", "writeup"];
 export type CtfCategory = (typeof CTF_CATEGORIES)[number];
 export interface SkillOverrideConfig {
     description?: string;
@@ -25,6 +25,7 @@ export interface CategoriesConfig {
     forensics?: boolean;
     'game-vm'?: boolean;
     hardware?: boolean;
+    jail?: boolean;
     live?: boolean;
     malware?: boolean;
     misc?: boolean;

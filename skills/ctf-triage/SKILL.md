@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with python3 >= 3.10, file, strings, sha256sum, 7z, tar, diff, xxd; optional TrID, Kaitai Struct, fq, ImHex, jq, binwalk, unblob, cabextract, innoextract.
 metadata:
   category: workflow
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
@@ -49,7 +49,8 @@ Record immediately:
 | Algorithmic task, strict time/RAM bounds, graph/DP/CP-SAT/LP optimization | `ctf-ppc` | `ctf-crypto` / `ctf-misc` |
 | `.qasm` quantum, FASTA/BAM/VCF bio, SMILES/PDB chem, FITS/ROOT, DICOM | `ctf-science` | `ctf-misc` / `ctf-forensics` |
 | Live Attack-Defense / KotH services, SLA monitoring, surgical patching | `ctf-live` | `ctf-network` / `ctf-web` |
-| Encodings, ISBN/check-digits, fonts, MIDI, esolangs, Z3/MiniZinc, jails | `ctf-misc` | Use narrowly; never catch-all |
+| Encodings, ISBN/check-digits, fonts, MIDI, esolangs, Z3/MiniZinc | `ctf-misc` | Use narrowly; never catch-all |
+| Pyjail/Bashjail/JS-jail, restricted interpreter, seccomp & sandbox escape boundaries | `ctf-jail` | `ctf-pwn` when a native bug is the escape |
 | Reproducible writeup, SHA-256 ledger, second-path check, flag redaction | `ctf-writeup` | Use at solve handoff |
 
 ## Step 3 — Evidence Ledger, Safety & Online Tool Discipline

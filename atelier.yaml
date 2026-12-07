@@ -17,6 +17,7 @@ blueprint:
     - skills/ctf-forensics
     - skills/ctf-game-vm
     - skills/ctf-hardware
+    - skills/ctf-jail
     - skills/ctf-live
     - skills/ctf-malware
     - skills/ctf-misc
@@ -79,7 +80,7 @@ versions:
     file: package.json
     regex: '"version"\s*:\s*"([^"]+)"'
     transform: bcm_version_code
-    pattern: '^1020000$'
+    pattern: '^1030000$'
 couplings: []
 links:
   - label: GitHub Repository
