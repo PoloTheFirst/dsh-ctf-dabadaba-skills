@@ -1,6 +1,6 @@
 # User Guide
 
-Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.2.0`).
+Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.3.0`).
 
 ---
 
@@ -15,7 +15,7 @@ Complete installation, prerequisite setup, configuration, verification, and trou
 
 ### Optional Domain CTF Tooling
 
-The 6 bundled helper scripts (`crypto_triage.py`, `artifact_triage.py`, `binary_triage.py`, `decode_chain.py`, `pcap_triage.py`, `jwt_inspect.py`) use Python 3 standard library only. Install domain CLI tools as needed for your active CTF categories (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md) for the complete 400+ tool list and base-image smoke test):
+The 7 bundled helper scripts (`crypto_triage.py`, `artifact_triage.py`, `binary_triage.py`, `decode_chain.py`, `pcap_triage.py`, `jwt_inspect.py`, `jail_static_matrix.py`) use Python 3 standard library only. Install domain CLI tools as needed for your active CTF categories (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md) for the complete 400+ tool list and base-image smoke test):
 
 #### Arch Linux / CachyOS
 
@@ -51,7 +51,7 @@ For `ctf-blockchain`, install Foundry via `foundryup` (`forge`, `cast`, `anvil`)
 
 ```bash
 # Recommended: prebuilt GitHub Release tarball (zero build approval needed)
-dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.2.0/dsh-ctf-dabadaba-skills-1.2.0.tgz
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.3.0/dsh-ctf-dabadaba-skills-1.3.0.tgz
 
 # Or directly from GitHub main branch
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-dabadaba-skills#main
@@ -106,6 +106,7 @@ In your profile's `cordis.patch.yml` (remember DSH replaces the `config` block r
       forensics: true
       game-vm: true
       hardware: true
+      jail: true
       live: true
       malware: true
       misc: true
@@ -132,7 +133,7 @@ In your profile's `cordis.patch.yml` (remember DSH replaces the `config` block r
 | :--- | :--- | :--- | :--- |
 | `providerName` | `string` | `"dsh-ctf-dabadaba-skills"` | Unique provider label in `ctx.skills`. |
 | `skillsDir` | `string` | `""` | Optional absolute path overriding the packaged `skills/` root. |
-| `categories` | `object` | All `true` | Enable or disable any of the 22 skill categories. |
+| `categories` | `object` | All `true` | Enable or disable any of the 23 skill categories. |
 | `disabledSkills` | `string[]` | `[]` | Exact kebab-case skill names to omit from registration. |
 | `overrides` | `Record<string, object>` | `{}` | Override `description`, `modelInvocable`, or `userInvocable` per skill. |
 

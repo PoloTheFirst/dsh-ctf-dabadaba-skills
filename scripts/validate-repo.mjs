@@ -12,6 +12,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse as parseYaml } from 'yaml';
+import { buildIndex, renderIndex } from './generate-index.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ALLOWED_CATEGORIES = new Set([
@@ -23,6 +24,7 @@ const ALLOWED_CATEGORIES = new Set([
   'forensics',
   'game-vm',
   'hardware',
+  'jail',
   'live',
   'malware',
   'misc',
@@ -308,6 +310,25 @@ function checkSkills(pubVersion, expectedCode) {
 
     // Check relative Markdown links
     const body = raw.slice(fmMatch[0].length);
+    const linkedTargets = new Set(
+      [...body.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)]
+        .map((m) => m[1].split('#')[0].trim())
+        .filter((target) => target && !/^(https?:|mailto:)/.test(target)),
+    );
+    const payloadFiles = [];
+    for (const sub of ['references', 'scripts']) {
+      const subDir = join(skillDir, sub);
+      if (!existsSync(subDir)) continue;
+      for (const file of walkFiles(subDir)) {
+        payloadFiles.push(`${sub}/${relative(subDir, file).split('\\').join('/')}`);
+      }
+    }
+    for (const relFile of payloadFiles) {
+      if (!linkedTargets.has(relFile)) {
+        fail(`skills/${dirName}/${relFile} is not linked from SKILL.md`);
+        skillIssues++;
+      }
+    }
     for (const m of body.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
       const target = m[1].split('#')[0].trim();
       if (!target || /^(https?:|mailto:|#)/.test(target)) continue;
@@ -319,8 +340,9 @@ function checkSkills(pubVersion, expectedCode) {
   }
 
   if (skillIssues === 0) {
-    pass(`All ${topDirs.length} SKILL.md files pass AAIF schema, <250-line budget, flag, and link checks`);
+    pass(`All ${topDirs.length} SKILL.md files pass AAIF schema, <250-line budget, flag, link, and disclosure checks`);
   }
+  return topDirs;
 }
 
 function checkScopedImportsAndBuild() {
@@ -348,7 +370,7 @@ function checkScopedImportsAndBuild() {
   }
 }
 
-async function checkCompiledPluginRuntime() {
+async function checkCompiledPluginRuntime(totalSkills) {
   const modUrl = pathToFileURL(join(ROOT, 'lib/index.js')).href;
   const plugin = await import(modUrl);
   if (plugin.name !== 'dsh-ctf-dabadaba-skills' || !Array.isArray(plugin.inject) || plugin.inject[0] !== 'skills') {
@@ -395,9 +417,10 @@ async function checkCompiledPluginRuntime() {
     signal: new AbortController().signal,
     invalidate: () => {},
   });
+  const expectedFiltered = totalSkills - 2;
   const obs = await provider.list({});
-  if (!obs.complete || obs.candidates.length !== 20) {
-    fail(`Expected 20 filtered skills (22 - osint - malware), got ${obs.candidates.length} (complete=${obs.complete})`);
+  if (!obs.complete || obs.candidates.length !== expectedFiltered) {
+    fail(`Expected ${expectedFiltered} filtered skills (${totalSkills} - osint - malware), got ${obs.candidates.length} (complete=${obs.complete})`);
     return;
   }
 
@@ -415,8 +438,8 @@ async function checkCompiledPluginRuntime() {
 
   // Test full unfiltered catalog load too
   const fullObs = await plugin.discoverBundledSkills(plugin.resolveBundledSkillsRoot(), 'dsh-ctf-dabadaba-skills', {});
-  if (fullObs.candidates.length !== 22) {
-    fail(`Expected 22 unfiltered bundled skills, got ${fullObs.candidates.length}`);
+  if (fullObs.candidates.length !== totalSkills) {
+    fail(`Expected ${totalSkills} unfiltered bundled skills, got ${fullObs.candidates.length}`);
     return;
   }
 
@@ -426,7 +449,7 @@ async function checkCompiledPluginRuntime() {
     return;
   }
 
-  pass('Compiled plugin lib/index.js verified (22 skills, category/disable/override filters, lazy get, clean ctx.effect disposal)');
+  pass(`Compiled plugin lib/index.js verified (${totalSkills} skills, category/disable/override filters, lazy get, clean ctx.effect disposal)`);
 }
 
 function checkSvgs() {
@@ -578,6 +601,9 @@ function checkSecretsAndHostPaths() {
   let issues = 0;
   for (const file of files) {
     const rel = relative(ROOT, file);
+    // docs/prompts/local/ is the gitignored workstation-prompt archive (UNIVERSAL_AGENT_RULES 3.3/4.3):
+    // holding host paths is its purpose, so the path gate must not walk it.
+    if (rel.startsWith('docs/prompts/local/')) continue;
     if (rel === 'pnpm-lock.yaml' || /\.(png|jpg|jpeg|webp|tgz)$/i.test(rel)) continue;
     const text = readFileSync(file, 'utf8');
     if (hostPathRe.test(text)) {
@@ -596,12 +622,86 @@ function checkSecretsAndHostPaths() {
   }
 }
 
+function checkIndex(skillNames, pubVersion) {
+  const indexPath = join(ROOT, 'index.json');
+  if (!existsSync(indexPath)) {
+    fail('index.json missing: run node scripts/generate-index.mjs');
+    return;
+  }
+  const onDisk = readFileSync(indexPath, 'utf8');
+  let data;
+  try {
+    data = JSON.parse(onDisk);
+  } catch (err) {
+    fail(`index.json invalid JSON: ${err.message}`);
+    return;
+  }
+  const issues = [];
+  if (!Array.isArray(data.skills)) {
+    issues.push('skills is not an array');
+  } else {
+    if (data.total_skills !== data.skills.length) issues.push(`total_skills ${data.total_skills} != entries ${data.skills.length}`);
+    if (data.total_skills !== skillNames.length) issues.push(`total_skills ${data.total_skills} != filesystem ${skillNames.length}`);
+    if (data.version !== pubVersion) issues.push(`version ${data.version} != package.json ${pubVersion}`);
+    const names = data.skills.map((s) => s.name);
+    if (new Set(names).size !== names.length) issues.push('duplicate skill names');
+    if (JSON.stringify(names) !== JSON.stringify([...skillNames].sort())) issues.push(`name set differs from skills/ directories`);
+    for (const skill of data.skills) {
+      if (!skill.entrypoint || !existsSync(join(ROOT, skill.entrypoint))) issues.push('missing entrypoint ' + skill.entrypoint);
+      if (!ALLOWED_CATEGORIES.has(skill.category)) issues.push('invalid category ' + skill.category);
+      if (!Array.isArray(skill.keywords) || skill.keywords.length === 0) issues.push('empty keywords for ' + skill.name);
+    }
+  }
+  if (issues.length > 0) {
+    fail('index.json drift: ' + issues.join('; ') + ' (run node scripts/generate-index.mjs)');
+    return;
+  }
+  pass(`index.json registry valid (${data.total_skills} skills, v${data.version})`);
+  if (onDisk !== renderIndex()) {
+    fail('index.json is stale: regenerate with node scripts/generate-index.mjs');
+  } else {
+    pass('index.json is byte-identical to generator output (deterministic)');
+  }
+}
+
+function checkDocsCounts(totalSkills) {
+  const issues = [];
+  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+  const rm = /^## Skill Taxonomy \(`(\d+)` Skills/m.exec(readme);
+  if (!rm) issues.push('README missing taxonomy heading');
+  else if (Number(rm[1]) !== totalSkills) issues.push(`README taxonomy says ${rm[1]} skills, filesystem has ${totalSkills}`);
+  const audit = readFileSync(join(ROOT, 'docs/AUDIT_REPORT.md'), 'utf8');
+  const am = /Final Shipped Flat Catalog \(`v[\d.]+\x60\):\*\* \*\*(\d+) AAIF-compliant skills/.exec(audit);
+  if (!am) issues.push('AUDIT_REPORT missing shipped-catalog count');
+  else if (Number(am[1]) !== totalSkills) issues.push(`AUDIT_REPORT catalog says ${am[1]} skills, filesystem has ${totalSkills}`);
+  const atelier = parseYaml(readFileSync(join(ROOT, 'atelier.yaml'), 'utf8'));
+  const declared = atelier?.blueprint?.skills?.length ?? 0;
+  if (declared !== totalSkills) issues.push('atelier.yaml declares ' + declared + ' skills, filesystem has ' + totalSkills);
+  if (issues.length > 0) {
+    fail('Documentation count drift: ' + issues.join('; '));
+  } else {
+    pass(`Documentation counts agree with filesystem (${totalSkills} skills: README, AUDIT_REPORT, atelier.yaml)`);
+  }
+}
+
+function checkPromptArchiveHygiene() {
+  const ignore = readFileSync(join(ROOT, '.gitignore'), 'utf8');
+  if (!/^docs\/prompts\/local\/?$/m.test(ignore)) {
+    fail('.gitignore must ignore docs/prompts/local/ (UNIVERSAL_AGENT_RULES 3.3/4.3)');
+  } else {
+    pass('docs/prompts/local/ is gitignored (workstation-path prompt archive cannot be committed)');
+  }
+}
+
 async function main() {
   console.log('=== dsh-ctf-dabadaba-skills Repository Verification ===');
   const { pubVersion, expectedCode } = checkVersionSyncAndAtelier();
-  checkSkills(pubVersion, expectedCode);
+  const skillNames = checkSkills(pubVersion, expectedCode);
   checkScopedImportsAndBuild();
-  await checkCompiledPluginRuntime();
+  await checkCompiledPluginRuntime(skillNames.length);
+  checkIndex(skillNames, pubVersion);
+  checkDocsCounts(skillNames.length);
+  checkPromptArchiveHygiene();
   checkSvgs();
   checkMarketMetadata();
   checkScripts();

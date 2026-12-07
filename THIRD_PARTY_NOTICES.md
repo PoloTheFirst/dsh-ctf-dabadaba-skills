@@ -8,6 +8,11 @@
 | :--- | :--- | :--- | :--- |
 | [ljagiello/ctf-skills](https://github.com/ljagiello/ctf-skills) | Lukasz Jagiello | MIT | Audited baseline for `ctf-ai-ml`, `ctf-crypto`, `ctf-forensics`, `ctf-malware`, `ctf-misc`, `ctf-osint`, `ctf-pwn`, `ctf-reverse`, and `ctf-web`. Rewritten for DSH flags, `<250`-line budgets, `references/` disclosure, and 2026 tooling. |
 | [Cristallin2006/DSH-CTF-Mode](https://github.com/Cristallin2006/DSH-CTF-Mode) | Cristallin2006 (with portions from zhaoxuya520/reverse-skill) | MIT | Conceptual methodology reference for evidence-ledger triage (`ctf-triage`), PCAP/RE checklists, and DSH skill integration. Proprietary runtime hooks and vendored engines were excluded. |
+| [naravid19/claude-ctf-skills](https://github.com/naravid19/claude-ctf-skills) | naravid19 | MIT | Specialist routing pattern reference for `ctf-jail`; no files copied. |
+| [mukul975/anthropic-cybersecurity-skills](https://github.com/mukul975/anthropic-cybersecurity-skills) | mukul975 | MIT | Schema shape reference for the generated `index.json` registry; no files copied. |
+| [EvanThomasLuke/Awesome-AI-Hacking-Agents](https://github.com/EvanThomasLuke/Awesome-AI-Hacking-Agents) | Evan Thomas Luke | MIT | Agentic attack taxonomy reference for `ctf-jail` and `ctf-ai-ml`; no files copied. |
+
+CC BY-SA sources (ctf-wiki.org, hacktricks.wiki, PayloadsAllTheThings, and SecLists) are referenced by link only: no text from those sources is reproduced in this repository.
 
 ## Runtime & Build Dependencies
 

@@ -14,9 +14,14 @@
 - **Progressive disclosure:** `provider.list()` reads frontmatter metadata only (Tier 1 startup catalog); `provider.get()` reads full markdown bodies lazily on activation (Tier 2); `resourceBase` exposes each skill's directory so `references/*.md` and `scripts/*.py` load strictly on demand (Tier 3).
 - **Scoped teardown:** Registration runs inside `ctx.effect()`, yielding the exact `ctx.skills.registerProvider()` disposer so disabling or uninstalling the plugin removes all provider entries and clears warning caches with zero leaks.
 
+### Skill Registry
+
+- **Generated, never hand-edited:** `index.json` at the repository root lists every skill's category, description, entrypoint, `references/` and `scripts/` payload, and keywords for all 23 skills, including the `jail` category.
+- **Generator and determinism check:** `node scripts/generate-index.mjs` walks `skills/` in sorted order and writes fixed-order JSON with a release-date `generated_at`; `--check` regenerates in memory and exits non-zero when the committed file differs, which is the same comparison the validator runs.
+
 ## Trust & Data Boundaries
 
 - **Read-only discovery boundary:** Plugin code performs strictly read-only filesystem reads inside `skillsRoot` (non-recursive 1-level scan of `<skillsRoot>/<dir>/SKILL.md`). It never executes shell commands, spawns daemons, or mutates host files.
 - **Untrusted challenge data:** All skills instruct agents to treat CTF handouts, binaries, archives, model checkpoints, and HTTP responses as untrusted data, avoiding unsafe deserialization (`pickle.load`), blind execution of untrusted scripts, or out-of-scope network traffic.
-- **Bundled helper scripts:** All 6 Python 3 scripts in `skills/*/scripts/` are zero-dependency, read-only local file/string analyzers with bounded iteration depth and zero network calls.
+- **Bundled helper scripts:** All 7 Python 3 scripts in `skills/*/scripts/` are zero-dependency, read-only local file/string analyzers with bounded iteration depth and zero network calls.
 - **Dependency isolation:** The plugin imports strictly from scoped `@deepseek-ai/*` packages (`@deepseek-ai/cordis`, `@deepseek-ai/dsh-skill`, `@deepseek-ai/schemastery`), `yaml`, and Node built-ins.

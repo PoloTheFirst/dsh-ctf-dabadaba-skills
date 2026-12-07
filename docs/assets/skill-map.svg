@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="map-title map-desc">
-  <title id="map-title">DSH CTF Dabadaba Skills Categorized Taxonomy Map (22 Skills)</title>
-  <desc id="map-desc">Categorized taxonomy of all 22 curated AAIF CTF skills in v1.2.0 covering 400+ Linux/Kali, Windows, niche, science, live CTF, and online tools.</desc>
+  <title id="map-title">DSH CTF Dabadaba Skills Categorized Taxonomy Map (23 Skills)</title>
+  <desc id="map-desc">Categorized taxonomy of all 23 curated AAIF CTF skills in v1.3.0 covering 400+ Linux/Kali, Windows, niche, science, live CTF, and online tools.</desc>
   <defs>
     <style>
       .bg { fill: #0f172a; }
@@ -16,7 +16,7 @@
   </defs>
 
   <rect class="bg" width="1120" height="640" rx="14" />
-  <text x="28" y="36" class="title">DSH CTF Dabadaba Skills — 22-Skill CTF Tooling Atlas (v1.2.0 · 400+ Tools)</text>
+  <text x="28" y="36" class="title">DSH CTF Dabadaba Skills — 23-Skill CTF Tooling Atlas (v1.3.0 · 400+ Tools)</text>
   <text x="28" y="57" class="subtitle">Flat AAIF agentskills.io layout covering Kali Everything, Ehekatl, Windows/AD, Game Boy/Retro, ICS, Science, Live A&amp;D, and online tools</text>
 
   <!-- Column 1: Offense, Crypto, Web, API, PPC (5 cards) -->
@@ -89,40 +89,46 @@
   <text x="320" y="570" class="sdesc">Qiskit/stim, Biopython, RDKit, Astropy, DICOM</text>
   <text x="320" y="594" class="stag">science · NEW v1.2 (Quantum/Bio/Chem)</text>
 
-  <!-- Column 3: Forensics, Network/ICS, Stego, Hardware, Cloud/AD (5 cards) -->
+  <!-- Column 3: Forensics, Network/ICS, Stego, Hardware, Jail, Cloud/AD (6 cards) -->
   <rect class="col" x="568" y="76" width="256" height="542" />
   <rect x="580" y="88" width="232" height="26" rx="7" fill="#fbbf24" />
   <text x="592" y="106" class="col-hdr">DFIR, Network, Stego, HW &amp; Cloud</text>
 
-  <rect class="card" x="580" y="124" width="232" height="90" />
+  <rect class="card" x="580" y="124" width="232" height="77" />
   <text x="592" y="143" class="sname">ctf-forensics</text>
   <text x="592" y="160" class="sdesc">Volatility 3, Sleuth Kit, Zimmerman,</text>
   <text x="592" y="175" class="sdesc">Chainsaw, Plaso, mac_apt, qpdf, SQLite</text>
-  <text x="592" y="203" class="stag">forensics · 3 refs + artifact_triage</text>
+  <text x="592" y="195" class="stag">forensics · 3 refs + artifact_triage</text>
 
-  <rect class="card" x="580" y="224" width="232" height="90" />
-  <text x="592" y="243" class="sname">ctf-network</text>
-  <text x="592" y="260" class="sdesc">tshark, Zeek, Scapy/dpkt, TLS/WPA,</text>
-  <text x="592" y="275" class="sdesc">USB/BLE, Modbus/S7/BACnet ICS</text>
-  <text x="592" y="303" class="stag">network · NEW v1.2 + pcap_triage.py</text>
+  <rect class="card" x="580" y="207" width="232" height="77" />
+  <text x="592" y="226" class="sname">ctf-network</text>
+  <text x="592" y="243" class="sdesc">tshark, Zeek, Scapy/dpkt, TLS/WPA,</text>
+  <text x="592" y="258" class="sdesc">USB/BLE, Modbus/S7/BACnet ICS</text>
+  <text x="592" y="278" class="stag">network · NEW v1.2 + pcap_triage.py</text>
 
-  <rect class="card" x="580" y="324" width="232" height="90" />
-  <text x="592" y="343" class="sname">ctf-stego</text>
-  <text x="592" y="360" class="sdesc">ExifTool, zsteg, StegOnline, AperiSolve,</text>
-  <text x="592" y="375" class="sdesc">Audacity/Spek, mkvtoolnix, zwsp-steg</text>
-  <text x="592" y="403" class="stag">stego · NEW v1.2 (Img/Aud/Vid/Txt)</text>
+  <rect class="card" x="580" y="290" width="232" height="77" />
+  <text x="592" y="309" class="sname">ctf-stego</text>
+  <text x="592" y="326" class="sdesc">ExifTool, zsteg, StegOnline, AperiSolve,</text>
+  <text x="592" y="341" class="sdesc">Audacity/Spek, mkvtoolnix, zwsp-steg</text>
+  <text x="592" y="361" class="stag">stego · NEW v1.2 (Img/Aud/Vid/Txt)</text>
 
-  <rect class="card" x="580" y="424" width="232" height="90" />
-  <text x="592" y="443" class="sname">ctf-hardware</text>
-  <text x="592" y="460" class="sdesc">unblob, UEFITool, sigrok, CAN/UDS,</text>
-  <text x="592" y="475" class="sdesc">URH/SatDump, Proxmark3, iverilog</text>
-  <text x="592" y="503" class="stag">hardware · 2 refs (UEFI/RF/CAN/HDL)</text>
+  <rect class="card" x="580" y="373" width="232" height="77" />
+  <text x="592" y="392" class="sname">ctf-hardware</text>
+  <text x="592" y="409" class="sdesc">unblob, UEFITool, sigrok, CAN/UDS,</text>
+  <text x="592" y="424" class="sdesc">URH/SatDump, Proxmark3, iverilog</text>
+  <text x="592" y="444" class="stag">hardware · 2 refs (UEFI/RF/CAN/HDL)</text>
 
-  <rect class="card" x="580" y="524" width="232" height="82" />
-  <text x="592" y="543" class="sname">ctf-cloud</text>
-  <text x="592" y="560" class="sdesc">Docker/dive, kubectl, ScoutSuite,</text>
-  <text x="592" y="575" class="sdesc">BloodHound, Impacket, Certipy (AD)</text>
-  <text x="592" y="597" class="stag">cloud · NEW v1.2 (OCI/K8s/IAM/AD)</text>
+  <rect class="card" x="580" y="456" width="232" height="77" />
+  <text x="592" y="475" class="sname">ctf-jail</text>
+  <text x="592" y="492" class="sdesc">Pyjail/Bashjail, seccomp/GTFOBins,</text>
+  <text x="592" y="507" class="sdesc">AST matrix, capability probes</text>
+  <text x="592" y="527" class="stag">jail · 3 refs + jail_static_matrix</text>
+
+  <rect class="card" x="580" y="539" width="232" height="77" />
+  <text x="592" y="558" class="sname">ctf-cloud</text>
+  <text x="592" y="575" class="sdesc">Docker/dive, kubectl, ScoutSuite,</text>
+  <text x="592" y="590" class="sdesc">BloodHound, Impacket, Certipy (AD)</text>
+  <text x="592" y="610" class="stag">cloud · NEW v1.2 (OCI/K8s/IAM/AD)</text>
 
   <!-- Column 4: Web3, AI, Misc, Triage, Live, Writeup (6 cards) -->
   <rect class="col" x="840" y="76" width="256" height="542" />
@@ -146,7 +152,7 @@
 
   <rect class="card" x="852" y="370" width="232" height="74" />
   <text x="864" y="389" class="sname">ctf-triage</text>
-  <text x="864" y="406" class="sdesc">22-skill router, artifact matrix, online</text>
+  <text x="864" y="406" class="sdesc">23-skill router, artifact matrix, online</text>
   <text x="864" y="431" class="stag">workflow · 3 refs (Entry + Matrix)</text>
 
   <rect class="card" x="852" y="452" width="232" height="74" />

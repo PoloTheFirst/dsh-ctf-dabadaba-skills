@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, jadx, apktool, aapt2 or apkanalyzer, bundletool, adb, frida; optional MobSF, scrcpy, waydroid, baksmali, smali, androguard, uber-apk-signer, apk-mitm, objection, libimobiledevice, class-dump, blutter, reFlutter, Il2CppDumper, ghidra, sqlite3.
 metadata:
   category: mobile
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, ljagiello/ctf-skills & CTF Tooling Atlas (MIT)"
 ---
 
