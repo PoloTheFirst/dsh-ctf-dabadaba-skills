@@ -1,3 +1,10 @@
+<!-- ATELIER-COCKPIT:BEGIN adapter=codex-repo hash=520593908e65fcd9d1706a4b2f724fba32971b9eaa53ae6a4f406807ed39ebb5 -->
+- **Governance SSOT:** Follow `~/.local/share/atelier-cockpit/governance/UNIVERSAL_AGENT_RULES.md` (`sha256=520593908e65fcd9d1706a4b2f724fba32971b9eaa53ae6a4f406807ed39ebb5`). Do not duplicate universal rules or create per-model rulebooks.
+- **Pre-Flight Alarm:** Halt before editing if a Handoff Contract or `atelierctl governance check-alarm` reports `CRITICAL_ALARM` without `override_confirmed: true`.
+- **Prompts & Packaging:** Move loose prompts from the workspace root (`~/Projects/`) or `_archive/` into `docs/prompts/vX.Y.Z/` + `INDEX.md` (`local/` if raw in public repo) and flip `status` on closeout; follow `package-management` for Linux/Windows releases.
+- **Budget & Audit:** Keep combined Codex `AGENTS.md` chain `< 32 KiB`; verify `atelierctl governance audit --repo .` (`exit 0`) and `atelier-daemon scan-secrets --all`.
+<!-- ATELIER-COCKPIT:END -->
+
 # Repository Agent Instructions (`dsh-ctf-dabadaba-skills`)
 
 Concise operating rules for coding agents modifying this repository.
