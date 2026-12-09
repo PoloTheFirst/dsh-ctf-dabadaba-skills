@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import semver from 'semver';
 import { parse as parseYaml } from 'yaml';
 import { buildIndex, renderIndex } from './generate-index.mjs';
 
@@ -114,6 +115,7 @@ function checkVersionSyncAndAtelier() {
     'versions',
     'couplings',
     'links',
+    'governance',
   ]);
   const unknownTop = Object.keys(atelier ?? {}).filter((k) => !allowedTop.has(k));
   if (atelier?.schema_version !== 1 || unknownTop.length > 0) {
@@ -693,6 +695,41 @@ function checkPromptArchiveHygiene() {
   }
 }
 
+function checkCompatibilityRanges() {
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  const dshRange = pkg?.engines?.dsh;
+  const skillPeer = pkg?.peerDependencies?.['@deepseek-ai/dsh-skill'];
+  const cordisPeer = pkg?.peerDependencies?.['@deepseek-ai/cordis'];
+  const dshAccept = ['0.2.2-rc.5', '0.2.3-alpha.2', '0.2.3', '0.2.9'];
+  const dshReject = ['0.1.9', '0.2.1', '0.3.0-alpha.1', '0.3.0', '1.0.0'];
+  const cordisAccept = ['4.1.0', '4.2.0-alpha.1', '4.2.0-alpha.3', '4.2.0'];
+  const cordisReject = ['5.0.0'];
+  const issues = [];
+  const matrix = (label, range, accept, reject) => {
+    if (typeof range !== 'string' || range.trim() === '') {
+      issues.push(`${label} range missing`);
+      return;
+    }
+    for (const opts of [undefined, { includePrerelease: true }]) {
+      const mode = opts ? 'includePrerelease' : 'plain';
+      for (const v of accept) {
+        if (!semver.satisfies(v, range, opts)) issues.push(`${label} rejects ${v} (${mode})`);
+      }
+      for (const v of reject) {
+        if (semver.satisfies(v, range, opts)) issues.push(`${label} accepts ${v} (${mode})`);
+      }
+    }
+  };
+  matrix('engines.dsh', dshRange, dshAccept, dshReject);
+  matrix('peer @deepseek-ai/dsh-skill', skillPeer, dshAccept, dshReject);
+  matrix('peer @deepseek-ai/cordis', cordisPeer, cordisAccept, cordisReject);
+  if (issues.length > 0) {
+    fail('Compatibility ranges drift: ' + issues.join('; '));
+  } else {
+    pass('Compatibility ranges accept DSH 0.2.2-rc.5/0.2.3-alpha.2/0.2.3/0.2.9 and cordis 4.1.0/4.2.0-alpha.x, reject 0.1.9/0.2.1/0.3.0-alpha.1/0.3.0/1.0.0/5.0.0 (plain + includePrerelease)');
+  }
+}
+
 async function main() {
   console.log('=== dsh-ctf-dabadaba-skills Repository Verification ===');
   const { pubVersion, expectedCode } = checkVersionSyncAndAtelier();
@@ -702,6 +739,7 @@ async function main() {
   checkIndex(skillNames, pubVersion);
   checkDocsCounts(skillNames.length);
   checkPromptArchiveHygiene();
+  checkCompatibilityRanges();
   checkSvgs();
   checkMarketMetadata();
   checkScripts();

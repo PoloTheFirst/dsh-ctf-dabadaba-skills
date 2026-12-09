@@ -69,6 +69,16 @@ drift_rules:
       - docs/TOOL_CATALOG.md
     max_commits: 5
     max_days: 30
+governance:
+  adapters:
+    - codex
+    - antigravity
+    - dsh
+  public_repo: true
+  default_model: null
+  default_effort: null
+  sync_managed_blocks: true
+  private_leak_patterns: []
 versions:
   - id: version-name
     kind: semver
@@ -80,7 +90,7 @@ versions:
     file: package.json
     regex: '"version"\s*:\s*"([^"]+)"'
     transform: bcm_version_code
-    pattern: '^1030000$'
+    pattern: '^1030100$'
 couplings: []
 links:
   - label: GitHub Repository

@@ -10,6 +10,6 @@
 
 ## Workspace Delta (User-Authored — Preserved by Sync)
 
-- **Repository:** `{{PROJECT_ID}}`
-- **Verify Commands:** `{{VERIFY_COMMANDS}}`
-- **Write Scope:** `{{WRITE_SCOPE}}`
+- **Repository:** `dsh-ctf-dabadaba-skills`
+- **Verify Commands:** `pnpm run check; node scripts/generate-index.mjs --check; atelierctl governance audit --repo .`
+- **Write Scope:** `skills/, src/, scripts/, docs/, index.json, package.json, CHANGELOG.md`
