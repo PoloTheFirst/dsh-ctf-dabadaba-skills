@@ -1,0 +1,4 @@
+# Immutable raw user prompts and imported upstream specifications, pinned by SHA-256.
+# Files listed here keep their exact bytes and are exempt from YAML frontmatter injection.
+local/deepseek-v4.1-max.md cf4db7003ed660770c88c1b912955ec0fbb7a0917220aa5c36f4eaad042ff577
+local/dsh_ctf_dabadaba_skills_carbon_prompt.md 79095a0d811b106b6c16cbf3ceed933d264ea724335e5fd7ef2c6979ff1b88e7

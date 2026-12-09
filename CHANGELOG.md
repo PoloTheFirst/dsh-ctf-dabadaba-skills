@@ -42,6 +42,6 @@
 
 - The A/B sample is 3 validation rows per arm and is reported as inconclusive: all three arms produced byte-identical candidates on two of the three items, so no accuracy delta can be claimed.
 - Several validation rows admitted as `checker_verdict` are exploit targets rather than validators, so a correct candidate can grade `checker_rejected`; those rows are reclassified in the defect ledger, not counted as solves.
-- Sealed-final coverage stayed at the Stage A/B evidence because the owner's 25.00 USD ceiling left no room for a paid final sweep.
+- Sealed-final coverage is one arm only: the released pack solved 6 of the 7 sealed final items (one on literal evidence with `lookup_risk`, one `no_solve` after two attempts), so the final set measures the release but carries no cross-arm comparison.
 
 **Version code/name: 1050000 / 1.5.0.**
