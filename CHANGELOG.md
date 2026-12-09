@@ -1,47 +1,48 @@
-## v1.5.0 (2026-12-10)
+## v1.5.1 (2026-12-10)
 
-# Cloud Blind-Solve Training, Measured-Oracle Grading & Skill Folds from Friction
+# Documentation Refresh: Release References, Helper Roster & Line Budgets
 
 ### Added
 
-- Experience corpus grown to 762 staged handouts (304 with a staged challenge tree) and 59 graded verdict rows: 33 solved, 26 ungradable or no-solve, each row carrying `candidate_sha256` and the sealed canary digest it was checked against.
-- Cloud blind-solve wave on `deepseek-account/deepseek-flash` at `reasoning_effort: max`: 12 solver runs plus a service-mode fleet, every solve graded by the per-run rotatable canary and every container torn down after grading.
-- Rootless service substrate (`harness/svc_cloud.py` + `harness/sandbox.py --service`): a per-run container on `127.0.0.1:<port>`, a fresh prefix- and length-preserving canary sealed outside the run directory, `CONNECTION_INFO.txt` as the only handed-over address, and a listener-authoritative health probe that republishes the port when the entrypoint binds elsewhere.
-- A/B harness for skill packs (`ab/arms/arm-{noskill,v140,v150}.yml`, `ab/run_ab.py`, `ab/grade_ab.py`) and a 92-row routing query set with its own validator.
-- `skills/ctf-reverse/references/dynamic-and-unpacking.md`: UPX stubs whose section tables are destroyed (detect from the stub, parse with pyelftools, three unpack paths when `upx` is absent).
-- `skills/ctf-triage/references/handout-reachability-gate.md`: a baked fallback literal on the `fopen`-failure branch is the payout when it is well-formed, never `insufficient_handout`.
+- `docs/AUDIT_REPORT.md` sections 8 and 9: a v1.5.0 delta audit (measured-oracle grading, blind-solve corpus, service substrate, skill folds) and this refresh's change record.
+- `docs/TOOL_CATALOG.md` bundled-helper index: all 10 `skills/*/scripts/*.py` helpers mapped to their owning skill before the category tables.
+- `docs/ARCHITECTURE.md`: bilingual manifest bullet (`locale/en.json`, `locale/zh.json`) and a fail-closed frontmatter bullet (camelCase keys, kebab-case strict booleans and a missing `metadata.category` are rejected).
 
 ### Changed
 
-- `skills/ctf-reverse/references/static-and-ghidra.md`: the stack-immediate transform is read from the compare site (`not`/`neg`/`add`, not only a sibling XOR key).
-- Grading is by measured oracle class: canary digest first, sealed `flag_sha256` second, checker verdict for validator handouts, and forward reproduction for dynamic-flag items - a literal match alone no longer decides a verdict.
-- Verdict writing merges by slug instead of replacing the file, and a placeholder-shaped candidate can never grade as a solve.
+- README badge, both install URLs, the catalog heading and the changelog blurb now point at `v1.5.1`; the entry tarball URL resolves at that tag.
+- README and `docs/USER_GUIDE.md` helper roster corrected from 7 to 10 scripts, with `patch_check.py` (replays probe commands) and `writeup_check.py` (executes manifest steps, can write a redacted report) called out as the two non-read-only helpers.
+- Line budgets in `docs/GUIDELINES.md`, `AGENTS.md`, `CONTRIBUTING.md` and `docs/AUDIT_REPORT.md` reconciled with the validator: a 150-line cap on every `SKILL.md` and every `references/*.md`, with no exemption for untouched skills.
+- `docs/USER_GUIDE.md`: the DSH engine range is the real union `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, and `dsh plugin allow-version` is shown with its required `--dsh-version <exact> --accept-risk` flags.
+- `docs/ARCHITECTURE.md`: `index.json` `generated_at` documented as the pinned generator constant `2026-12-07T00:00:00Z`, not a release date, and the file as build-time metadata never read at runtime.
+- `locale/en.json` and `locale/zh.json` now advertise 10 standard-library helper scripts.
+- `docs/AUDIT_REPORT.md`: release label, DSH range, shipped-catalog label, Git-tag example and archived-history range corrected; sections 5-7 marked as release-date snapshots.
 
 ### Fixed
 
-- Container health no longer reports up for a rootless port that is bound but has no listener; the runner reads the container's own `LISTEN` set and republishes the real port.
-- Service containers pass `net.ipv4.ip_unprivileged_port_start=0` per container, so a non-root entrypoint can bind port 80 without editing the host's container configuration.
-- Staging hashes the flag literal before scrubbing and strips write-up, solution and exploit files by name at any depth, so a recipe can no longer ship inside a handout.
+- Stale `v1.4.0` release references in `README.md` (badge, two install commands, catalog heading, changelog blurb) and the `v1.4.0` title in `docs/TOOL_CATALOG.md`.
+- Reference-guide count in `README.md` (48+ -> 62) and the description-word limit in `docs/AUDIT_REPORT.md` (`<=45` -> `<=55`).
+- `MERGE` target count in `docs/AUDIT_REPORT.md` (6 -> 7 skills).
 
 ### Removed
 
-- The `/tmp/abhome` A/B home: it has no credential stack, so the account provider fails with `ACCOUNT_SIGN_IN_REQUIRED` and the arms could not run; the `abh` profile in the real DSH home replaces it.
-- The fixed per-category row target for the training sweep: the corpus is a continuous stream that ends on the owner's budget stop, not on a row count.
+- The 250-line target and 500-line hard-cap wording that no longer matched `scripts/validate-repo.mjs`.
+
 ### Tests
 
-- 25 validator checks, 0 failed, including the payload-budget, vocabulary, anti-leak, tracked-artifact and deterministic-index rows.
-- Routing validator: 92 rows, 23 skills x 4, unique ids, real skill directories, split rule applied, no prompt naming a skill.
+- `pnpm run validate` -> `Summary: 25 passed, 0 failed`.
+- `pnpm run typecheck && pnpm run build` -> clean, `git diff --exit-code lib/` -> no drift.
+- `node scripts/generate-index.mjs --check` -> up to date; `python3 -m py_compile skills/*/scripts/*.py` -> clean.
 
 ### Verified
 
-- `node scripts/validate-repo.mjs` - 25 passed, 0 failed (after the two skill folds of this release).
-- Service fleet: 15 containers brought up across two waves, every solve graded by its own sealed canary, zero canary bytes inside a solver workspace.
-- A/B isolation proven by a skill-listing probe: the no-skill arm sees zero `ctf-*` skills, both skill arms see all 23.
+- All 23 `skills/*/SKILL.md` frontmatter versions, `package.json`, `version.txt`, `atelier.yaml` (`^1050100$`) and `index.json` agree on 1.5.1.
+- `dsh-ctf-dabadaba-skills-1.5.1.tgz` built with `pnpm pack` and attached to the v1.5.1 GitHub release; install URL in README verified against the uploaded asset name.
+- No `skills/*/SKILL.md` body and no `src/` file changed: the release is documentation and version identity only.
 
 ### Known limitations
 
-- The A/B sample is 3 validation rows per arm and is reported as inconclusive: all three arms produced byte-identical candidates on two of the three items, so no accuracy delta can be claimed.
-- Several validation rows admitted as `checker_verdict` are exploit targets rather than validators, so a correct candidate can grade `checker_rejected`; those rows are reclassified in the defect ledger, not counted as solves.
-- Sealed-final coverage is one arm only: the released pack solved 6 of the 7 sealed final items (one on literal evidence with `lookup_risk`, one `no_solve` after two attempts), so the final set measures the release but carries no cross-arm comparison.
+- Documentation-only release: no capability, skill or behavior change; v1.5.0 remains the latest feature release.
+- `pnpm pack` ships `lib/`, `locale/`, `index.json`, `package.json`, `skills/` and `assets/` by design, so the corrected `docs/` prose is visible on GitHub and in the repository, not inside the tarball.
 
-**Version code/name: 1050000 / 1.5.0.**
+**Version code/name: 1050100 / 1.5.1.**

@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 ## Making Changes
 
 1. Read [docs/GUIDELINES.md](docs/GUIDELINES.md) before adding or editing any `SKILL.md`.
-2. Keep skills concise (`<250` lines target, `<500` hard cap) and put detailed lookup tables under `skills/<name>/references/`.
+2. Keep skills concise (`<=150` lines, enforced by `scripts/validate-repo.mjs`) and put detailed lookup tables under `skills/<name>/references/`.
 3. If you edit `src/index.ts`, rebuild `lib/` (`pnpm run build`) and commit the updated `lib/` files so `github:` installs stay build-free.
 4. Keep public docs strictly standard SemVer and verify all relative Markdown links.
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (numpy, scipy, safetensors, onnx, onnxruntime, h5py); optional torch, tensorflow, jax, fickling, modelscan, netron, scikit-learn, adversarial-robustness-toolbox, foolbox, cleverhans, textattack, shap, lime, captum, garak, pyrit, promptfoo, llm-guard, tiktoken, ollama, vllm, gguf, jq.
 metadata:
   category: ai-ml
-  version: "1.5.0"
+  version: "1.5.1"
   upstream: "ljagiello/ctf-skills & CTF Tooling Atlas (MIT, expanded clean-room)"
 ---
 

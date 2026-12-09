@@ -7,7 +7,7 @@ All skills in `dsh-ctf-dabadaba-skills` follow the open AAIF `agentskills.io` v1
 ```text
 skills/
   <skill-name>/
-    SKILL.md           # Required entrypoint (<250 lines target, 500 hard cap)
+    SKILL.md           # Required entrypoint (150-line hard cap enforced by scripts/validate-repo.mjs)
     references/        # Optional domain checklists, tables, and command refs
     scripts/           # Optional portable, executable read-only helpers
     assets/            # Optional static templates/diagrams
@@ -26,7 +26,7 @@ license: MIT
 compatibility: python3 >= 3.10, tool-a, tool-b.
 metadata:
   category: misc
-  version: "1.4.0"
+  version: "1.5.1"
   upstream: "clean-room"
 ---
 ```
@@ -37,7 +37,7 @@ metadata:
 
 ## 3. Body & Local-LLM Clarity Rules
 
-1. Target **40–220 lines** (never exceed 500 lines). Move long reference tables and command lists into `references/*.md`.
+1. Target **40–150 lines** (the repository validator rejects anything above 150, stricter than the AAIF 500-line ceiling). Move long reference tables and command lists into `references/*.md`.
 2. Use numbered sequential steps, short decision tables, capability probes (`command -v`), and explicit handoff boundaries so quantized or smaller local models follow the right tool path without thrashing.
 3. Modern tooling only: Python 3 (`pycryptodome`, `sympy`, `gmpy2`, `z3`), Volatility 3 (`vol -f`), `ffuf`/`feroxbuster`, `tshark`, Foundry (`cast`/`forge`), `sigrok-cli`.
 4. Maintain strict defensive/analytical hygiene: zero functional exploit generators, web shells, C2/evasion code, private CTF flags, tokens, or hardcoded user paths.
@@ -57,10 +57,10 @@ metadata:
 ## 6. Progressive Disclosure Budget
 
 - Every file under `skills/<name>/references/` and `skills/<name>/scripts/` must be linked from that skill's `SKILL.md`; an unlinked file is unreachable and fails validation.
-- For new or edited skills, `SKILL.md` stays `<=150` lines, each `references/*.md` stays `<=150` lines, and a skill carries at most 2 helper scripts. The section 3 caps (250 target, 500 hard fail) still apply to untouched skills.
+- Every skill, new or untouched, keeps `SKILL.md` at `<=150` lines, each `references/*.md` at `<=150` lines, and at most 2 helper scripts; `scripts/validate-repo.mjs` enforces those limits with no exemption.
 
 ## 7. Versioning & Release Hygiene
 
-- Public surfaces (`package.json`, `README.md`, `skills/*/SKILL.md`, Git tags) use standard **SemVer** (`1.4.0` / `v1.4.0`).
+- Public surfaces (`package.json`, `README.md`, `skills/*/SKILL.md`, Git tags) use standard **SemVer** (`1.5.1` / `v1.5.1`).
 - Root `CHANGELOG.md` follows the single-current-release seven-section format, with earlier releases archived under `docs/history/`.
 - Update `atelier.yaml` and `version.txt`, and run `pnpm run check` before opening a release PR.

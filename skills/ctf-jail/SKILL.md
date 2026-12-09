@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, bash, node, seccomp-tools (optional), gdb (optional)
 metadata:
   category: jail
-  version: "1.5.0"
+  version: "1.5.1"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, EvanThomasLuke/Awesome-AI-Hacking-Agents (MIT)"
 ---
 

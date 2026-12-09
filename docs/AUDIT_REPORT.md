@@ -1,8 +1,8 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.5.0`  
+**Release:** `1.5.1`  
 **Audit Date:** 2026-12-10  
-**Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
+**Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
 
 ---
@@ -20,7 +20,7 @@ The read-only archive contained **26 `SKILL.md` directories** from two distinct 
 | :--- | :--- | :--- | :--- |
 | **Broken DSH Invocation Flags** | `ctf-ai-ml`, `ctf-malware`, `ctf-osint`, `ctf-web` (all 9 top-level) | `disable-model-invocation: true` disables auto-routing on 4 core categories; `metadata.user-invocable: "false"` uses string values nested under `metadata` instead of top-level booleans. | Remove broken overrides; rely on DSH boolean defaults (`modelInvocable: true`, `userInvocable: true`) and only emit top-level boolean flags when intentionally overriding. |
 | **Hardcoded Non-DSH Tooling** | All 9 top-level skills | `allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch` and Claude-Code-specific `compatibility` strings. | Replace with portable CLI tool requirements in `compatibility` and omit Claude-only `allowed-tools`. |
-| **Line & Token Budget Overruns** | `ctf-misc` (515 lines), `ctf-forensics` (381 lines), `ctf-crypto` (334 lines); 70–90-word descriptions | Exceeds AAIF 500-line hard limit (`ctf-misc`) and ~100-token startup catalog budget; degrades local-LLM skill selection. | Rewrite all `SKILL.md` bodies under `<220` lines with concise third-person descriptions (`<=45` words) and move tables/details to `references/`. |
+| **Line & Token Budget Overruns** | `ctf-misc` (515 lines), `ctf-forensics` (381 lines), `ctf-crypto` (334 lines); 70–90-word descriptions | Exceeds AAIF 500-line hard limit (`ctf-misc`) and ~100-token startup catalog budget; degrades local-LLM skill selection. | Rewrite all `SKILL.md` bodies under `<220` lines with concise third-person descriptions (`<=55` words) and move tables/details to `references/`. |
 | **Flat Sibling `.md` Dump & Broken Links** | All 9 top-level skills; `ctf-malware` (5 broken links) | 13–23 `.md` files dumped at skill root instead of `references/`; `ctf-malware/SKILL.md` links to nonexistent `scripts-and-obfuscation.md`. | Consolidate into AAIF `references/` subdirectories; verify 0 broken relative links via `scripts/validate-repo.mjs`. |
 | **Technical Rot & Host Coupling** | `ctf-forensics`, `ctf-reverse`, `ctf-pwn`, `ctf-misc`, `DSH-CTF-Mode/ghidra-core`, `analysis-session` | Legacy Volatility 2 (`vol.py` / `volatility -f`), Python 2 syntax, ambiguous `pycrypto` vs. `pycryptodome`, hardcoded user/home paths, and 105-file vendored `ghidra-rpc` daemon. | Modernize to Volatility 3 (`vol -f`), `ffuf`/`feroxbuster`, Python 3 (`pycryptodome`, `z3`, `pwntools`), `tshark`, `ghidra` headless CLI, and zero hardcoded paths. |
 | **Language & Runtime Coupling** | All 17 `DSH-CTF-Mode` skills | Chinese-only prose coupled to proprietary host hooks (`plugins/analysis-orchestration`, `runtime/analysis-v1`), plus 3 duplicate slugs (`ctf-crypto`, `ctf-misc`, `ctf-web`). | Extract high-signal analytical methodology into clean English skills; drop host-coupled orchestration plugins. |
@@ -86,9 +86,9 @@ The read-only archive contained **26 `SKILL.md` directories** from two distinct 
 
 ### 3.3 Verdict Totals
 
-- **Local Skills Audited:** 26 (`KEEP`: 0 verbatim, `REWRITE`: 4 standalone, `MERGE`: 20 consolidated into 6 skills, `DROP`: 2)
+- **Local Skills Audited:** 26 (`KEEP`: 0 verbatim, `REWRITE`: 4 standalone, `MERGE`: 20 consolidated into 7 skills, `DROP`: 2)
 - **Internet & Atlas Candidates Benchmarked:** CTF Tooling Atlas (23 sections + 7 appendices), Kali Everything, Ehekatl CTF Tools (`79/79` tools matched), `awesome-ctf`, `ctf-wiki`, and 2025–2026 competition archives (`ADD_NEW`: 12 clean-room specialist skills total, `DROP`: 2 bloated aggregators).
-- **Final Shipped Flat Catalog (`v1.4.0`):** **23 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-api`, `ctf-blockchain`, `ctf-cloud`, `ctf-crypto`, `ctf-forensics`, `ctf-game-vm`, `ctf-hardware`, `ctf-jail`, `ctf-live`, `ctf-malware`, `ctf-misc`, `ctf-mobile`, `ctf-network`, `ctf-osint`, `ctf-ppc`, `ctf-pwn`, `ctf-reverse`, `ctf-science`, `ctf-stego`, `ctf-triage`, `ctf-web`, `ctf-writeup`) covering **400+ CTF tools** across Linux/Kali, Windows/Active Directory, niche competition platforms (Game Boy `.gb`/`.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN/check-digits, quantum/bio/chem/astro/healthcare), live Attack-Defense/KotH, reproducible writeups, and curated online web tools (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md)).
+- **Final Shipped Flat Catalog (`v1.5.0`):** **23 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-api`, `ctf-blockchain`, `ctf-cloud`, `ctf-crypto`, `ctf-forensics`, `ctf-game-vm`, `ctf-hardware`, `ctf-jail`, `ctf-live`, `ctf-malware`, `ctf-misc`, `ctf-mobile`, `ctf-network`, `ctf-osint`, `ctf-ppc`, `ctf-pwn`, `ctf-reverse`, `ctf-science`, `ctf-stego`, `ctf-triage`, `ctf-web`, `ctf-writeup`) covering **400+ CTF tools** across Linux/Kali, Windows/Active Directory, niche competition platforms (Game Boy `.gb`/`.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN/check-digits, quantum/bio/chem/astro/healthcare), live Attack-Defense/KotH, reproducible writeups, and curated online web tools (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md)).
 
 ---
 
@@ -98,14 +98,16 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.4.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` and `docs/history/v1.1.0.md`.
-- [x] All 23 `skills/*/SKILL.md` pass AAIF schema, `<250`-line target (`<500` hard cap), strict boolean DSH flag, relative link, and zero-host-path checks.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.5.1`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.5.0.md`.
+- [x] All 23 `skills/*/SKILL.md` pass AAIF schema, the `<=150`-line validator cap, strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
-- [x] All 7 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` + functional smoke tests; secret/PII/host-path scan passes with zero findings across all repository files.
+- [x] All 10 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` plus a compile check; secret/PII/host-path scan passes with zero findings across all repository files.
 
 ---
 
 ## 5. v1.3.0 Delta Audit (2026-12-07)
+
+Counts quoted in sections 5-7 are the snapshot taken at that release; the current counts are in sections 8 and 9.
 
 Scope: the `ctf-jail` category gap, the machine-readable registry, validator v2, and the Phase 0 prompt-archive move.
 
@@ -184,3 +186,55 @@ Scope: DSH `0.2.3-alpha.2` compatibility, the Atelier governance block, docs par
 
 - 24 validator rows: anti-flag-leak scan with a synthetic positive, per-skill disclosure budget, training-artifact exclusion, and the three rows that keep derived counts honest.
 - `npm run check` -> 24 passed, 0 failed; `node scripts/generate-index.mjs --check` -> up to date; `atelierctl governance audit --repo .` -> exit 0.
+
+---
+
+## 8. v1.5.0 Delta Audit (2026-12-10)
+
+Scope: measured-oracle grading, the cloud blind-solve wave, the rootless service substrate, and two skill folds.
+
+### 8.1 Grading
+
+- A verdict is decided by measured oracle class, in order: sealed canary digest, sealed `flag_sha256`, validator checker verdict, then forward reproduction for dynamic-flag items. A literal string match alone no longer grades a solve.
+- Verdict rows merge by slug instead of replacing the file, and a placeholder-shaped candidate can never grade as a solve.
+
+### 8.2 Corpus and Service Fleet
+
+- 762 staged handouts (304 with a staged challenge tree) and 59 graded verdict rows: 33 solved, 26 ungradable or no-solve, each carrying `candidate_sha256` and the sealed canary digest it was checked against.
+- Rootless service substrate on `127.0.0.1:<port>`: a fresh prefix- and length-preserving canary sealed outside the run directory, `CONNECTION_INFO.txt` as the only handed-over address, and a listener-authoritative health probe. 15 containers across two waves, zero canary bytes inside a solver workspace.
+
+### 8.3 Skill Folds From Friction
+
+- `skills/ctf-reverse/references/dynamic-and-unpacking.md`: UPX stubs whose section tables are destroyed - detect from the stub, parse with pyelftools, three unpack paths when `upx` is absent.
+- `skills/ctf-reverse/references/static-and-ghidra.md`: the stack-immediate transform is read from the compare site (`not`/`neg`/`add`, not only a sibling XOR key).
+- `skills/ctf-triage/references/handout-reachability-gate.md`: a baked fallback literal on the `fopen`-failure branch is the payout when well-formed, never `insufficient_handout`.
+
+### 8.4 Gate
+
+- 25 validator rows: `node scripts/validate-repo.mjs` -> 25 passed, 0 failed (after the two skill folds of this release).
+- Routing query set: 92 rows, 23 skills x 4 query shapes, unique ids, every skill directory real.
+
+### 8.5 Known Limitations
+
+- The A/B sample is 3 validation rows per arm and is reported as inconclusive: all three arms produced byte-identical candidates on two of the three items, so no accuracy delta can be claimed.
+- Sealed-final coverage is one arm only: the released pack solved 6 of the 7 sealed final items, so the final set measures the release but carries no cross-arm comparison.
+
+---
+
+## 9. v1.5.1 Documentation Refresh (2026-12-10)
+
+Scope: prose, locale manifests, and version identity. No `skills/*/SKILL.md` body and no `src/` file changed.
+
+### 9.1 Corrections
+
+- Release identity: the README badge, both install URLs, the catalog heading and the changelog blurb were pinned at `v1.4.0` while `v1.5.0` was current; all now point at `v1.5.1`, where the entry tarball actually exists.
+- Helper roster: README, USER_GUIDE, ARCHITECTURE, AUDIT_REPORT, TOOL_CATALOG and both locale manifests said 7 helpers; 10 exist. `patch_check.py` replays probe commands and `writeup_check.py` executes manifest steps and can write a redacted report, so the old "all read-only" claim is corrected to eight read-only plus those two.
+- Line budgets: GUIDELINES, AGENTS, CONTRIBUTING and AUDIT_REPORT described a 250-line target with a 500-line hard cap; `scripts/validate-repo.mjs` enforces a 150-line cap on every `SKILL.md` and every `references/*.md`.
+- Counts: reference guides 48+ -> 62, description limit `<=45` -> `<=55` words, `MERGE` targets 6 -> 7 skills.
+- Contract details: the DSH engine range is the real union `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`; `dsh plugin allow-version` is shown with `--dsh-version <exact> --accept-risk`; `index.json` `generated_at` is documented as the pinned generator constant, not a release date.
+- History: the archived list runs `docs/history/v1.0.0.md` through `docs/history/v1.5.0.md`, and sections 5-7 are marked as release-date snapshots.
+
+### 9.2 Gate
+
+- `pnpm run typecheck && pnpm run build` -> clean, `git diff --exit-code lib/` -> no drift.
+- `pnpm run validate` -> 25 passed, 0 failed; `node scripts/generate-index.mjs --check` -> up to date; `python3 -m py_compile skills/*/scripts/*.py` -> clean.

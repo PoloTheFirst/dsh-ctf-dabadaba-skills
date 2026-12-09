@@ -1,6 +1,6 @@
 {
   "name": "dsh-ctf-dabadaba-skills",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "packageManager": "pnpm@12.25.1",
   "description": "Curated, AAIF-compliant CTF agent skills packaged as a DeepSeek Harness (DSH) Cordis plugin bundle.",
   "icon": "assets/icon-180.png",

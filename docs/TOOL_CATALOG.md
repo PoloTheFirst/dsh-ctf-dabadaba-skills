@@ -1,4 +1,4 @@
-# Comprehensive CTF Tool Catalog (`v1.4.0`)
+# Comprehensive CTF Tool Catalog (`v1.5.1`)
 
 Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientific, live-ops, and online web CTF tools** integrated across all **23 skills** in `dsh-ctf-dabadaba-skills`—synthesized from the CTF Tooling Atlas, Kali Linux (`kali-linux-everything`), Ehekatl CTF Tools, `awesome-ctf`, `ctf-wiki`, `DSH-CTF-Mode`, and 2025–2026 competition archives.
 
@@ -31,6 +31,8 @@ Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientifi
 | **`ctf-hardware`** | `unblob`, `binwalk`, `firmware-mod-kit`, `unsquashfs`/`sasquatch`/`ubi_reader`/`jefferson`, `UEFITool`/`UEFIExtract`/`chipsec`/`ME_Cleaner`/`ifdtool`/`EDK2`/`coreboot`, `EMBA`/`FACT`/`FirmAE`, `QEMU`, `sigrok-cli`/`PulseView`, `can-utils`/`SocketCAN`/`python-can`/`udsoncan`/`SavvyCAN`/`Caring Caribou`, `inspectrum`/`URH`/`GnuRadio`/`gqrx`/`sdr++`/`rtl_433`, `SatDump`/`gpredict`/`gnss-sdr`/`Skyfield`, `iverilog`/`verilator`/`gtkwave`/`yosys`/`nextpnr`/`LiteX`/`Logisim`/`Digital`, `ngspice`, `Proxmark3`/`libnfc`/`nfcpy`/`mfoc`/`GlobalPlatformPro`/`Cardpeek`/`pyemv`/`SIMtrace`, `OpenOCD`/`esptool`/`flashrom`/`Bus Pirate`, `ChipWhisperer` | `Saleae Logic 2`, `PulseView`, `SavvyCAN`, `Vivado`/`Quartus`, `Proxmark3` | `Flipper Zero`, `ChameleonMini`, `TLE`/`APRS`/`ADS-B` telemetry |
 | **`ctf-cloud`** | `docker`/`podman`, `dive`, `skopeo`, `umoci`, `crane`, `trivy`, `grype`, `syft`, `hadolint`, `docker-bench-security`, `kubectl`, `k9s`/`kubectx`/`stern`, `kind`/`k3s`, `kube-bench`/`kube-hunter`/`kubeaudit`, `checkov`/`tfsec`, `ScoutSuite`/`Prowler`, `CloudMapper`/`PMapper`/`enumerate-iam`, `Steampipe`/`CloudQuery`, `AzureHound`/`ROADTools`/`Stormspotter`, `S3Scanner`/`CloudEnum`/`GCPBucketBrute`, `aws`/`gcloud`/`az`, `helm`, `BloodHound`, `Impacket`, `NetExec`, `enum4linux-ng`, `ldapsearch`, `Certipy` | `SharpHound`, `ADExplorer`, `PingCastle`, `Purple Knight` | Cloud console policy simulators & OCI registry APIs |
 | **`ctf-jail`** | `python3` (`ast`, `sys.audit` hooks), `seccomp-tools`, `strace`/`ltrace`, `capsh`/`getcap`, `bwrap`/`nsjail`/`firejail`, `docker inspect`/`podman`, `ldd`, GTFOBins lookups, `jail_static_matrix.py` | AppContainer and Job Object probes, LOLBAS lookups | **GTFOBins**, **LOLBAS**, `seccomp-tools dump`, AST explorers |
+
+**Bundled helper scripts (10):** `jwt_inspect.py` (`ctf-api`), `crypto_triage.py` (`ctf-crypto`), `artifact_triage.py` (`ctf-forensics`), `jail_static_matrix.py` (`ctf-jail`), `patch_check.py` (`ctf-live`), `decode_chain.py` (`ctf-misc`), `pcap_triage.py` (`ctf-network`), `binary_triage.py` (`ctf-reverse`), `science_probe.py` (`ctf-science`), `writeup_check.py` (`ctf-writeup`).
 
 ### 1.1 Jail / Sandbox Depth Payload (`ctf-jail`)
 

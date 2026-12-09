@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10; optional qiskit, qiskit-aer, cirq, pennylane, stim, pytket, qutip, biopython, pysam, seqkit, samtools, bcftools, blast, rdkit, openbabel, astropy, healpy, skyfield, uproot, pydicom, dcmtk, nibabel.
 metadata:
   category: science
-  version: "1.5.0"
+  version: "1.5.1"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 
