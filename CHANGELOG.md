@@ -1,6 +1,6 @@
 ## v1.5.0 (2026-12-10)
 
-# Cloud blind-solve training, measured-oracle grading, and skill folds from friction
+# Cloud Blind-Solve Training, Measured-Oracle Grading & Skill Folds from Friction
 
 ### Added
 
