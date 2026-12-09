@@ -18,3 +18,5 @@
   - URL path dot segments (`..`, `%2f`, `;param`), trailing slashes, and case sensitivity.
   - Trust boundaries on `X-Forwarded-For`, `X-Forwarded-Host`, and `Host` headers.
   - Content-Length vs. Transfer-Encoding framing consistency.
+- **Self-SSRF request splitting:** a server-side client that forwards an attacker-named header and POSTs to `127.0.0.1:<proxy>` hands you the framing - `urllib3` adds its own `Content-Length` only when the caller supplied none, so a short supplied length cuts the body at a chosen offset (`&stuff=`) and the proxy parses the remainder as a pipelined `POST /give_flag` carrying `X-Real-IP: 127.0.0.1`, a trust header only a container-local origin can satisfy. Check every endpoint that `urlopen`s an internal host with a parameter string built unencoded.
+- **Filtered read path vs. unfiltered render path:** escaping on one route does not protect another that prints the same field (`|safe`, `Markup`, `dangerouslySetInnerHTML`); enumerate every render path before assuming the filter holds.

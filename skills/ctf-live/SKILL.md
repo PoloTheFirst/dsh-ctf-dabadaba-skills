@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with git, docker, tmux, tcpdump/tshark, curl, jq; optional ansible, prometheus, grafana, suricata, zeek, osquery, fail2ban, parallel.
 metadata:
   category: live
-  version: "1.4.0"
+  version: "1.5.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 
@@ -42,6 +42,29 @@ ss -lntup && docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'
 - **KotH stability:** In King-of-the-Hill, harden authorized persistence/monitoring strictly within competition rules and prioritize clean availability over aggressive disruption.
 - **Team coordination:** Maintain a shared live board (`service | owner | SLA status | known vuln | patch deployed | last updated`) to prevent duplicate effort and colliding restarts.
 - **Capture evidence for post-game:** Archive rotating PCAPs, patch diffs (`git diff`), and incident timestamps cleanly for `ctf-writeup`.
+
+## Step 4 — Offline Patch Drills (practice, self-graded)
+
+Friction this closes: a patch that reads fine in review and still leaks on the tick, because nobody
+proved it before deploy. Drill the read-decide-prove loop offline, on local fixtures only.
+
+```bash
+python3 scripts/patch_check.py audit fix.patch          # verdict per touched file in ~60s
+python3 scripts/patch_check.py replay drill/manifest.json   # local repro probes, exit 0 = all pass
+git apply --check fix.patch                             # applies cleanly before you touch anything
+```
+
+Three drills (path traversal, command injection, filter-versus-parameterisation) with fixtures,
+patches and manifests in [references/ad-patch-drills.md](references/ad-patch-drills.md). Pass
+condition each time: the exploit probe fails unpatched, passes patched, and the legitimate checker
+probe stays green in both runs.
+
+Not solvable offline: tick pressure, opponent traffic, checker request bytes, and multi-service
+blast radius. Drills train the loop, not the clock.
+
+## Scripts
+
+- [scripts/patch_check.py](scripts/patch_check.py) — `audit` grades a unified diff per touched file (guards added, sinks removed, verdict); `replay` runs a JSON probe manifest against a local fixture and exits 0 only when every probe passes.
 
 ## References
 

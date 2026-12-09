@@ -38,5 +38,12 @@ analyzeHeadless /tmp/ghidra_proj ctf_proj -import <binary> -postScript ExportDec
 ## Stack-Immediate Payload Tables
 
 - **Absent from `strings`, built on the stack:** a payload materialised by consecutive `mov BYTE PTR [rbp-disp], imm8` stores (`c6 85 <disp32> <imm8>` or `c6 45 <disp8> <imm8>`) never lands in `.rodata`.
-- Dump every such store in dispatch order, take the key from the `mov esi,0xffffffNN` that feeds the sibling xor loop, XOR each immediate with it, and read the string.
+- Dump every such store in dispatch order and recover the transform from the compare site, not from a remembered recipe: the sibling loop is not always `xor`. It can be `not eax` (`f7 d0`), `neg`, `add`/`sub` with the immediate, or an xor with a key loaded from another register or a `.data` word - read the instruction that produces the compared value and invert that operation, then check the decoded bytes are printable.
+- When a key constant feeds the loop, take it from the `mov esi,0xffffffNN`/`movabs` that reaches the loop register; when the comparison is `not`-based there is no key at all and each immediate is inverted in place (`~b & 0xff`).
 - A long run of stack byte-immediates feeding one `strcmp` is a complete offline payout for the Step 0 reachability gate.
+
+## NativeAOT Images (Hydrated Strings)
+
+- Recognition: a stripped ELF with a `.dynsym` of roughly 170 stale symbols that resolve to nothing, no CLR header, and a NOBITS `.hydrated` section - `ILSpy`/`dnSpyEx`/`ilspycmd` have no metadata to read and will look empty.
+- The frozen blob is hydrated at startup into an anonymous mapping, so the file bytes are not the live strings; `break listen`, then `info proc mappings` and `dump memory` the anonymous range matching the `.hydrated` size, and search that dump.
+- Resolve a `lea r, [rip+disp32]` target against the hydration base by comparing the characters at `target+0x0c` (past the string-object header), never against the file blob.

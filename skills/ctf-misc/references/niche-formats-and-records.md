@@ -52,3 +52,11 @@ python3 -c "from datetime import datetime, timezone; print(datetime.fromtimestam
 - Trap: assuming a data-dependent grammar requires the original dictionary to decode.
 - Fallback: re-implement the selection rule, invert it step by step, and require an exact round trip on the shipped sample.
 - Verify: the round trip reproduces the compressed stream byte-for-byte before the flag stream is decoded.
+
+## Service-Side Format Strings on Solver Input
+
+- Trigger: the service runs solver text through `str.format(...)`, `%`, or `string.Template` on a filename or message, then acts on the result - `title.format(file=save_file)` feeding `open(path)`.
+- Field traversal: `str.format` resolves attribute and item lookups inside the braces, so `/nonexistent/{file.__init__.__globals__[FLAG]}` walks from the supplied object to its function, to that function's module globals.
+- Why `__globals__` pays: every function defined in the service's module carries that module's namespace, so a secret held as `FLAG = os.getenv("FLAG")` is reachable even when no flag file exists on disk.
+- Exfil: force the open to fail and let the error quote the formatted path - `FileNotFoundError` echoes the path, so the resolved secret arrives in the reply.
+- Boundary: route here when the sink is `format`/`%`/`Template` on a filename or message; a web render sink or an interpreter-level filter belongs to `ctf-web`/`ctf-jail`.

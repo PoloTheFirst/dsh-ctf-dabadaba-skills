@@ -53,6 +53,9 @@
 - GTFOBins and LOLBAS are lookup tables for a permitted binary that can read, write, or spawn; match the exact version and flags.
 - Wildcards can encode paths without naming them: /???/???, /bin/c?t, and glob order arguments to a permitted tool.
 - IFS, $0, brace slicing, and ANSI-C quoting build strings that a naive filter never sees.
+- Whitespace-free allowlists (`set("cpctf" + string.punctuation)`: no space, tab, or newline) forbid argv outright - with no separator no command name can form, so build none: the 9-character `$(</f*/*)` lets the glob `/f*/*` resolve to `/flag/flag.txt` without ever typing `l`, `a`, or `g`, and bash's `$(<file)` shortcut reads it inside the substitution.
+- The diagnostic is the dump channel: a payload that is not a valid command makes bash print `<file content>: command not found` on stderr.
+- Proof of a glob read is two independent globs returning identical bytes; a single match is a coincidence.
 
 ## 6. Reachability matrix
 
@@ -63,3 +66,11 @@ Ask in this order, stop at the first yes: can I call an arbitrary function, can 
 - Reproduce with the same interpreter build; minor versions differ in what __subclasses__ exposes.
 - Prefer deterministic primitives (fixed subclass index search) over index guessing that shifts with imports.
 - Keep a stripped-down minimal payload next to the working one; it is the evidence that the primitive, not luck, produced the flag.
+
+## 8. Compiler-generated C (translate-c)
+
+- Family: any language whose compiler emits generated C from attacker-supplied strings - Zig `@cDefine`/`@cInclude` values, Nim `{.emit.}`, Rust build scripts that write a `.c`.
+- Zig writes an `@cDefine` value verbatim into the replacement list of the generated `cimport.h` `#define` and honours newlines, so the value `1\nenum\n#include "/app/flag.txt"\n;` becomes a real `#include` and the flag's bytes enter the translation unit as C tokens.
+- Readback: in `enum <tokens>` the tag is the flag prefix and the first enumerator is the body; translate-c exposes both as C declaration names, so loop `@typeInfo(c).Struct.decls`, join the names into a string, and surface it with `@compileError`.
+- Recognition: a blacklist that rejects only `@` immediately followed by `cInclude`/`embedFile` watches the wrong string - the value of `@cDefine` is the injection point.
+- Residual limitation: the decl-name channel needs an identifier-shaped body; a body starting with a digit yields only octal/suffix diagnostics and needs a second primitive.

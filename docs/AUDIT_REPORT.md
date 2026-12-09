@@ -1,8 +1,8 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.4.0`  
-**Audit Date:** 2026-12-07  
-**Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `0.2.2-rc.5`), AAIF `agentskills.io` v1  
+**Release:** `1.5.0`  
+**Audit Date:** 2026-12-10  
+**Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
 
 ---

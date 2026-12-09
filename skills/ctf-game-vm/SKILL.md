@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, ghidra (GhidraBoy/GhidraSwitch/console loaders), radare2, z3-solver; optional mgbdis, PyBoy, SameBoy, mGBA, BizHawk, Mesen, FCEUX, Snes9x, melonDS, DuckStation, PCSX2, PPSSPP, MAME, RetroArch, AssetRipper, Il2CppDumper, Cpp2IL, gdsdecomp, UndertaleModTool, JPEXS, spirv-dis.
 metadata:
   category: game-vm
-  version: "1.4.0"
+  version: "1.5.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode & CTF Tooling Atlas (MIT)"
 ---
 
@@ -26,7 +26,10 @@ sha256sum target.* && file -b target.* && xxd -l 64 target.*
 | `.gb`, `.gbc` (`0x104` logo), `.gba`, `.nes`, `.sfc`, `.n64`, `.nds`/`.3ds`, `.nsp`/`.nro` | Nintendo handhelds & consoles | `SameBoy`/`BGB`/`PyBoy`/`mGBA`/`VBA-M`/`BizHawk`, `Mesen`/`FCEUX`/`Snes9x`, `Mupen64Plus`, `DeSmuME`/`melonDS`/`Citra`, `Ryujinx`/`hactool`, `GhidraBoy`/`ghidra-gba`/`GhidraSwitch`/`n64loaderwv` | [references/retro-roms-and-gameboy.md](references/retro-roms-and-gameboy.md) |
 | `.iso`/`.cue`/`.xbe`/`.chd`, `.sav`/save-states | PlayStation 1/2/3/4/PSP, Xbox, Dreamcast, Arcade, saves | `DuckStation`, `PCSX2` (`ghidra-emotionengine`), `RPCS3`, `GhidraOrbis`, `PPSSPP`, `Xenia` (`ghidra-xbe`), `Flycast`, `MAME`, `RetroArch`, `PKHeX`, `BizHawk Lua`, `ImHex`/`Kaitai Struct` | [references/retro-roms-and-gameboy.md](references/retro-roms-and-gameboy.md) |
 | `libil2cpp.so`/`Assembly-CSharp.dll`/`.pck`/`.rpa`/`.win`/`.swf`/`.sb3`/`.asar`/`.p8.png` | Unity, Godot, Ren'Py, RPG Maker, GameMaker, Flash, Scratch, Wolf RPG, KiriKiri, Electron, PICO-8 | `AssetRipper`/`UABE`/`AssetStudio`/`Il2CppDumper`/`Cpp2IL`/`ILSpy`, `gdsdecomp`, `unrpa`, `UndertaleModTool`, `JPEXS`/`Ruffle`, `TurboWarp`, `Wolf RPG`/`KiriKiri`, `asar`, `p8tool` | [references/engines-shaders-and-vms.md](references/engines-shaders-and-vms.md) |
+| `.npz`/`.npy` (`\x93NUMPY`), a small-dtype array named as a bitmap | numpy image-flag sink - a bitmap, not a VM | `numpy.load` -> `reshape` -> 6-pixel glyph decode; no emulator involved | [references/engines-shaders-and-vms.md](references/engines-shaders-and-vms.md) |
 | `.spv` (`0x07230203`), `.ptx`, `.mca`, custom VM | Vulkan/GL SPIR-V, CUDA, Minecraft NBT, custom VM | `spirv-dis`, `nbtlib`/`anvil-parser`, custom Python disassembler + `z3` | [references/engines-shaders-and-vms.md](references/engines-shaders-and-vms.md) |
+
+- **Image-flag sink (`.npz` numpy bitmap):** `numpy.load` the array, `reshape` to the declared `(h, w)`, slice 6-pixel glyph cells and decode each against a bitmap font - there is no VM to emulate. A binary image sink is only gradable when the runner can render the canary into that bitmap; if it cannot, report `EXTERNAL_UNSOLVABLE` naming the sink path instead of guessing glyphs.
 
 ## Step 2 — Systematic Analysis Strategy
 

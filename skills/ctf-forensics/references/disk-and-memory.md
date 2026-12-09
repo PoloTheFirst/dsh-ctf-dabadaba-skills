@@ -49,8 +49,8 @@ istat -o <start_sector> disk.img <inode>
 
 - **Pixels are evidence:** a text-only leak scan passes author screenshots that carry the answer in a solved terminal; treat every shipped image as a candidate container.
   - Trap: concluding 'no leak' from `strings`/`grep` when the handout ships screenshots under `assets/`.
-  - Fallback: for each image of at least 100 KB, OCR it or eyeball terminal, chat, and browser chrome, then compare the rendered text against the sealed flag hash.
-  - Verify: the OCR'd token hashes to the sealed digest, or the audit row records the file as reviewed and clean.
+  - Fallback: for each image of at least 100 KB, OCR it or eyeball terminal, chat, and browser chrome, then compare the rendered text against the manifest digest.
+  - Verify: the OCR'd token hashes to the manifest digest, or the audit row records the file as reviewed and clean.
 
 ## Small-Text Carve & Render
 

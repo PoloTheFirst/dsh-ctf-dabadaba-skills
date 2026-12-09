@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (z3-solver, fonttools, mido, pillow, numpy), 7z, tar, diff, zbarimg, tesseract, jq; optional ImHex, CyberChef CLI, ciphey, pywhat, isbnlib, python-stdnum, schwifty, qrencode, dmtxread, cvc5, ortools, minizinc, python-sat, clingo, pulp, networkx.
 metadata:
   category: misc
-  version: "1.4.0"
+  version: "1.5.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -32,6 +32,7 @@ Check immediately:
 | Scenario | Local & Online Tools | Reference Guide |
 | :--- | :--- | :--- |
 | Encodings, QR/barcodes, OCR, esolangs & array/golf languages | `scripts/decode_chain.py`, `CyberChef`, `ciphey`, `zbarimg`/`pyzbar`, `dmtxread`, `Tesseract`, **QRazyBox**, `cfunge`/`npiet`/`GolfScript`/`Jelly`/`05AB1E`/`APL`/`J`/`Shakespeare`/`Chef`/`INTERCAL`, **tio.run**, **esolangs.org** | [references/encodings-audio-and-constraints.md](references/encodings-audio-and-constraints.md) |
+| Service formats solver text into a filename or message (`str.format`, `%`, `string.Template`) | `python3` field-traversal probes (`{obj.__init__.__globals__[FLAG]}`), `string.Template` idpattern checks, forced-`OSError` echo | [references/niche-formats-and-records.md](references/niche-formats-and-records.md) |
 | Archives, `diff`, `ImHex`, `struct`/`CRC-32`, timestamps, XML/XPath, fonts, MIDI, ISBN/identifiers & trivia | `7z`, `tar`, `ZipInfo`, `ImHex`, `fontTools` (`ttx`), `mido`, `isbnlib`, `python-stdnum`, `schwifty` (ISBN/GS1/Luhn/IBAN/VIN/IMEI/MRZ), **OpenLibrary**/**ISBNdb**/**WorldCat**/**OEIS** | [references/niche-formats-and-records.md](references/niche-formats-and-records.md) |
 | Constraint/SAT/ASP/LP puzzles | `z3`, `cvc5`, `OR-Tools`, `MiniZinc` (`Gecode`/`Chuffed`), `PySAT` (`CaDiCaL`/`kissat`), `Prolog`/`clingo`, `PuLP`/`cvxpy`, `python-constraint`, `networkx` | [references/encodings-audio-and-constraints.md](references/encodings-audio-and-constraints.md) |
 | Restricted interpreter (Pyjail/Bashjail/JS-jail), seccomp, sandbox boundary audits | `ctf-jail` skill, `seccomp-tools`, **GTFOBins**/**LOLBAS** | Route to `ctf-jail` |

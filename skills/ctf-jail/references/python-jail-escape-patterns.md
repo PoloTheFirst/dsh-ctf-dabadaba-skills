@@ -107,3 +107,16 @@ Each line is one primitive: reach the class list, find a class with useful globa
 - Trap: hunting a `__builtins__` gadget before inventorying the installed hook and its exception path.
 - Fallback: rebind the hook's own failure callable to a no-op through a leaked global namespace, then retry the blocked primitive.
 - Verify: the blocked operation returns instead of raising, and the flag read completes inside the same interpreter.
+
+## 14. Module routes when frame access is audited
+
+- Rule: when the hook fires on frame attributes, reach a MODULE, not a frame.
+- Verified chain on CPython 3.12.1 with `sys.addaudithook`:
+
+`python
+print('{0.__self__.__loader__.__dict__[create_module].__func__.__globals__[sys].modules[os].environ[FLAG]}'.format(open))
+`
+
+- Why it survives: `format()` resolves attributes and items from C, so an AST filter that rejects names containing `__` or subscripts does not see them.
+- `builtins.input` is audited too, so a payload must not call `input()`.
+- Failure signature: "no output at all" after a frame-attribute payload means the hook exited the process, not that the jail is broken.

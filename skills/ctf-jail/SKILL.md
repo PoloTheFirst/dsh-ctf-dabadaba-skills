@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, bash, node, seccomp-tools (optional), gdb (optional)
 metadata:
   category: jail
-  version: "1.4.0"
+  version: "1.5.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, EvanThomasLuke/Awesome-AI-Hacking-Agents (MIT)"
 ---
 
@@ -52,9 +52,17 @@ Read the three sections in order. Blocked-name hits show what the filter intends
 | :--- | :--- | :--- |
 | Attribute and subclass traversal | Names are filtered but attribute syntax is not | [references/python-jail-escape-patterns.md](references/python-jail-escape-patterns.md) |
 | Builtins and frame recovery | eval/exec survives, builtins are trimmed | [references/python-jail-escape-patterns.md](references/python-jail-escape-patterns.md) |
-| Encoding, quoting and NFKC tricks | The filter reads text, the interpreter reads tokens | [references/jail-taxonomy-and-primitives.md](references/jail-taxonomy-and-primitives.md) |
+| Encoding, quoting and NFKC tricks | The filter reads text, the interpreter reads tokens; NFKC also pays a character cap | [references/jail-taxonomy-and-primitives.md](references/jail-taxonomy-and-primitives.md) |
 | Shell, seccomp and capability gadgets | A shell or syscall boundary is the obstacle | [references/sandbox-audit-checklist.md](references/sandbox-audit-checklist.md) |
 | Parser differentials | Filter and runtime disagree on comments, quotes, or AST shape | [references/jail-taxonomy-and-primitives.md](references/jail-taxonomy-and-primitives.md) |
+| Compiler as the jail (Zig comptime) | The service compiles your source and grades the compiler's own output | [references/jail-taxonomy-and-primitives.md](references/jail-taxonomy-and-primitives.md) |
+
+- NFKC as a length cheat: write the payload in fullwidth compatibility forms (`ｐｒｉｎｔ` for `print`) so the cap counts one glyph per character, then let the normalisation the jail applies fold them back to ASCII. Count `len(unicodedata.normalize('NFKC', payload))` - the cap binds the normalised program, so measure after normalisation, not before.
+- Letter bans do not survive a shell: `sh -c` filters ban words (`cat`, `flag`), never the character-level routes - `$0`/`${0}` re-executes `/bin/sh` with no letters in the payload, and `${IFS}`/globs spell arguments the filter never sees. When whitespace is not in the allowlist either, forgo argv: `$(<glob)` reads a file inside a substitution and bash prints the content as its `command not found` diagnostic.
+- Flush ordering: a buffered child flushes only when it exits, so a jail that looks hung is usually waiting on EOF - send the payload, close stdin, then read; a silent prompt is not a dead end.
+- Compiler-as-jail recognition: the service splices your input as a literal (`var input = [_]u8{...}`), builds it with a fixed toolchain (`-fno-emit-bin`), and pays only when a derived string appears in the compiler's own output - the compiler, not the program, is what you escape.
+- Zig comptime route: a top-level `comptime { ... }` block runs the work at compile time; the 1000-backwards-branch budget is shared inside one block but resets per top-level declaration, so chunk the work into several `const`s joined with `++` and surface a result with `@compileError`, the only output channel a `-fno-emit-bin` build gives you.
+- Trap: buffered stdout plus a hard wall-clock cap means a correct payload can look like silence - a killed process never flushes, so read "no output" as unknown, not as a wrong answer, and re-run with a smaller chunk.
 
 Keep the payload minimal and remove one element at a time until it breaks; the element that breaks it identifies the real control.
 

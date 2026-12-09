@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10; optional qiskit, qiskit-aer, cirq, pennylane, stim, pytket, qutip, biopython, pysam, seqkit, samtools, bcftools, blast, rdkit, openbabel, astropy, healpy, skyfield, uproot, pydicom, dcmtk, nibabel.
 metadata:
   category: science
-  version: "1.4.0"
+  version: "1.5.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 
@@ -41,6 +41,34 @@ for m in ("qiskit", "cirq", "stim", "Bio", "pysam", "rdkit", "astropy", "uproot"
 3. **Simulate before assuming hardware noise:** For quantum circuits, inspect the exact statevector/unitary or stabilizer tableau (`Qiskit Aer`, `stim`) before adding shot-noise sampling.
 4. **Cross-verify with a second domain check:** Translate DNA codons across all 6 reading frames (forward + reverse complement), canonicalize SMILES/InChI keys before lookup, and inspect multi-extension FITS HDUs.
 
+## Step 3 — Offline Drill (practice, self-graded)
+
+Friction closed: reaching for `pydicom`/`biopython`/`h5py` on a machine that has none of them, then mistaking a missing import for a missing vulnerability. Identify by magic and grammar with the standard library first.
+
+```bash
+python3 scripts/science_probe.py challenge.dcm secs.fasta model.h5
+```
+
+Pass condition: the probe names each format from bytes rather than extension and prints structure you can check against the handout - record count and residue lengths (FASTA), parsed tag count plus private groups (DICOM), superblock version and local-heap names (HDF5).
+
+Then prove a two-bit-per-base decode round-trips, the channel THCon/2024/misc/AliSec uses:
+
+```bash
+python3 - <<'PY' > /tmp/two_bit.fasta
+msg, inv = b'round-trip-check', {0: 'A', 1: 'C', 2: 'G', 3: 'T'}
+bits = ''.join(format(b, '08b') for b in msg)
+print('>two_bit_map AC=01')
+print(''.join(inv[int(bits[i:i + 2], 2)] for i in range(0, len(bits), 2)))
+PY
+python3 scripts/science_probe.py /tmp/two_bit.fasta
+```
+
+Pass condition: re-encoding the decoded pairs reproduces the original bytes byte for byte before you trust any decode. Still unsolvable offline: BLAST/UniProt and PubChem/ChEMBL lookups, and any challenge whose answer lives in a hosted reference database.
+## Scripts
+
+- [scripts/science_probe.py](scripts/science_probe.py) — Read-only stdlib triage probe: identifies FASTA/FASTQ, VCF, SMILES/InChI, PDB, FITS, DICOM, HDF5 and OpenQASM by magic, grammar or extension and prints a structure summary. Run it before installing domain parsers.
+
 ## References
 
+- [references/scientific-data-formats.md](references/scientific-data-formats.md) — First-bytes identification, stdlib-only payload reach and typical CTF covert channels for FASTA/FASTQ, VCF, SMILES/InChI, PDB, FITS, DICOM, HDF5 and OpenQASM, plus the three corpus anchors that motivated it.
 - [references/quantum-bio-chem-astro.md](references/quantum-bio-chem-astro.md) — Concrete parser snippets and workflow checklists for Quantum, Bioinformatics, Chemistry, Astronomy/Physics, and Healthcare/DICOM CTF artifacts.

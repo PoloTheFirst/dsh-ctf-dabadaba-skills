@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "generated_at": "2026-12-07T00:00:00Z",
   "repository": "https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills",
   "domain": "ctf",
@@ -31,6 +31,7 @@
       "path": "skills/ctf-api",
       "entrypoint": "skills/ctf-api/SKILL.md",
       "references": [
+        "references/graphql-and-jwt.md",
         "references/rest-graphql-and-grpc.md",
         "references/tokens-oauth-and-saml.md"
       ],
@@ -196,9 +197,12 @@
       "path": "skills/ctf-live",
       "entrypoint": "skills/ctf-live/SKILL.md",
       "references": [
-        "references/ad-koth-and-defense.md"
+        "references/ad-koth-and-defense.md",
+        "references/ad-patch-drills.md"
       ],
-      "scripts": [],
+      "scripts": [
+        "scripts/patch_check.py"
+      ],
       "keywords": [
         "live",
         "attack-defense",
@@ -354,6 +358,7 @@
       "references": [
         "references/dynamic-and-unpacking.md",
         "references/mainframe-and-retro-8bit.md",
+        "references/srop-x86_64.md",
         "references/static-and-ghidra.md",
         "references/windows-and-managed-re.md"
       ],
@@ -375,9 +380,12 @@
       "path": "skills/ctf-science",
       "entrypoint": "skills/ctf-science/SKILL.md",
       "references": [
-        "references/quantum-bio-chem-astro.md"
+        "references/quantum-bio-chem-astro.md",
+        "references/scientific-data-formats.md"
       ],
-      "scripts": [],
+      "scripts": [
+        "scripts/science_probe.py"
+      ],
       "keywords": [
         "science",
         "quantum",
@@ -455,9 +463,12 @@
       "path": "skills/ctf-writeup",
       "entrypoint": "skills/ctf-writeup/SKILL.md",
       "references": [
+        "references/reproducibility-and-redaction.md",
         "references/writeup-and-evidence-template.md"
       ],
-      "scripts": [],
+      "scripts": [
+        "scripts/writeup_check.py"
+      ],
       "keywords": [
         "writeup",
         "reporting",

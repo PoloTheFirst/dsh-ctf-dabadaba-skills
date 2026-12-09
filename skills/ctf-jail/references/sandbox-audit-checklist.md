@@ -3,6 +3,7 @@
 ## A. Intake
 
 - Record the interpreter and version, the container image, the uid/gid, and the exact command line.
+- When the handout is a thin wrapper that installs the interpreter from a package index, the deployed package is the audit target: `podman cp <ctr>:/usr/lib/python3/site-packages/<pkg> .` and read the codegen - a value interpolated into a template with no escaping (`return f'"{literal_value}"'` over any `chr(0-255)`) is the injection point, not the wrapper.
 - Hash the challenge artifacts before running anything; keep the original next to your modified copy.
 - Note what the challenge claims to restrict, then verify each claim independently.
 
@@ -13,6 +14,15 @@
 - Check audit hooks: sys.addaudithook registrations and whether they raise or only log.
 - Check eval/exec/compile availability, and whether they were replaced by wrappers with narrower globals.
 - Confirm whether subprocess, os, ctypes, and importlib resolve to real modules or stubs.
+
+## Measured CPython 3.12.1 audit events
+
+| audited (fatal under a hook that exits) | unaudited |
+| :--- | :--- |
+| `open`, `exec`, `compile`, `builtins.input`, `sys._getframe`, `import`, `os.system` | module, class, and function attribute access; `__globals__`; `__func__`; `vars()`; dict getitem; `os.environ`; `os.stat`; `print` to stderr |
+| `object.__getattr__` on frame, code, generator, or traceback attributes | |
+
+Build the table for a new interpreter by running one tiny probe per operation inside the same hook and recording which ones die.
 
 ## C. Source filter review
 

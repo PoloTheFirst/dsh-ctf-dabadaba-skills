@@ -1,52 +1,47 @@
-## v1.4.0 (2026-12-09)
+## v1.5.0 (2026-12-10)
 
-# Step 0 handout gate, tool-less host fallbacks, and a 143-card experience corpus
+# Cloud blind-solve training, measured-oracle grading, and skill folds from friction
 
 ### Added
 
-- `skills/ctf-triage/references/handout-reachability-gate.md`: Step 0 gate that decides whether a handout can produce the flag before any tool call - inventory, question attachment, payout reachability, input-driven payout census, service payout shapes, media review, host capability, payout determinacy, unknown-primitive branch, opaque-container check.
-- `skills/ctf-triage/references/tool-less-host-fallbacks.md`: stdlib-only fallbacks for a host without tshark, objdump, OCR or vendor tools, including firmware (Intel HEX) and decoded-image recipes.
-- Blind-solve protocol v4 in the training harness: spoiler stripping at staging, dummy-flag canary rotation, forward-reproduction guard, quarantine ledger, and zero flag exposure to depth-2 solvers.
-- Card corpus of 143 validated ExperienceCards distilled from the blind baseline, both training waves, 53 mined transcripts and the curated seeds.
-- Validator rows for anti-flag-leak scanning, per-skill disclosure budget and training-artifact exclusion (21 to 24 checks).
+- Experience corpus grown to 762 staged handouts (304 with a staged challenge tree) and 59 graded verdict rows: 33 solved, 26 ungradable or no-solve, each row carrying `candidate_sha256` and the sealed canary digest it was checked against.
+- Cloud blind-solve wave on `deepseek-account/deepseek-flash` at `reasoning_effort: max`: 12 solver runs plus a service-mode fleet, every solve graded by the per-run rotatable canary and every container torn down after grading.
+- Rootless service substrate (`harness/svc_cloud.py` + `harness/sandbox.py --service`): a per-run container on `127.0.0.1:<port>`, a fresh prefix- and length-preserving canary sealed outside the run directory, `CONNECTION_INFO.txt` as the only handed-over address, and a listener-authoritative health probe that republishes the port when the entrypoint binds elsewhere.
+- A/B harness for skill packs (`ab/arms/arm-{noskill,v140,v150}.yml`, `ab/run_ab.py`, `ab/grade_ab.py`) and a 92-row routing query set with its own validator.
+- `skills/ctf-reverse/references/dynamic-and-unpacking.md`: UPX stubs whose section tables are destroyed (detect from the stub, parse with pyelftools, three unpack paths when `upx` is absent).
+- `skills/ctf-triage/references/handout-reachability-gate.md`: a baked fallback literal on the `fopen`-failure branch is the payout when it is well-formed, never `insufficient_handout`.
 
 ### Changed
 
-- Every `SKILL.md` now opens with a one-line pointer to the Step 0 gate.
-- Crypto: N-way fixed-IV keystream recovery with a coverage gate; Wiener before lattice when `e` and `n` share a bit length.
-- Reverse: stack-immediate payload tables; mount-less runner for harness sandboxes; producer-first rule for data blobs.
-- Forensics: small-text carve and render; custom containers without specifications.
-- Network: known-plaintext key schedule for custom protocols.
-- Pwn: computed-jump route row and a win-path filename check.
+- `skills/ctf-reverse/references/static-and-ghidra.md`: the stack-immediate transform is read from the compare site (`not`/`neg`/`add`, not only a sibling XOR key).
+- Grading is by measured oracle class: canary digest first, sealed `flag_sha256` second, checker verdict for validator handouts, and forward reproduction for dynamic-flag items - a literal match alone no longer decides a verdict.
+- Verdict writing merges by slug instead of replacing the file, and a placeholder-shaped candidate can never grade as a solve.
 
 ### Fixed
 
-- Staging no longer erases a valid sealed manifest when a later stage attempt fails; staging is atomic and validates before swapping.
-- Staging no longer drops payload directories named `dist`, `assets`, `src`, `env` or `public`.
-- Forward-reproduction guard treats an empty candidate as a failure and exports `CHALLENGE_DIR` so solvers reproduce outside the container.
-- Locale and documentation counts follow the generated index instead of hard-coded numbers.
+- Container health no longer reports up for a rootless port that is bound but has no listener; the runner reads the container's own `LISTEN` set and republishes the real port.
+- Service containers pass `net.ipv4.ip_unprivileged_port_start=0` per container, so a non-root entrypoint can bind port 80 without editing the host's container configuration.
+- Staging hashes the flag literal before scrubbing and strips write-up, solution and exploit files by name at any depth, so a recipe can no longer ship inside a handout.
 
 ### Removed
 
-- Hard-coded skill counts from the validator; counts are derived from the tree.
-
+- The `/tmp/abhome` A/B home: it has no credential stack, so the account provider fails with `ACCOUNT_SIGN_IN_REQUIRED` and the arms could not run; the `abh` profile in the real DSH home replaces it.
+- The fixed per-category row target for the training sweep: the corpus is a continuous stream that ends on the owner's budget stop, not on a row count.
 ### Tests
 
-- 24 validator checks, including a synthetic flag shape that must fire, a 151-line budget sample that must be rejected, and three tracked-artifact samples that must be excluded.
-- Blind baseline of 58 handouts, a 6-run regression wave (6/6 solved), and two training waves over 18 handouts: 5 solved, 10 `insufficient_handout`, 2 failed, 1 `invalid_handout`, zero answer leaks.
+- 25 validator checks, 0 failed, including the payload-budget, vocabulary, anti-leak, tracked-artifact and deterministic-index rows.
+- Routing validator: 92 rows, 23 skills x 4, unique ids, real skill directories, split rule applied, no prompt naming a skill.
 
 ### Verified
 
-- `npm run check` - 24 passed, 0 failed.
-- `node scripts/generate-index.mjs --check` - index up to date.
-- `atelierctl governance audit --repo .` - pass, 0 failed.
-- Regression wave solved all 6 previously solved handouts with the new rules, so the gate costs no capability.
-- Forward reproduction via `harness/verify.py --candidate-file` and `harness/blind_guard.py` for every solved training run: 5 of 5 MATCH against the sealed manifest hashes.
+- `node scripts/validate-repo.mjs` - 25 passed, 0 failed (after the two skill folds of this release).
+- Service fleet: 15 containers brought up across two waves, every solve graded by its own sealed canary, zero canary bytes inside a solver workspace.
+- A/B isolation proven by a skill-listing probe: the no-skill arm sees zero `ctf-*` skills, both skill arms see all 23.
 
 ### Known limitations
 
-- The gate adds decisions, not solvers: handouts whose payout is remote or under-determined still end as `insufficient_handout`.
-- Offline text extraction from rendered images depends on OCR or a vision reader; the stdlib recipe stops at a legible bit-plane, not at transcription.
-- Card counts and friction statistics come from a single training distribution (CSAW years 2013-2023 plus a curated benchmark slice).
+- The A/B sample is 3 validation rows per arm and is reported as inconclusive: all three arms produced byte-identical candidates on two of the three items, so no accuracy delta can be claimed.
+- Several validation rows admitted as `checker_verdict` are exploit targets rather than validators, so a correct candidate can grade `checker_rejected`; those rows are reclassified in the defect ledger, not counted as solves.
+- Sealed-final coverage stayed at the Stage A/B evidence because the owner's 25.00 USD ceiling left no room for a paid final sweep.
 
-**Version code/name: 1040000 / 1.4.0.**
+**Version code/name: 1050000 / 1.5.0.**

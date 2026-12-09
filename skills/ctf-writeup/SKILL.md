@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with sha256sum, git; optional asciinema, script, jq, pytest.
 metadata:
   category: writeup
-  version: "1.4.0"
+  version: "1.5.0"
   upstream: "CTF Tooling Atlas §20.9 & Appendix E (MIT, authored clean-room)"
 ---
 
@@ -45,6 +45,30 @@ Every complete writeup should cover these ten sections (full Markdown template i
 - **Prefer primary docs:** Cite official RFCs, language/tool docs, and vendor advisories over transient blog posts; note retrieval dates and archive URLs where helpful.
 - **Deterministic scripts:** Save solver scripts with pinned dependencies and regression checks (`pytest`/`bats`) rather than relying on unreproducible manual GUI edits.
 
+## Step 4 — Offline Reproducibility and Redaction Drills
+
+Friction this closes: a writeup that replays only on the solver's machine, and secrets that survive
+because redaction was a manual read-through. Both are drilled offline against local fixtures.
+
+```bash
+python3 scripts/writeup_check.py verify manifest.json                # cold replay; exit 0 = every digest matches
+python3 scripts/writeup_check.py redact draft.md --dry-run           # findings only, non-zero exit while any remain
+python3 scripts/writeup_check.py redact draft.md --write draft.redacted.md
+```
+
+Drills (cold replay, redact-then-re-verify, and a negative control that corrupts one handout byte
+to prove the gate bites) are in
+[references/reproducibility-and-redaction.md](references/reproducibility-and-redaction.md).
+
+Not solvable offline: a solve whose only path crossed a live service or a hosted lookup (BLAST,
+PubChem, an online decompiler). Record the transcript and its digest instead, and say plainly that
+the replay is not reproducible offline.
+
+## Scripts
+
+- [scripts/writeup_check.py](scripts/writeup_check.py) — `verify` re-proves an evidence manifest (artifact digests, tool versions, step digests); `redact` finds flag shapes, tokens, credential URLs, internal hosts and home paths.
+
 ## References
 
 - [references/writeup-and-evidence-template.md](references/writeup-and-evidence-template.md) — Copy-ready 10-section Markdown writeup skeleton, evidence capture commands (`script`/`asciinema`/`sha256sum`), redaction checklist, and disclosure guide.
+- [references/reproducibility-and-redaction.md](references/reproducibility-and-redaction.md) — Evidence-manifest schema, digest ledger, redaction coverage and blind spots, and the three offline drills (cold replay, redact-then-re-verify, negative control).

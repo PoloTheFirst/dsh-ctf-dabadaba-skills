@@ -1,6 +1,6 @@
 # User Guide
 
-Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.4.0`).
+Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.5.0`).
 
 ---
 
@@ -8,7 +8,7 @@ Complete installation, prerequisite setup, configuration, verification, and trou
 
 | Requirement | Minimum Version | Check Command |
 | :--- | :--- | :--- |
-| DeepSeek Harness (`@deepseek-ai/dsh`) | `>=0.2.2-rc.1 <0.3.0` | `dsh --version` |
+| DeepSeek Harness (`@deepseek-ai/dsh`) | `>=0.2.2-rc.1 <0.3.0` (verified `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3`, `0.2.9`) | `dsh --version` |
 | Node.js | `>=20.11.0` | `node --version` |
 | pnpm | `>=9` | `pnpm --version` |
 | Python 3 (for bundled scripts) | `>=3.10` | `python3 --version` |

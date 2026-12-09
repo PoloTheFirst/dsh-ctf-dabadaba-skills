@@ -12,10 +12,17 @@
 ## ECDSA / Schnorr Nonce Diagnostics & Lattices
 
 - **Repeated nonce `k` (identical `r`):** Immediately yields `k = (z1 - z2) * (s1 - s2)^-1 mod n` and private key `d`.
+- **Single-sample small nonce:** `k = (randbits(b) + c) mod n` with small `b` needs no lattice: exhaust `2^b` candidates, keep each that reproduces `r = (k*B).x mod n`, then `d = (s*k - z) * r^-1 mod n` and forge. Try this before building any basis.
 - **Biased / truncated nonces (HNP), Knapsack, LWE, Coppersmith:**
   - Use **`flatter`** (fast iterated lattice compression) or **`fpylll`** (BKZ-20/30) when SageMath's default LLL stalls in dimensions `40–100+`.
   - Scale basis columns evenly so the hidden short vector coordinates share balanced Euclidean norms.
   - Use **`galois`** (Python) or SageMath `GF(p^k)` for fast finite-field arithmetic and polynomial factorization.
+
+## EdDSA / Ed25519 Verification and Torsion Keys
+
+- Verification solves `S*B = R + k*A` with `k = H(R || A || M)`; a library may instead check the cofactor-8 form `8*S*B = 8*R + 8*k*A` - identical on the prime-order subgroup, so both forms accept honest signatures.
+- Small-order `A` (order 4 or 8) with `x != 0` passes an identity-only guard (`A != identity`): `k*A` collapses to `(k mod ord(A))*A`, so set `R = S*B - (k mod ord(A))*A` and a chosen `S` verifies for a signature the victim never issued.
+- Triage: multiply the key by 8 - a point that survives `8*A` is torsion; re-derive `k` with the sign bit of `A` cleared before trusting the forgery.
 
 ## Zero-Knowledge Proofs (ZKP) & Post-Quantum CTFs
 

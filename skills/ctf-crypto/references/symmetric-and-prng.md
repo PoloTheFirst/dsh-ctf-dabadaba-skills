@@ -21,6 +21,17 @@
 - **MT19937 (Python `random`):** 624 consecutive 32-bit outputs completely determine internal state via invertible tempering steps.
 - **Xorshift / LFSR:** Linear over `GF(2)`; recover recurrence polynomial with Berlekamp-Massey (`sagemath`).
 
+### MT19937 Width>32 Draws
+
+- A draw wider than 32 bits (`randrange(0, 2**256-1)`, `getrandbits(256)`) is emitted least-significant 32-bit word first, so clamping the state needs `'<8I'` per draw; big-endian `'>8I'` unpacking yields a state that predicts plausibly and then mismatches.
+- Falsification test before trusting the clone: predict the next draw and compare - one mismatch means re-derive the word order, never tune the seed.
+
+### Distance-Oracle Leaks
+
+- An oracle returning `abs(pin - num)` inverts at the fixed point: send `pin = 0` and the difference is `num` itself; for a narrower range, send the maximum and the difference is `max - num`.
+- Per-connection `random.Random()` means the leak must land in one session - reconnect and the state restarts, so keep one socket and collect every draw before solving.
+- 624 raw `getrandbits(32)` draws fully determine MT19937: untemper each output, `setstate((3, tuple(state + [624]), None))`, then draw 625 is predictable. When the draw is clipped (`randrange(0, 1000)`) only the low bits survive - collect many and solve the truncated outputs instead of treating them as full words.
+
 ## CRC, Statistical PRNG & SAT/SMT Modeling (Atlas)
 
 - **CRC parameter recovery & forgery:** `reveng` (`reveng -w 32 -s ...` recovers unknown CRC polynomial/init/xorout from sample pairs) and `pycrc` for verifying custom CRC widths.

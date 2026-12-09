@@ -764,6 +764,48 @@ function checkAntiFlagLeak() {
   }
 }
 
+const FORBIDDEN_SKILL_VOCAB = [
+  'harness/',
+  'blind_guard',
+  'derivation.jsonl',
+  'sealed hash',
+  'sealed digest',
+  'Blind baseline v4',
+  '--challenge-dir',
+  'stdout_sha256',
+  'canary_sha256',
+  'bring-up',
+  'rotate_flag',
+  'sandbox.py',
+  'run-v15t',
+  'flag_injection',
+  'service.json',
+];
+
+function scanForbiddenSkillVocab(entries) {
+  const hits = [];
+  for (const [label, text] of entries) {
+    for (const needle of FORBIDDEN_SKILL_VOCAB) {
+      if (text.includes(needle)) hits.push(label + ': ' + needle);
+    }
+  }
+  return hits;
+}
+
+function checkSkillVocabulary() {
+  const entries = walkFiles(join(ROOT, 'skills')).map((file) => [relative(ROOT, file), readFileSync(file, 'utf8')]);
+  const hits = scanForbiddenSkillVocab(entries);
+  const negative = scanForbiddenSkillVocab([['synthetic/reference.md', FORBIDDEN_SKILL_VOCAB.join(' ')]]);
+  const issues = [];
+  if (hits.length > 0) issues.push('forbidden v1.4.0 vocabulary under skills/: ' + hits.slice(0, 3).join(' | '));
+  if (negative.length !== FORBIDDEN_SKILL_VOCAB.length) issues.push('negative self-test did not fire on all ' + FORBIDDEN_SKILL_VOCAB.length + ' forbidden strings');
+  if (issues.length > 0) {
+    fail('Skill vocabulary: ' + issues.join('; '));
+  } else {
+    pass('No v1.4.0 harness vocabulary under skills/ (' + FORBIDDEN_SKILL_VOCAB.length + ' forbidden strings) and the scan fires on all of them in a synthetic sample');
+  }
+}
+
 function checkSkillBudget() {
   const issues = [];
   let skills = 0;
@@ -833,6 +875,7 @@ async function main() {
   checkMarketMetadata();
   checkScripts();
   checkAntiFlagLeak();
+  checkSkillVocabulary();
   checkSkillBudget();
   checkArtifactExclusion();
   checkSecretsAndHostPaths();
