@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (z3-solver, fonttools, mido, pillow, numpy), 7z, tar, diff, zbarimg, tesseract, jq; optional ImHex, CyberChef CLI, ciphey, pywhat, isbnlib, python-stdnum, schwifty, qrencode, dmtxread, cvc5, ortools, minizinc, python-sat, clingo, pulp, networkx.
 metadata:
   category: misc
-  version: "1.3.0"
+  version: "1.3.1"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 

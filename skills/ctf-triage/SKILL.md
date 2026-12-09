@@ -1,11 +1,11 @@
 ---
 name: ctf-triage
-description: Classifies authorized CTF challenges across all 22 specialist skills, performs read-only hash/format/archive/diff intake, runs capability probes, maintains an evidence ledger, and links offline and online CTF toolchains. Use at the start of any multi-file or ambiguous CTF task.
+description: Classifies authorized CTF challenges across all 23 specialist skills, performs read-only hash/format/archive/diff intake, runs capability probes, maintains an evidence ledger, and links offline and online CTF toolchains. Use at the start of any multi-file or ambiguous CTF task.
 license: MIT
 compatibility: POSIX shell with python3 >= 3.10, file, strings, sha256sum, 7z, tar, diff, xxd; optional TrID, Kaitai Struct, fq, ImHex, jq, binwalk, unblob, cabextract, innoextract.
 metadata:
   category: workflow
-  version: "1.3.0"
+  version: "1.3.1"
   upstream: "Cristallin2006/DSH-CTF-Mode, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

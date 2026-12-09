@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.3.0`  
+**Release:** `1.3.1`  
 **Audit Date:** 2026-12-07  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `0.2.2-rc.5`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
@@ -88,7 +88,7 @@ The read-only archive contained **26 `SKILL.md` directories** from two distinct 
 
 - **Local Skills Audited:** 26 (`KEEP`: 0 verbatim, `REWRITE`: 4 standalone, `MERGE`: 20 consolidated into 6 skills, `DROP`: 2)
 - **Internet & Atlas Candidates Benchmarked:** CTF Tooling Atlas (23 sections + 7 appendices), Kali Everything, Ehekatl CTF Tools (`79/79` tools matched), `awesome-ctf`, `ctf-wiki`, and 2025–2026 competition archives (`ADD_NEW`: 12 clean-room specialist skills total, `DROP`: 2 bloated aggregators).
-- **Final Shipped Flat Catalog (`v1.3.0`):** **23 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-api`, `ctf-blockchain`, `ctf-cloud`, `ctf-crypto`, `ctf-forensics`, `ctf-game-vm`, `ctf-hardware`, `ctf-jail`, `ctf-live`, `ctf-malware`, `ctf-misc`, `ctf-mobile`, `ctf-network`, `ctf-osint`, `ctf-ppc`, `ctf-pwn`, `ctf-reverse`, `ctf-science`, `ctf-stego`, `ctf-triage`, `ctf-web`, `ctf-writeup`) covering **400+ CTF tools** across Linux/Kali, Windows/Active Directory, niche competition platforms (Game Boy `.gb`/`.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN/check-digits, quantum/bio/chem/astro/healthcare), live Attack-Defense/KotH, reproducible writeups, and curated online web tools (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md)).
+- **Final Shipped Flat Catalog (`v1.3.1`):** **23 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-api`, `ctf-blockchain`, `ctf-cloud`, `ctf-crypto`, `ctf-forensics`, `ctf-game-vm`, `ctf-hardware`, `ctf-jail`, `ctf-live`, `ctf-malware`, `ctf-misc`, `ctf-mobile`, `ctf-network`, `ctf-osint`, `ctf-ppc`, `ctf-pwn`, `ctf-reverse`, `ctf-science`, `ctf-stego`, `ctf-triage`, `ctf-web`, `ctf-writeup`) covering **400+ CTF tools** across Linux/Kali, Windows/Active Directory, niche competition platforms (Game Boy `.gb`/`.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN/check-digits, quantum/bio/chem/astro/healthcare), live Attack-Defense/KotH, reproducible writeups, and curated online web tools (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md)).
 
 ---
 
@@ -98,7 +98,7 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.3.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` and `docs/history/v1.1.0.md`.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.3.1`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` and `docs/history/v1.1.0.md`.
 - [x] All 23 `skills/*/SKILL.md` pass AAIF schema, `<250`-line target (`<500` hard cap), strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
 - [x] All 7 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` + functional smoke tests; secret/PII/host-path scan passes with zero findings across all repository files.
@@ -133,3 +133,31 @@ Scope: the `ctf-jail` category gap, the machine-readable registry, validator v2,
 - Helpers stay stdlib-only: all 7 scripts are executable, compile cleanly, answer `--help` offline, and never open a socket.
 - Phase 0 moved planner prompts to the gitignored `docs/prompts/local/` (`sha256 cf4db700...` and `79095a0d...` re-verified after the move).
 - Totals: **23 skills**, **23 categories** (22 domain/category skills including `ctf-triage` under `workflow`, plus `jail`), **7 Python helpers**, and **zero new runtime dependencies**.
+
+---
+
+## 6. v1.3.1 Delta Audit (2026-12-09)
+
+Scope: DSH `0.2.3-alpha.2` compatibility, the Atelier governance block, docs parity, and the Track A host defect.
+
+### 6.1 Compatibility Gap
+
+- `engines.dsh` `>=0.2.2-rc.1 <0.3.0` admitted `0.2.3-alpha.2` only because `dsh-app-boot/lib/index.js:7986` sets `includePrerelease: true`; plain SemVer consumers saw a mismatch. Peer `@deepseek-ai/cordis` `~4.1.0` excluded the host's `4.2.0-alpha.3`.
+- New ranges: `engines.dsh` and the `@deepseek-ai/dsh-skill` peer are `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`; the cordis peer is `^4.1.0 || ^4.2.0-alpha.1`. Dev pins: cordis `~4.2.0-alpha.1`, dsh-skill `0.2.3-alpha.2`.
+- The `-0` upper bounds are load-bearing: plain `<0.3.0` admits `0.3.0-alpha.1` under `includePrerelease`, so the naive union was rejected.
+
+### 6.2 API Surface
+
+- `src/index.ts` needed no change: the `@deepseek-ai/dsh-skill` surface the plugin uses is identical in `0.2.2-rc.5` and `0.2.3-alpha.2`; the only addition is an unused `SkillError` export.
+- Rebuild against the new dev pins leaves `lib/` byte-identical (`git status --short lib src` is empty).
+
+### 6.3 Governance Block
+
+- `atelier.yaml` gains `governance:` with adapters `codex`, `antigravity`, and `dsh`, `public_repo: true`, `sync_managed_blocks: true`, null defaults, and empty `private_leak_patterns`.
+- Pre-check before enabling the public leak scan: zero `/home/` paths, RFC1918 addresses, `:8006`, `*-private`, or `atelier-cockpit` references in the tracked tree; `docs/prompts/local/` stays gitignored and the walker skips it.
+- The validator's `allowedTop` grew to 9 keys, and the new compatibility row makes range regressions fail closed in both SemVer modes.
+
+### 6.4 Track A Host Defect
+
+- The global pnpm shim (`~/.local/lib/node_modules/pnpm/pnpm`) was a 4210-byte shebang-less placeholder; DSH spawns without a shell (`dsh-plugin-manager/lib/index.js:753`), so every install failed with `ENOEXEC`.
+- `node ~/.local/lib/node_modules/pnpm/install.js` relinked the native binary; `spawnSync('pnpm', ['--version'])` now exits 0 with `12.25.1`. Reversible with `npm i -g pnpm@12.25.1 --ignore-scripts`.
