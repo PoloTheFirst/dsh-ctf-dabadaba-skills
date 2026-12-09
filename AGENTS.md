@@ -14,7 +14,7 @@ Concise operating rules for coding agents modifying this repository.
 1. **Scoped DSH Imports Only:** Import strictly from `@deepseek-ai/*` (`@deepseek-ai/cordis`, `@deepseek-ai/dsh-skill`, `@deepseek-ai/schemastery`), `yaml`, and `node:*`. Never import bare `cordis` or `schemastery`.
 2. **Flat AAIF Layout:** Every skill lives at `skills/<kebab-name>/SKILL.md` (`name` matches directory, `<250` lines target, `<500` hard cap, concise third-person `description`, optional `references/` and `scripts/`). Emit `user-invocable` / `disable-model-invocation` only as top-level strict booleans when overriding defaults.
 3. **Commit Prebuilt `lib/`:** After editing `src/`, run `pnpm run build` and commit `lib/` so `github:` installs work without pnpm `prepare` build blocks.
-4. **Public SemVer Isolation:** Keep `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags strictly pure SemVer (`1.3.1` / `v1.3.1`). Track internal numeric version codes only inside `atelier.yaml` and the canonical `CHANGELOG.md` footer.
+4. **Public SemVer Isolation:** Keep `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags strictly pure SemVer (`1.4.0` / `v1.4.0`). Track internal numeric version codes only inside `atelier.yaml` and the canonical `CHANGELOG.md` footer.
 5. **Security & License Hygiene:** Keep all contributions MIT-compatible, analytical/defensive, and free of hardcoded host paths, tokens, or private flags.
 
 ## Build & Verify

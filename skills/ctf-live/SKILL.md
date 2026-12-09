@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with git, docker, tmux, tcpdump/tshark, curl, jq; optional ansible, prometheus, grafana, suricata, zeek, osquery, fail2ban, parallel.
 metadata:
   category: live
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 In live multi-team CTFs, **service uptime and SLA preservation outweigh one-off exploits**. Operate strictly within event rules: never target event infrastructure, scoreboards, or out-of-scope networks, and gate destructive actions behind human review.
 
 ## Step 1 — Read Scoring Rules & Baseline Your Services (First 15 Minutes)
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 1. Read the official SLA formula, tick duration, flag lifetime, submission rate limits, and patching constraints (e.g., whether binary/container rebuilds or reverse proxies are permitted).
 2. Snapshot clean initial service configs, binaries, and container images into a local `git` repo before modifying anything.

@@ -38,3 +38,10 @@ speakeasy -t app.exe -o report.json  # Windows user-mode API emulation without W
 - **Java / JVM:** `Procyon`, `Fernflower`, `Recaf` (modern interactive bytecode editor/decompiler), and `Bytecode Viewer` (multi-decompiler comparison).
 - **Python bytecode:** `xdis` / `pycdas` (disassembly across Python 2.7–3.13 opcodes) and **PyLingual** (modern Python 3.10–3.13 bytecode decompilation when `uncompyle6`/`decompyle3` fail).
 - **Swift & niche Windows compilers:** `swift-demangle` (Swift ABI symbols), `IDR` / `DeDe` (Delphi forms & events), `VB Decompiler` / `P32Dasm` (VB6 P-code/native), and `Exe2Aut` / `myAut2Exe` (AutoIt compiled scripts).
+
+## PyInstaller Cookie Version Gate
+
+- **Read `pyver` first:** the cookie byte names the bytecode version; a 3.7 bundle will not decompile under a local 3.12 `dis`, and that is a tooling gap, not encryption.
+- Trap: running `pyinstxtractor` plus `pycdc`, getting zero files, and concluding the bundle is packed.
+- Fallback: walk the CArchive TOC, zlib-inflate the script entry, parse 3.7 marshal wordcode by hand, and scan the check function's constants.
+- Verify: the recovered check re-derives the embedded target matrix exactly.

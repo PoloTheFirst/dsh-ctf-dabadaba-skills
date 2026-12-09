@@ -5,7 +5,7 @@ license: MIT
 compatibility: foundry (forge, cast, anvil, chisel), python3 >= 3.10; optional hardhat, solc, vyper, slither, aderyn, mythril, halmos, echidna, medusa, hevm, heimdall, web3.py, solana-cli, anchor, sui, aptos, starkli, bitcoin-cli, bitcoinlib.
 metadata:
   category: blockchain
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "clean-room (awesome-ctf, 2026 Web3 CTF benchmark & CTF Tooling Atlas)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Audit EVM smart contracts, unverified bytecode, local Anvil/Hardhat forks, and multi-chain targets (Solana, Move, CosmWasm, NEAR, Substrate, TON, Cairo, Bitcoin) deterministically in authorized CTF environments.
 
 ## Step 1 — Contract, Bytecode & Chain Intake
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 cast chain-id --rpc-url "$RPC_URL"

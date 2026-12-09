@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10; optional pypy3, g++/clang++, rustc, go, numpy, scipy, numba, Cython, sortedcontainers, bitarray, pandas, networkx, igraph, ortools, pulp, cvxpy, minizinc, python-sat, z3-solver, hyperfine, perf, py-spy.
 metadata:
   category: ppc
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Algorithmic CTF challenges reward choosing the right complexity class, solver model, and I/O strategy before micro-optimizing code. Keep all interactive runs strictly inside authorized CTF instances and rate limits.
 
 ## Step 1 — Capability Probe & Problem Bounds
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 for t in python3 pypy3 g++ cargo go hyperfine; do command -v "$t" && "$t" --version | head -n 1; done

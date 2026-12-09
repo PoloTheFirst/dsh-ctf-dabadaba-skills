@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, gdb (pwndbg or gef), lldb, valgrind, readelf, size, pahole, checksec, patchelf, seccomp-tools; optional pwntools, pwninit, glibc-all-in-one, ROPgadget, ropper, rp++, one_gadget, qemu-system, drgn, crash, d8, afl++, honggfuzz, boofuzz, radamsa, klee, rr, wine.
 metadata:
   category: pwn
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Conduct deterministic binary layout inspection, memory-safety root-cause analysis, runtime parity checks, and defensive verification on authorized Linux, Windows, macOS, kernel, and JS-engine CTF targets. If program semantics are still unknown, inspect statically with `ctf-reverse` first.
 
 ## Step 1 — Binary Layout, Structs & Mitigation Inventory
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 file -b ./target
@@ -34,7 +36,10 @@ Record:
 | :--- | :--- | :--- |
 | Mitigations, libc/loader parity, seccomp filters, gadget inventory | `checksec`, `patchelf`, `pwninit`, `glibc-all-in-one`, `seccomp-tools`, `ROPgadget`, `ropper`, `rp++`, `one_gadget`, **`libc.rip`** | [references/mitigations-and-triage.md](references/mitigations-and-triage.md) |
 | Stack, heap, format-string & integer root causes, allocators & sanitizers | `GDB` (`pwndbg`/`gef`), `LLDB`, `how2heap` (reference), `heap-viewer`/`villoc`, `Valgrind`, `ASan`/`UBSan`/`MSan`/`TSan`, `rr`, `pahole`, `strace`/`ltrace` | [references/memory-classes-and-debugging.md](references/memory-classes-and-debugging.md) |
+| Attacker-supplied function pointer (`scanf("%lx")` -> `call rax`), computed jump to a win function | `objdump -d`, `readelf -p .rodata`, `ROPgadget` | [references/memory-classes-and-debugging.md](references/memory-classes-and-debugging.md) |
 | Kernel modules, JS engines (V8/JSC), macOS Mach-O, Windows PE & fuzzing harnesses | `qemu-system`, `extract-vmlinux`, `drgn`/`crash`, `KASAN`/`KCSAN`, `syzkaller`, `d8` (`--trace-turbo`/`Turbolizer`), `Fuzzilli`/`Domato`, `otool`/`codesign`/`jtool2`/`class-dump`, `AFL++`/`libFuzzer`/`honggfuzz`/`boofuzz`/`radamsa`/`atheris`/`cargo-fuzz`/`go-fuzz`/`Jazzer`/`KLEE`/`S2E`, `x64dbg`/`WinDbg`/`TTD`/`wine` | [references/kernel-fuzzing-and-windows.md](references/kernel-fuzzing-and-windows.md) |
+
+Win-path filename gate: resolve each win function's literal filename from `.rodata` and require it in both the handout and the declared runtime image before any exploit work; absent -> `insufficient_handout` with the `.rodata` offset.
 
 ## Step 3 — Verification & Hardening Discipline
 

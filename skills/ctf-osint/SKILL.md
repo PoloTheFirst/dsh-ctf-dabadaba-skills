@@ -5,7 +5,7 @@ license: MIT
 compatibility: curl, dig, whois, exiftool, jq, python3 >= 3.10; optional sherlock, maigret, blackbird, holehe, theHarvester, yt-dlp, ffmpeg, whisper, tesseract, isbnlib, python-stdnum, qgis.
 metadata:
   category: osint
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Perform strictly passive intelligence correlation against public records, challenge-planted accounts, and challenge media. Correlate at least two independent sources before asserting an identity or location, and never dox private individuals or probe non-challenge systems.
 
 ## Step 1 — Extract Seeds & Preserve Evidence
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 sha256sum <artifact> && exiftool -a -G1 -s <image-or-document>

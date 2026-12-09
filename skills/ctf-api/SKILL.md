@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, curl, jq, grpcurl, protoc, websocat or wscat; optional mitmproxy, caido, burpsuite, kiterunner, schemathesis, jwt_tool, inql, clairvoyance, graphw00f, httpie, xh, openssl.
 metadata:
   category: api
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Audit structured service contracts, schema reflection endpoints, binary RPC wire formats, real-time sockets, and stateless identity tokens cleanly in authorized CTF challenges.
 
 ## Step 1 — Protocol & Token Intake
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 1. Inspect OpenAPI/Swagger specs (`/openapi.json`, `/swagger.json`, `/docs`), GraphQL endpoints (`/graphql`), gRPC server reflection, or WebSocket upgrade headers (`101 Switching Protocols`).
 2. Decode compact JWTs locally without sending tokens to third-party web tools:

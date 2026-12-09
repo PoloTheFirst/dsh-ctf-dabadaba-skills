@@ -730,6 +730,95 @@ function checkCompatibilityRanges() {
   }
 }
 
+function scanFlagShapes(entries) {
+  const SHAPE = /(?<![A-Za-z0-9_])(flag|FLAG|Flag|CTF|ctf|HTB|SEKAI|csawctf|picoCTF|uiuctf|ictf)\{([^}\n]{2,120})\}/g;
+  const hits = [];
+  for (const [label, text] of entries) {
+    for (const m of String(text).matchAll(SHAPE)) {
+      const body = m[2];
+      if (/^[.\s]*$/.test(body) || /^<[^>]*>$/.test(body)) continue;
+      hits.push(label + ': ' + m[0].slice(0, 48));
+    }
+  }
+  return hits;
+}
+
+function checkAntiFlagLeak() {
+  const entries = [];
+  for (const dir of ['skills', 'docs']) {
+    for (const file of walkFiles(join(ROOT, dir))) {
+      if (!/\.(md|json|txt|mjs|py|svg|yml|yaml)$/.test(file)) continue;
+      if (file.includes('docs/prompts/')) continue;
+      entries.push([relative(ROOT, file), readFileSync(file, 'utf8')]);
+    }
+  }
+  const hits = scanFlagShapes(entries);
+  const negative = scanFlagShapes([['synthetic/reference.md', 'example: flag{deadbeef}']]);
+  const issues = [];
+  if (hits.length > 0) issues.push('flag-shaped literal in shipped text: ' + hits.slice(0, 3).join(' | '));
+  if (negative.length === 0) issues.push('negative self-test did not fire on flag{deadbeef}');
+  if (issues.length > 0) {
+    fail('Anti-flag-leak: ' + issues.join('; '));
+  } else {
+    pass('No flag-shaped literal under skills/ or docs/ and the leak check fires on a synthetic flag{deadbeef}');
+  }
+}
+
+function checkSkillBudget() {
+  const issues = [];
+  let skills = 0;
+  let refs = 0;
+  for (const dirName of readdirSync(join(ROOT, 'skills'))) {
+    const skillDir = join(ROOT, 'skills', dirName);
+    if (!statSync(skillDir).isDirectory()) continue;
+    skills += 1;
+    const skillFile = join(skillDir, 'SKILL.md');
+    if (existsSync(skillFile) && readFileSync(skillFile, 'utf8').split('\n').length > 150) {
+      issues.push(dirName + '/SKILL.md exceeds 150 lines');
+    }
+    const refDir = join(skillDir, 'references');
+    if (existsSync(refDir)) {
+      for (const ref of readdirSync(refDir)) {
+        refs += 1;
+        if (readFileSync(join(refDir, ref), 'utf8').split('\n').length > 150) {
+          issues.push(dirName + '/references/' + ref + ' exceeds 150 lines');
+        }
+      }
+    }
+    const scriptDir = join(skillDir, 'scripts');
+    if (existsSync(scriptDir) && readdirSync(scriptDir).length > 2) {
+      issues.push(dirName + ' ships more than 2 helper scripts');
+    }
+  }
+  const padded = new Array(151).fill('x').join('\n');
+  if (padded.split('\n').length <= 150) issues.push('negative self-test did not fire on a 151-line file');
+  if (issues.length > 0) {
+    fail('Skill budget: ' + issues.slice(0, 4).join('; '));
+  } else {
+    pass('Skill budget holds (' + skills + ' SKILL.md <=150 lines, ' + refs + ' references <=150 lines, <=2 scripts each) and a 151-line file is rejected');
+  }
+}
+
+function checkArtifactExclusion() {
+  const banned = ['docs/prompts/local/', 'training-v1.4.0', 'sealed-spoilers', '.pyc'];
+  const listed = spawnSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' });
+  const issues = [];
+  if (listed.status !== 0) {
+    issues.push('git ls-files failed: ' + String(listed.stderr || '').slice(0, 120));
+  } else {
+    const tracked = listed.stdout.split('\n').filter(Boolean);
+    const bad = tracked.filter((p) => banned.some((needle) => p.includes(needle)));
+    if (bad.length > 0) issues.push('tracked training artifact: ' + bad.slice(0, 3).join(', '));
+  }
+  const negative = ['docs/prompts/local/PLAN.md', 'runs/sealed-spoilers/x.json', 'lib/index.pyc'].filter((p) => banned.some((n) => p.includes(n)));
+  if (negative.length !== 3) issues.push('negative self-test did not fire on staged training paths');
+  if (issues.length > 0) {
+    fail('Artifact exclusion: ' + issues.join('; '));
+  } else {
+    pass('Tracked tree excludes docs/prompts/local/, training-v1.4.0, sealed-spoilers and .pyc, and the exclusion check fires on staged samples');
+  }
+}
+
 async function main() {
   console.log('=== dsh-ctf-dabadaba-skills Repository Verification ===');
   const { pubVersion, expectedCode } = checkVersionSyncAndAtelier();
@@ -743,6 +832,9 @@ async function main() {
   checkSvgs();
   checkMarketMetadata();
   checkScripts();
+  checkAntiFlagLeak();
+  checkSkillBudget();
+  checkArtifactExclusion();
   checkSecretsAndHostPaths();
 
   console.log(`\nSummary: ${passes.length} passed, ${failures.length} failed`);

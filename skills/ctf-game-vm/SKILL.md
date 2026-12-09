@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, ghidra (GhidraBoy/GhidraSwitch/console loaders), radare2, z3-solver; optional mgbdis, PyBoy, SameBoy, mGBA, BizHawk, Mesen, FCEUX, Snes9x, melonDS, DuckStation, PCSX2, PPSSPP, MAME, RetroArch, AssetRipper, Il2CppDumper, Cpp2IL, gdsdecomp, UndertaleModTool, JPEXS, spirv-dis.
 metadata:
   category: game-vm
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Specialized reversing workflows for console ROMs (including Game Boy `.gb`/`.gbc`), save-file checksums, packaged game engines, GPU shaders, and custom bytecode VMs.
 
 ## Step 1 — Identify the Console, Engine, Save, or VM Format
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 sha256sum target.* && file -b target.* && xxd -l 64 target.*

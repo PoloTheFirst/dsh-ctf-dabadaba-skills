@@ -5,7 +5,7 @@ license: MIT
 compatibility: docker or podman, dive, skopeo, trivy, kubectl, jq; optional grype, syft, umoci, k9s, kind, kubeaudit, hadolint, checkov, tfsec, scoutsuite, prowler, aws, gcloud, az, helm, bloodhound, impacket, netexec, certipy, ldapsearch.
 metadata:
   category: cloud
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "clean-room (awesome-ctf, 2026 Cloud/K8s benchmark & CTF Tooling Atlas)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Map identities, effective permissions, container isolation boundaries, Kubernetes RBAC/secrets, IaC state, and Active Directory trust/ACL graphs cleanly inside authorized CTF labs before taking action.
 
 ## Step 1 — Classify the Cloud, Container, or Domain Environment
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 | Artifact / Environment | Primary Tools | Reference Guide |
 | :--- | :--- | :--- |

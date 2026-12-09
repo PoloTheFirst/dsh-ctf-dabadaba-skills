@@ -9,9 +9,12 @@
 | Shared prime across `n1, n2` | `math.gcd(n1, n2) > 1` | Python stdlib `math` |
 | `|p - q|` small | Fermat factorization around `isqrt(n)` | `gmpy2.isqrt` |
 | `p - 1` or `p + 1` smooth | Pollard `p-1` / Williams `p+1` | `sympy.factorint`, `ecm` |
+| `e.bit_length() == n.bit_length()` (`e` about as large as `n`) | Route to Wiener first: continued fraction convergents of `e/n` recover small `d`; try the lattice only if that fails | `sympy` / Python `fractions` |
 | Small private `d < n^0.25 / 3` | Continued fraction convergents of `e/n` (Wiener) | `sympy` / `sagemath` |
 | Known MSB/LSB bits of `p` or `m` | Coppersmith univariate small roots | `sagemath` `.small_roots()` |
 | Same `n`, coprime `e1, e2`, same `m` | Extended GCD Bezout coefficients (`u*e1 + v*e2 = 1`) | `pow(c1, u, n) * pow(c2, v, n) % n` |
+
+- **Decoy branches:** an `*_fake.py` module or a modulus planted in a helper branch is a decoy payout - it never satisfies the handout gate, even when it decrypts to a plausible flag; route to the branch the win path actually uses.
 
 ## Oracle Contract Verification
 

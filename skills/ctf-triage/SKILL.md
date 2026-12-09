@@ -5,13 +5,15 @@ license: MIT
 compatibility: POSIX shell with python3 >= 3.10, file, strings, sha256sum, 7z, tar, diff, xxd; optional TrID, Kaitai Struct, fq, ImHex, jq, binwalk, unblob, cabextract, innoextract.
 metadata:
   category: workflow
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Triage, Intake & 22-Skill Routing
 
 Establish ground truth read-only before launching heavyweight domain tools. Operate strictly within authorized CTF competitions, lab ranges, or educational exercises, and never execute untrusted challenge artifacts directly on your host.
+
+**Step 0 - Handout reachability gate:** Run [references/handout-reachability-gate.md](references/handout-reachability-gate.md) before any tool call to decide whether the flag can exist offline and to record the verdict first.
 
 ## Step 1 — First-15-Minutes Read-Only Intake & Capability Probe
 
@@ -64,3 +66,6 @@ Record immediately:
 - [references/artifact-selection-matrix.md](references/artifact-selection-matrix.md) — Artifact-to-tool routing matrix, first-15-minutes triage flow, and containment/authorization policy.
 - [references/evidence-ledger.md](references/evidence-ledger.md) — Structured checkpoint template and context-hygiene rules.
 - [references/online-tools-index.md](references/online-tools-index.md) — Curated online web CTF tools across all domains with privacy boundaries.
+- [references/handout-reachability-gate.md](references/handout-reachability-gate.md) — Step 0 gate: handout inventory, question attachment, payout reachability, external-artifact and media checks, and the four-verdict table.
+- [references/tool-less-host-fallbacks.md](references/tool-less-host-fallbacks.md) — Host capability sweep and stdlib-only replacements for absent binaries: pcap/pcapng, ELF decode, image containers, archive walks.
+- [references/elf-and-disassembly-fallbacks.md](references/elf-and-disassembly-fallbacks.md) — Stdlib ELF section/symtab walker, STT_TLS and .tdata constant rules, and a tested x86-32/64 instruction-length decoder.

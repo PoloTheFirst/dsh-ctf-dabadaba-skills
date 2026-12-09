@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (pycryptodome, sympy, gmpy2, z3-solver, fpylll, ecdsa, py_ecc), openssl, sagemath; optional pari/gp, flatter, RsaCtfTool, rsatool, cado-nfs, yafu, ecm, hashcat, john, xortool, bkcrack, reveng, randcrack, liboqs, circom, snarkjs, sslyze, ssh-audit.
 metadata:
   category: crypto
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Diagnose mathematical primitives, parameter weaknesses, oracle contracts, and cipher modes systematically. If the algorithm is compiled inside an executable, recover its exact logic with `ctf-reverse` first.
 
 ## Step 1 — Fast Byte, Digest & Format Triage
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 python3 scripts/crypto_triage.py <artifact-file>
@@ -31,6 +33,7 @@ Identify immediately:
 | :--- | :--- | :--- |
 | Hashes (`MD5`/`SHA-1`/`SHA-2`/`SHA-3`), collisions, `HMAC`/`PBKDF2`/`HKDF`, length extension, TLS/SSH/PGP/PKI, `*2john`, classical/Enigma | `openssl`, `hashcat`, `john` (`*2john`), `haiti`, `hashpump`, `fastcoll`/`md5collgen`, `xortool`, `py-enigma`/`Tunny`, `sslyze`/`tlsfuzzer`, `ssh-audit`, `pgpdump`/`step`/`keytool`, `CyberChef`, `dCode`, `quipqiup`, `Nutrimatic` | [references/hashes-kdf-and-classical.md](references/hashes-kdf-and-classical.md) |
 | RSA, factoring, small `e`/Hastad/Wiener/Coppersmith, CRT/ROCA/parity, discrete log | `RsaCtfTool`, `rsatool`, `gmpy2`, `sympy`, `SageMath`, `PARI/GP`, `Magma`, `cado-nfs`, `yafu`, `msieve`, `ecm`, `FactorDB`, `Alpertron` | [references/rsa-and-number-theory.md](references/rsa-and-number-theory.md) |
+| Group-action Diffie-Hellman over permutation (`S_n`) or matrix groups: public base `g`, `A = g^a`, `B = g^b` | `SageMath`, `sympy.combinatorics`, pure `python3`: per-cycle rotation offsets give `a mod L` and `b mod L`, so `g^(ab)` is rebuilt without a discrete-log search | [references/symmetric-and-prng.md](references/symmetric-and-prng.md) |
 | AES (ECB/CBC/CTR/GCM), ChaCha20, RC4, ZipCrypto KPA, CRC linearity, LCG/MT19937/LFSR, SAT/SMT | `pycryptodome`, `bkcrack`, `reveng`/`pycrc`, `randcrack`, `Dieharder`/`PractRand`, `z3`/`PySAT`/`CaDiCaL`/`MiniZinc`, `SageMath` | [references/symmetric-and-prng.md](references/symmetric-and-prng.md) |
 | Elliptic Curves, ECDSA HNP, LWE/knapsack lattices, Post-Quantum, ZKP circuits, Shamir/MPC | `SageMath`, `flatter`, `fpylll`, `NTL`, `py_ecc`, `ecdsa`, `liboqs`/`pqcrypto`, `circom`/`snarkjs`/`gnark`/`arkworks`/`halo2`/`noir`, `ssss`/`gfshare`, `MP-SPDZ` | [references/ecc-and-lattices.md](references/ecc-and-lattices.md) |
 

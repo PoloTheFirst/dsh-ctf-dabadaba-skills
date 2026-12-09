@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, ghidra (analyzeHeadless), radare2 or rizin, gdb, objdump, readelf, nm, strings, llvm-dwarfdump, z3-solver; optional binaryninja, hopper, retdec, cutter, lldb, frida, angr, unicorn, qiling, speakeasy, upx, diec, floss, capa, GoReSym, ilspycmd, pycdc, xdis, wabt, wine, GnuCOBOL, vice.
 metadata:
   category: reverse
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -15,6 +15,8 @@ Recover exact control flow, algorithms, constants, and validation logic from nat
 
 ## Step 1 — Fast Binary, Symbol & Packer Triage
 
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
+
 ```bash
 python3 scripts/binary_triage.py <binary>
 file -b <binary>
@@ -22,6 +24,10 @@ diec <binary> 2>/dev/null || true
 strings -a -t x -n 6 <binary> | head -n 60
 nm -C <binary> 2>/dev/null || readelf -Ws <binary> | head -n 40
 ```
+
+Handout-shape pre-checks:
+- **Ciphertext with plaintext siblings:** a ciphertext shipped beside a same-size plaintext, or a filename equal to `sha256(plaintext)`, means compute `K = P xor C`, confirm one aperiodic keystream across every pair, then decrypt the ciphertext with no plaintext partner and mine its text/PDF/image content before any static RE of the binary.
+- **Data blob beside its producer:** a data file shipped with the not-stripped binary that emitted it means disassemble the writer first — `fwrite`/`serialize_*`/`dump*` symbols and its header-writing loop — and invert that serialization; a compression-looking extension is an unverified claim, not a detected format.
 
 Check immediately:
 - Format & OS target (`ELF`, Windows `PE32`/`PE32+`, `Mach-O`, `WASM`, `.pyc`, `.jar`, `.dll`, `.beam`, EBCDIC/COBOL, 6502/Z80).
@@ -36,6 +42,8 @@ Check immediately:
 | Windows PE/.NET/Win32, Go, Rust, Swift, Python, JVM, WASM, Delphi/VB6/AutoIt | `wine`/`winedbg`, `qiling`, `speakeasy`, `PE-bear`/`CFF Explorer`/`Dependencies`, `ILSpy`/`dnSpyEx`/`dotPeek`/`dnlib`/`AsmResolver`/`NETReactorSlayer`/`de4dot`, `GoReSym`, `rustfilt`, `swift-demangle`, `pycdc`/`xdis`/`pycdas`/`PyLingual`, `CFR`/`Procyon`/`Fernflower`/`Recaf`/`Bytecode Viewer`, `WABT`, `IDR`/`DeDe`, `VB Decompiler`, `Exe2Aut` | [references/windows-and-managed-re.md](references/windows-and-managed-re.md) |
 | Dynamic tracing, unpacking, emulation, symbolic & constraint solving | `GDB` (`pwndbg`/`gef`), `LLDB`, `Frida`, `DynamoRIO`/`Intel Pin`, `strace`/`ltrace`, `UPX`, `FLOSS`, `capa`, `Unicorn`, `Qiling`, `angr`, `Triton`, `z3`/`cvc5` | [references/dynamic-and-unpacking.md](references/dynamic-and-unpacking.md) |
 | Mainframe (IBM Z / COBOL / EBCDIC) & retro 8-bit/16-bit platforms | `Hercules`/`z390`/`TK4-`, `GnuCOBOL`, `x3270`/`Zowe`, `VICE` (C64), `DOSBox`/`86Box`, `Hatari`, `FS-UAE`, `SimH`, `ACME`/`ca65`/`da65`/`z80dasm` | [references/mainframe-and-retro-8bit.md](references/mainframe-and-retro-8bit.md) |
+
+- Win path prints the flag itself: take the printed body verbatim but test the documented challenge format prefix (case may differ) — a binary printing `Flag{...}` can be a lowercase `flag{...}` challenge.
 
 ## Step 3 — Verification Rules
 

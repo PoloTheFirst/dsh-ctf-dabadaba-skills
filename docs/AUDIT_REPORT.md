@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.3.1`  
+**Release:** `1.4.0`  
 **Audit Date:** 2026-12-07  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `0.2.2-rc.5`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
@@ -88,7 +88,7 @@ The read-only archive contained **26 `SKILL.md` directories** from two distinct 
 
 - **Local Skills Audited:** 26 (`KEEP`: 0 verbatim, `REWRITE`: 4 standalone, `MERGE`: 20 consolidated into 6 skills, `DROP`: 2)
 - **Internet & Atlas Candidates Benchmarked:** CTF Tooling Atlas (23 sections + 7 appendices), Kali Everything, Ehekatl CTF Tools (`79/79` tools matched), `awesome-ctf`, `ctf-wiki`, and 2025–2026 competition archives (`ADD_NEW`: 12 clean-room specialist skills total, `DROP`: 2 bloated aggregators).
-- **Final Shipped Flat Catalog (`v1.3.1`):** **23 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-api`, `ctf-blockchain`, `ctf-cloud`, `ctf-crypto`, `ctf-forensics`, `ctf-game-vm`, `ctf-hardware`, `ctf-jail`, `ctf-live`, `ctf-malware`, `ctf-misc`, `ctf-mobile`, `ctf-network`, `ctf-osint`, `ctf-ppc`, `ctf-pwn`, `ctf-reverse`, `ctf-science`, `ctf-stego`, `ctf-triage`, `ctf-web`, `ctf-writeup`) covering **400+ CTF tools** across Linux/Kali, Windows/Active Directory, niche competition platforms (Game Boy `.gb`/`.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN/check-digits, quantum/bio/chem/astro/healthcare), live Attack-Defense/KotH, reproducible writeups, and curated online web tools (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md)).
+- **Final Shipped Flat Catalog (`v1.4.0`):** **23 AAIF-compliant skills** (`ctf-ai-ml`, `ctf-api`, `ctf-blockchain`, `ctf-cloud`, `ctf-crypto`, `ctf-forensics`, `ctf-game-vm`, `ctf-hardware`, `ctf-jail`, `ctf-live`, `ctf-malware`, `ctf-misc`, `ctf-mobile`, `ctf-network`, `ctf-osint`, `ctf-ppc`, `ctf-pwn`, `ctf-reverse`, `ctf-science`, `ctf-stego`, `ctf-triage`, `ctf-web`, `ctf-writeup`) covering **400+ CTF tools** across Linux/Kali, Windows/Active Directory, niche competition platforms (Game Boy `.gb`/`.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN/check-digits, quantum/bio/chem/astro/healthcare), live Attack-Defense/KotH, reproducible writeups, and curated online web tools (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md)).
 
 ---
 
@@ -98,7 +98,7 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.3.1`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` and `docs/history/v1.1.0.md`.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.4.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` and `docs/history/v1.1.0.md`.
 - [x] All 23 `skills/*/SKILL.md` pass AAIF schema, `<250`-line target (`<500` hard cap), strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
 - [x] All 7 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` + functional smoke tests; secret/PII/host-path scan passes with zero findings across all repository files.
@@ -161,3 +161,26 @@ Scope: DSH `0.2.3-alpha.2` compatibility, the Atelier governance block, docs par
 
 - The global pnpm shim (`~/.local/lib/node_modules/pnpm/pnpm`) was a 4210-byte shebang-less placeholder; DSH spawns without a shell (`dsh-plugin-manager/lib/index.js:753`), so every install failed with `ENOEXEC`.
 - `node ~/.local/lib/node_modules/pnpm/install.js` relinked the native binary; `spawnSync('pnpm', ['--version'])` now exits 0 with `12.25.1`. Reversible with `npm i -g pnpm@12.25.1 --ignore-scripts`.
+
+## 7. v1.4.0 Delta Audit (2026-12-09)
+
+### 7.1 Training Method
+
+- 58 blind baseline runs under protocol v4: depth-2 solvers receive an opaque slug, a spoiler-stripped handout and nothing else; no web, no sealed hash, no challenge id. Verdicts are graded centrally by hash against the sealed manifest, and every solved run must ship a forward-reproducible `solve.sh` that the guard re-runs on the host.
+- Six-run regression wave on previously solved handouts: 6/6 solved again, so the new gate rules cost no capability.
+- Ten blind training runs on a separate split; the friction each leaf reports is folded back into the category recipes by a skills-only subagent, then re-verified by this gate.
+
+### 7.2 Gate Precedence
+
+- Five of six unsolved training leaves independently hit the same ambiguity: one handout looked like an absent file (invalid), an unpopulated secret (insufficient) and a service payout (insufficient) at once.
+- The gate now orders the verdict table: a flag already present is invalid; an absent module on an offline win path is invalid; absent runtime data or a remote/metadata payout is insufficient with `needed_artifact`; only then proceed.
+
+### 7.3 Content Added
+
+- `skills/ctf-triage/references/handout-reachability-gate.md` (Step 0 for every category) and `skills/ctf-triage/references/tool-less-host-fallbacks.md`.
+- Recipes from measured dead ends: known-plaintext key schedule, N-way fixed-IV recovery with a coverage gate, Wiener before lattice, stack-immediate payload tables, mount-less runner, small-text carve and render, custom containers without specifications.
+
+### 7.4 Gate
+
+- 24 validator rows: anti-flag-leak scan with a synthetic positive, per-skill disclosure budget, training-artifact exclusion, and the three rows that keep derived counts honest.
+- `npm run check` -> 24 passed, 0 failed; `node scripts/generate-index.mjs --check` -> up to date; `atelierctl governance audit --repo .` -> exit 0.

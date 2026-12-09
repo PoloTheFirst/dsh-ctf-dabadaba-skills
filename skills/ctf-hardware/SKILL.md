@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (numpy, scipy), binwalk, unblob, unsquashfs, sigrok-cli; optional UEFITool, chipsec, pulseview, ubi_reader, jefferson, EMBA, inspectrum, urh, gnuradio, rtl_433, SatDump, gpredict, can-utils, SavvyCAN, iverilog, verilator, gtkwave, yosys, nextpnr, proxmark3, libnfc, openocd, esptool, flashrom, qemu-user.
 metadata:
   category: hardware
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "clean-room (awesome-ctf, Kali Everything & CTF Tooling Atlas)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Decode embedded/UEFI firmware, digital logic bus captures, automotive CAN logs, RF/SDR IQ & satellite telemetry, NFC/smart-card dumps, Verilog/FPGA circuits, and side-channel traces reproducibly. Never transmit RF, RFID, or live CAN frames outside a shielded/isolated lab.
 
 ## Step 1 — Classify the Hardware / Signal Artifact
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 | File / Format | Domain | First Diagnostic Command |
 | :--- | :--- | :--- |

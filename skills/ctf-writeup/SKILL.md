@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with sha256sum, git; optional asciinema, script, jq, pytest.
 metadata:
   category: writeup
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "CTF Tooling Atlas §20.9 & Appendix E (MIT, authored clean-room)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 A strong CTF writeup allows an independent solver to verify every observation and reproduce the solution cleanly—without leaking live competition secrets, private host paths, or unverified assumptions.
 
 ## Step 1 — Enforce Pre-Publication Safety & Hygiene Checks
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 Before publishing or exporting any writeup:
 1. **Event rules check:** Confirm the competition has ended (or organizers explicitly allow writeups) and never publish exploit code for live, unpatched services.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10; optional qiskit, qiskit-aer, cirq, pennylane, stim, pytket, qutip, biopython, pysam, seqkit, samtools, bcftools, blast, rdkit, openbabel, astropy, healpy, skyfield, uproot, pydicom, dcmtk, nibabel.
 metadata:
   category: science
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Science-themed CTFs encode flags or logic inside standard domain formats. Identify the exact scientific format, coordinate convention, and units first—use established domain parsers rather than hand-rolling brittle parsers.
 
 ## Step 1 — Identify Domain Format & Probe Tooling
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 file -b artifact.* && head -c 256 artifact.* | xxd

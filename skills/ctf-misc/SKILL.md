@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (z3-solver, fonttools, mido, pillow, numpy), 7z, tar, diff, zbarimg, tesseract, jq; optional ImHex, CyberChef CLI, ciphey, pywhat, isbnlib, python-stdnum, schwifty, qrencode, dmtxread, cvc5, ortools, minizinc, python-sat, clingo, pulp, networkx.
 metadata:
   category: misc
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Use this skill narrowly for cross-domain encodings, identifier/check-digit puzzles, archives/binary records, niche formats (fonts, MIDI, XML/XPath, esolangs), constraint/SAT puzzles, and restricted-environment architecture reviews. Prefer dedicated skills (`ctf-stego`, `ctf-ppc`, `ctf-science`, `ctf-hardware`, `ctf-game-vm`, `ctf-cloud`, `ctf-crypto`) whenever a specialist domain fits.
 
 ## Step 1 — Multi-Layer Decoding & Archive/Byte Triage
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 python3 scripts/decode_chain.py <input-file-or-string>

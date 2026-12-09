@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="map-title map-desc">
   <title id="map-title">DSH CTF Dabadaba Skills Categorized Taxonomy Map (23 Skills)</title>
-  <desc id="map-desc">Categorized taxonomy of all 23 curated AAIF CTF skills in v1.3.1 covering 400+ Linux/Kali, Windows, niche, science, live CTF, and online tools.</desc>
+  <desc id="map-desc">Categorized taxonomy of all 23 curated AAIF CTF skills in v1.4.0 covering 400+ Linux/Kali, Windows, niche, science, live CTF, and online tools.</desc>
   <defs>
     <style>
       .bg { fill: #0f172a; }
@@ -16,7 +16,7 @@
   </defs>
 
   <rect class="bg" width="1120" height="640" rx="14" />
-  <text x="28" y="36" class="title">DSH CTF Dabadaba Skills — 23-Skill CTF Tooling Atlas (v1.3.1 · 400+ Tools)</text>
+  <text x="28" y="36" class="title">DSH CTF Dabadaba Skills — 23-Skill CTF Tooling Atlas (v1.4.0 · 400+ Tools)</text>
   <text x="28" y="57" class="subtitle">Flat AAIF agentskills.io layout covering Kali Everything, Ehekatl, Windows/AD, Game Boy/Retro, ICS, Science, Live A&amp;D, and online tools</text>
 
   <!-- Column 1: Offense, Crypto, Web, API, PPC (5 cards) -->

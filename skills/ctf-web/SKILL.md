@@ -5,7 +5,7 @@ license: MIT
 compatibility: curl, jq, ffuf or feroxbuster, httpx, python3 >= 3.10; optional owasp-zap, caido, burpsuite, mitmproxy, gobuster, dirsearch, wfuzz, katana, hakrawler, gospider, waybackurls, gau, nuclei, arjun, x8, semgrep, ast-grep, whatweb, nikto, playwright, git-dumper, webcrack, testssl.sh.
 metadata:
   category: web
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Perform disciplined browser/HTTP inspection, authorized endpoint mapping, proxy-differential review, and white-box source auditing. Route pure REST/GraphQL/gRPC/JWT/OAuth protocol audits to `ctf-api` and standalone token math to `ctf-crypto`.
 
 ## Step 1 — Browser, HTTP Header & Source Intake
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 curl -I -sS <target-url>

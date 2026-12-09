@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, tshark, dumpcap, capinfos, editcap, mergecap, reordercap, text2pcap, scapy; optional wireshark, termshark, zeek, suricata, tcpflow, ngrep, dpkt, pyshark, NetworkMiner, Arkime, aircrack-ng, pymodbus, snmpwalk.
 metadata:
   category: network
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, ljagiello/ctf-skills & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Perform reproducible, frame-cited packet analysis across IP/TCP/UDP, HTTP/2, SMB/FTP/NFS, VoIP/SIP, DNS/ICMP covert channels, wireless handshakes, USB/Bluetooth captures, and industrial control protocols.
 
 ## Step 1 — Fast Capture Statistics & Inventory
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 Run the bundled zero-dependency parser first, then inspect Wireshark summary statistics:
 

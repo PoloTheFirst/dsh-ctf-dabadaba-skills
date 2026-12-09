@@ -45,3 +45,10 @@ python3 -c "from datetime import datetime, timezone; print(datetime.fromtimestam
 - **Verify check digits before lookup:** A single transposed digit breaks online queries. Check **GS1** (UPC/EAN/GTIN/SSCC), **Luhn** (mod-10), **MAC OUI**, and **ICAO 9303 MRZ** (passport/ID machine-readable zone check digits).
 - **Bibliographic & factual verification:** **OpenLibrary**, **ISBNdb**, **WorldCat**, **Google Books**, **Crossref** (DOIs), **OEIS** (integer sequences), **Wikidata**, **MusicBrainz**/**Discogs**, and **IMDb**/**TMDB**.
 - **Survey / trivia / meta discipline:** Check challenge bundle comments, exact regional/edition metadata, rules pages, and archive history before guessing.
+
+## Index-Only Compressor Inversion
+
+- **Selection rule, not brute force:** a compressor that emits permutation indices can be inverted by rebuilding the encoder's selection rule; the original dictionary is usually unnecessary.
+- Trap: assuming a data-dependent grammar requires the original dictionary to decode.
+- Fallback: re-implement the selection rule, invert it step by step, and require an exact round trip on the shipped sample.
+- Verify: the round trip reproduces the compressed stream byte-for-byte before the flag stream is decoded.

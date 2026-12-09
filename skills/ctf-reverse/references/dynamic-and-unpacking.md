@@ -10,6 +10,12 @@ ltrace -s 128 ./target < sample_input
 gdb -batch -ex "info functions" -ex "info files" ./target
 ```
 
+## Mount-less Runner
+
+- `harness/sandbox.py` needs `--challenge-dir` (mounted read-only at `/challenge`, `/work` a tmpfs) and reports only `returncode`, `stdout_sha256`, and a trace path - never the stdout body.
+- When the target is not visible (`find /` misses it, `./target` exits 127) and the image has no shell tooling, inline the binary: `echo '<b64>' | base64 -d > /tmp/u && chmod +x /tmp/u && cd /tmp && ./u`.
+- Prove behaviour by predicting the exact stdout bytes and comparing `sha256(predicted)` with the reported `stdout_sha256`; that turns a hash-only runner into an oracle.
+
 ## Unpacking Verification
 
 - Confirm packer signatures first (`upx -t <binary>`, section entropy `>7.2`, abnormal entry point outside `.text`).

@@ -1,45 +1,52 @@
-## v1.3.1 (2026-12-09)
+## v1.4.0 (2026-12-09)
 
-# Support DSH 0.2.3-alpha.2 ranges, add the governance block, and close docs parity
+# Step 0 handout gate, tool-less host fallbacks, and a 143-card experience corpus
 
 ### Added
 
-- `governance:` block in `atelier.yaml`: adapters `codex`, `antigravity`, `dsh`; `public_repo: true` (enables the public leak scan); `sync_managed_blocks: true`; null model defaults; empty `private_leak_patterns`.
-- Validator row for compatibility ranges: every declared range is tested under both plain and `includePrerelease` SemVer semantics, so a range that only passes in one mode fails the gate.
-- `semver` devDependency for that row, and `docs/history/v1.3.0.md` as the archived previous release notes.
+- `skills/ctf-triage/references/handout-reachability-gate.md`: Step 0 gate that decides whether a handout can produce the flag before any tool call - inventory, question attachment, payout reachability, input-driven payout census, service payout shapes, media review, host capability, payout determinacy, unknown-primitive branch, opaque-container check.
+- `skills/ctf-triage/references/tool-less-host-fallbacks.md`: stdlib-only fallbacks for a host without tshark, objdump, OCR or vendor tools, including firmware (Intel HEX) and decoded-image recipes.
+- Blind-solve protocol v4 in the training harness: spoiler stripping at staging, dummy-flag canary rotation, forward-reproduction guard, quarantine ledger, and zero flag exposure to depth-2 solvers.
+- Card corpus of 143 validated ExperienceCards distilled from the blind baseline, both training waves, 53 mined transcripts and the curated seeds.
+- Validator rows for anti-flag-leak scanning, per-skill disclosure budget and training-artifact exclusion (21 to 24 checks).
 
 ### Changed
 
-- `engines.dsh` and peer `@deepseek-ai/dsh-skill` widened to `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`; peer `@deepseek-ai/cordis` to `^4.1.0 || ^4.2.0-alpha.1`; dev pins to cordis `~4.2.0-alpha.1`, dsh-skill `0.2.3-alpha.2`.
-- `cordis.patch.yml` now mounts all 23 categories, and `skills/ctf-triage/SKILL.md` names 23 specialist skills.
-- Version identity moves to `1.3.1` / internal `1030100` across package.json, version.txt, atelier.yaml, AGENTS.md, all 23 SKILL.md metadata blocks, README, docs, and `docs/assets/skill-map.svg`.
-- `.agent/rules/atelier-standards.md` Workspace Delta placeholders now carry this repository's id, verify commands, and write scope.
+- Every `SKILL.md` now opens with a one-line pointer to the Step 0 gate.
+- Crypto: N-way fixed-IV keystream recovery with a coverage gate; Wiener before lattice when `e` and `n` share a bit length.
+- Reverse: stack-immediate payload tables; mount-less runner for harness sandboxes; producer-first rule for data blobs.
+- Forensics: small-text carve and render; custom containers without specifications.
+- Network: known-plaintext key schedule for custom protocols.
+- Pwn: computed-jump route row and a win-path filename check.
 
 ### Fixed
 
-- DSH `0.2.3-alpha.2` was outside the declared ranges for plain SemVer consumers (the host only matched because `dsh-app-boot` passes `includePrerelease`). The widened union admits `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3`, and `0.2.9`, and still refuses `0.3.0-alpha.1`, `0.3.0`, and `1.0.0` thanks to the `-0` upper bounds.
-- Host-level Track A defect: the global pnpm shim was a shebang-less placeholder, so DSH's shell-less spawn failed with `ENOEXEC`; `node ~/.local/lib/node_modules/pnpm/install.js` relinked the native `12.25.1` binary.
+- Staging no longer erases a valid sealed manifest when a later stage attempt fails; staging is atomic and validates before swapping.
+- Staging no longer drops payload directories named `dist`, `assets`, `src`, `env` or `public`.
+- Forward-reproduction guard treats an empty candidate as a failure and exports `CHALLENGE_DIR` so solvers reproduce outside the container.
+- Locale and documentation counts follow the generated index instead of hard-coded numbers.
 
 ### Removed
 
-- The temporary `PLAN_v1.3.0-raw.md` filename; the file is now `PLAN_v1.3.0.md` with its SHA-256 unchanged.
+- Hard-coded skill counts from the validator; counts are derived from the tree.
 
 ### Tests
 
-- Compatibility matrix for `engines.dsh`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/cordis`, each accepted/rejected set run with and without `includePrerelease`.
-- Full gate re-run against the host `dsh 0.2.3-alpha.2` / `cordis 4.2.0-alpha.3` install: typecheck, build, repository validator, registry determinism, and Python compile.
-- `pnpm pack` canary: 23 `SKILL.md` entries, `lib/index.js`, `lib/index.d.ts`, `index.json`, and `cordis.patch.yml` present, no `docs/prompts/local`.
+- 24 validator checks, including a synthetic flag shape that must fire, a 151-line budget sample that must be rejected, and three tracked-artifact samples that must be excluded.
+- Blind baseline of 58 handouts, a 6-run regression wave (6/6 solved), and two training waves over 18 handouts: 5 solved, 10 `insufficient_handout`, 2 failed, 1 `invalid_handout`, zero answer leaks.
 
 ### Verified
 
-- `pnpm run check` -> 21 passed, 0 failed.
-- `node scripts/generate-index.mjs --check` -> `index.json is up to date`.
-- `atelierctl governance audit --repo .` -> exit 0 in public-repo mode with 0 findings.
-- `atelier-daemon scan-secrets --all` -> exit 0.
+- `npm run check` - 24 passed, 0 failed.
+- `node scripts/generate-index.mjs --check` - index up to date.
+- `atelierctl governance audit --repo .` - pass, 0 failed.
+- Regression wave solved all 6 previously solved handouts with the new rules, so the gate costs no capability.
+- Forward reproduction via `harness/verify.py --candidate-file` and `harness/blind_guard.py` for every solved training run: 5 of 5 MATCH against the sealed manifest hashes.
 
 ### Known limitations
 
-- Track A is host-local: the fix touches `~/.local/lib/node_modules/pnpm`, not this repository, so the tarball carries nothing for it.
-- `@deepseek-ai/schemastery` stays at `~3.19.0` in `dependencies`; the host may load a second copy, and the plugin only relies on the `Config['~standard']` schema interface.
+- The gate adds decisions, not solvers: handouts whose payout is remote or under-determined still end as `insufficient_handout`.
+- Offline text extraction from rendered images depends on OCR or a vision reader; the stdlib recipe stops at a legible bit-plane, not at transcription.
+- Card counts and friction statistics come from a single training distribution (CSAW years 2013-2023 plus a curated benchmark slice).
 
-**Version code/name: 1030100 / 1.3.1.**
+**Version code/name: 1040000 / 1.4.0.**

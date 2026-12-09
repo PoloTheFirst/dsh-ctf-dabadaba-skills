@@ -2,6 +2,13 @@
 
 Use this compact structure during multi-stage CTF investigations to prevent context drift and circular retries.
 
+## 0. Prior work
+
+Before the first tool call, search the workspace for an earlier attempt at the
+same target: same artifact hash, same service host, or same filename. Read that
+ledger and start from its recorded dead ends instead of repeating them. When a
+prior ledger exists and is sound, continue it rather than forking a second one.
+
 ## Checkpoint Format
 
 ```markdown

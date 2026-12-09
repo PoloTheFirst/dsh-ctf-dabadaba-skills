@@ -100,3 +100,10 @@ Each line is one primitive: reach the class list, find a class with useful globa
 - Index-based subclass access breaks when the challenge imports a different module set; search by name.
 - A payload that works in the REPL may fail under a filter that rewrites the AST; verify inside the real harness.
 - Do not assume __builtins__ is a dict; it can be a module, so handle both shapes.
+
+## 13. Audit-hook failure paths
+
+- CPython 3.11+ jails that block `import`, `open`, or `exec` through an audit hook still need a failure callable for when the hook itself raises; that callable is reachable from any leaked function's `__globals__`.
+- Trap: hunting a `__builtins__` gadget before inventorying the installed hook and its exception path.
+- Fallback: rebind the hook's own failure callable to a no-op through a leaked global namespace, then retry the blocked primitive.
+- Verify: the blocked operation returns instead of raising, and the flag read completes inside the same interpreter.

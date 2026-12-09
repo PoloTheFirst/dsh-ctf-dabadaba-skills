@@ -1,6 +1,6 @@
 # dsh-ctf-dabadaba-skills
 
-[![Release](https://img.shields.io/badge/release-v1.3.1-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.3.1)
+[![Release](https://img.shields.io/badge/release-v1.4.0-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.4.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2%2B-6366f1)](https://github.com/deepseek-ai/deepseek-harness)
 [![Agent Skills](https://img.shields.io/badge/AAIF-agentskills.io%20v1-f59e0b)](https://agentskills.io/)
@@ -27,7 +27,7 @@ Ships **23 scenario-driven skills**, **48+ progressive reference guides**, **7 z
 
 ```bash
 # Install prebuilt release tarball (zero-build, recommended for CLI)
-dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.3.1/dsh-ctf-dabadaba-skills-1.3.1.tgz
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.4.0/dsh-ctf-dabadaba-skills-1.4.0.tgz
 
 # Or install directly from GitHub source
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-dabadaba-skills#main
@@ -50,7 +50,7 @@ pnpm install --frozen-lockfile && pnpm run check
 - **DSH Market (`dshmarket`):** Open **Plugins → Plugin Market** in DSH Desktop or `dsh web`, search for `dsh-ctf-dabadaba-skills` (submitted via `awesome-dsh-plugin`), and click **Install**.
 - **Prebuilt Release Tarball (CLI, zero build step):**
   ```bash
-  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.3.1/dsh-ctf-dabadaba-skills-1.3.1.tgz
+  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.4.0/dsh-ctf-dabadaba-skills-1.4.0.tgz
   ```
 - **GitHub Source (CLI or DSH Desktop → Settings → Plugins → Repository source):**
   ```bash
@@ -73,11 +73,11 @@ cp -r skills/* ~/.dsh/skills/
 cp -r skills/* ./.agents/skills/
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed in v1.3.1: DSH `0.2.3-alpha.2` compatibility ranges, the Atelier `governance:` block with the public leak scan, and the compatibility-range validator row.
+See [CHANGELOG.md](CHANGELOG.md) for what changed in v1.4.0: the Step 0 handout reachability gate, tool-less host fallbacks, recipes distilled from 58 blind handouts, a 143-card experience corpus, and three new validator rows.
 
 ---
 
-## Curated Skill Catalog (`v1.3.1`)
+## Curated Skill Catalog (`v1.4.0`)
 
 See [docs/TOOL_CATALOG.md](docs/TOOL_CATALOG.md) for the complete 400+ tool cross-reference, Atlas smoke-test script, and Kali/Arch/Debian/Python install commands.
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (numpy, scipy, safetensors, onnx, onnxruntime, h5py); optional torch, tensorflow, jax, fickling, modelscan, netron, scikit-learn, adversarial-robustness-toolbox, foolbox, cleverhans, textattack, shap, lime, captum, garak, pyrit, promptfoo, llm-guard, tiktoken, ollama, vllm, gguf, jq.
 metadata:
   category: ai-ml
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills & CTF Tooling Atlas (MIT, expanded clean-room)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Inspect serialized ML models and notebooks safely without executing untrusted pickles, analyze neural network weights/graphs, evaluate classifier robustness mathematically, and audit LLM/RAG/agent boundaries inside authorized CTF labs. Reference **OWASP LLM Top 10** and **MITRE ATLAS**.
 
 ## Step 1 — Safe Model & Notebook Intake (Never Blindly Unpickle)
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 Never call `torch.load(..., weights_only=False)`, `pickle.load()`, or execute `.ipynb` cells on untrusted challenge files outside an isolated container (`Docker`/`gVisor`/`Firecracker`).
 

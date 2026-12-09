@@ -5,15 +5,17 @@ license: MIT
 compatibility: python3 >= 3.10, volatility3 (vol), sleuthkit, sqlite3, qpdf, pdfdetach, binwalk, unblob, foremost, scalpel; optional MemProcFS, autopsy, photorec, ddrescue, chainsaw, hayabusa, zircolite, Eric Zimmerman tools, regipy, plaso, Timesketch, mac_apt, oletools, msoffcrypto-tool, mdb-tools.
 metadata:
   category: forensics
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Digital Forensics & DFIR
 
-Perform reproducible, read-only forensic investigation across filesystems, memory captures, Windows/Linux/macOS host artifacts, databases, documents, and niche formats. Route PCAPs to `ctf-network` and image/audio stego to `ctf-stego`.
+Perform reproducible, read-only forensic investigation across filesystems, memory captures, Windows/Linux/macOS host artifacts, databases, documents, and niche formats. Route pure protocol PCAPs to `ctf-network` and image/audio stego to `ctf-stego`; a PCAP whose flag lives inside a delivered implant stays here.
 
 ## Step 1 — Universal Artifact Intake
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 ```bash
 sha256sum <target-file> && file -b <target-file>
@@ -24,6 +26,8 @@ unblob -e ./unblob_out <target-file> 2>/dev/null || true
 
 Always work on read-only copies and preserve original SHA-256 digests (`dcfldd`/`dc3dd`/`ddrescue` for acquisition).
 
+- **Zero-byte-stripped ELF:** if `file` reports an unknown architecture and a byte census finds no `0x00` in the blob, decode instructions with the implied zero padding, confirm the restored stride from a constant `lea` target, and require `main`'s `call rel32` targets to land on integer multiples of that stride before naming the flag.
+
 ## Step 2 — Route by Forensic Artifact Scenario
 
 | Artifact Scenario | Core Tools | Reference Guide |
@@ -32,6 +36,7 @@ Always work on read-only copies and preserve original SHA-256 digests (`dcfldd`/
 | Disk images & carving (`.dd`, `.E01`, `.aff`, `.vmdk`, ext4/NTFS/FAT/HFS+/APFS/VSS/LUKS) | `Sleuth Kit`, `Autopsy`, `PhotoRec`/`TestDisk`, `foremost`/`scalpel`, `ddrescue`, `ewfmount`/`afflib`, `ntfsundelete`/`ext4magic`/`fatcat`/`apfs-fuse`/`libvshadow`, `dislocker`, `guestfish` | [references/disk-and-memory.md](references/disk-and-memory.md) |
 | Windows, Linux & macOS DFIR artifacts, timelines & databases (SQLite/ESE/MDB) | **Eric Zimmerman suite** (`MFTECmd`, `PECmd`, `LECmd`, `JLECmd`, `RBCmd`, `ShellBagsExplorer`, `AmcacheParser`, `AppCompatCacheParser`, `SRUMECmd`, `EvtxECmd`, `RECmd`, `KAPE`, `Timeline Explorer`), `Chainsaw`, `Hayabusa`, `Zircolite`/`Sigma`, `Sysinternals`, `Hindsight`, `mac_apt`/`APOLLO`, `plaso`/`Timesketch`, `Velociraptor`/`osquery`, `sqlite3 -readonly`, `mdb-tools`/`esedbexport` | [references/os-logs-and-databases.md](references/os-logs-and-databases.md) |
 | Documents (PDF, OOXML, OLE2, RTF, `.pst`/`.eml`), Git repos, 3D `.gcode`/`.stl` | `qpdf`, `pdfdetach`, `pdf-parser`, `peepdf`, `pdfcpu`, `Origami`, `mutool`, `oletools`, `XLMMacroDeobfuscator`, `pcodedmp`, `msoffcrypto-tool`, `readpst`, `git fsck`, `NCViewer`/`trimesh` | [references/documents-git-and-niche.md](references/documents-git-and-niche.md) |
+| PCAP carrying a malicious implant (RAT / beacon C2) | `tshark -r cap.pcap --export-objects http,./http_out`, `dnSpyEx`/`ILSpy`, `strings -el`, `CyberChef`, `openssl`: mine `#US` UTF-16 tokens and `<PrivateImplementationDetails>` blobs as (password, salt) candidates, validate `Rfc2898DeriveBytes(pw, salt, 1000)` + AES-256-CBC on one known command token (`getinfo-0`), then decrypt both C2 directions | [references/disk-and-memory.md](references/disk-and-memory.md) |
 
 ## Step 3 — Reproducible Evidence Discipline
 

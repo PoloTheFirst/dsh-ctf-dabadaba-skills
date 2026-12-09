@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, exiftool, magick (ImageMagick), pngcheck, zsteg, steghide, stegseek, sox, ffprobe, ffmpeg; optional aperisolve, stegsolve, outguess, jphide, openstego, mkvtoolnix, mp4box, multimon-ng, fldigi, qsstv, minimodem, snow, tesseract, zbarimg, pyzbar.
 metadata:
   category: stego
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Inspect image, audio, video, text, and polyglot carriers systematically on copies—moving from lowest-cost structural checks to bit-plane, spectral, and signal-level extraction.
 
 ## Step 1 — Container, Metadata & Dimension Triage
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 Always inspect raw headers, metadata, and stream tables before running brute-force extractors:
 

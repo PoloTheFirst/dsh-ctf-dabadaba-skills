@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, bash, node, seccomp-tools (optional), gdb (optional)
 metadata:
   category: jail
-  version: "1.3.1"
+  version: "1.4.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, EvanThomasLuke/Awesome-AI-Hacking-Agents (MIT)"
 ---
 
@@ -14,6 +14,8 @@ metadata:
 Use this skill when a challenge restricts what your payload may execute and the goal is a flag, a shell, or a demonstrated policy violation inside that restriction: Pyjail and Bashjail filters, sandboxed interpreters (JavaScript, Lua, Ruby, PHP disable_functions), seccomp and capability boundaries, read-only or chrooted filesystems, and audits of eval/exec/import policy. Hand off binary exploitation (ROP, heap, kernel, seccomp-only pwn chains) to ctf-pwn, browser sandboxes, SSTI and web-app filters to ctf-web, LLM prompt-injection and agent-guardrail challenges to ctf-ai-ml, and constraint/SAT/ASP puzzles that merely resemble a jail to ctf-misc.
 
 ## Step 1 - Classify the jail
+
+Handout gate: read skills/ctf-triage/references/handout-reachability-gate.md before any tool call.
 
 Establish four facts before writing a payload: the interpreter and its version, the filter (regex denylist, token scan, AST walk, length cap, output normalization), the surviving builtins and imports, and the kernel-level boundary (seccomp, capabilities, namespaces, uid/gid).
 
