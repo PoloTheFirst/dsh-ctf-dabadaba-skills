@@ -134,7 +134,7 @@ with evidence; a run that skips it starts with a guess.
 Before the first tool call of 0.3 and 0.5 (and of any later stage), sweep the host
 with `command -v` over the recipe tools and probe its `python3` modules the same
 way. A missing binary is never a verdict: log a tool gap and take the stdlib route
-in [references/tool-less-host-fallbacks.md](references/tool-less-host-fallbacks.md).
+in [tool-less-host-fallbacks.md](tool-less-host-fallbacks.md).
 
 ## 0.8 Verification before submission
 

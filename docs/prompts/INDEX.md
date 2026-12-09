@@ -1,10 +1,42 @@
 # Prompt & Plan Index (`dsh-ctf-dabadaba-skills`)
 
-> Raw planning briefs and workstation-specific drafts are retained locally under gitignored `docs/prompts/local/` so public commits stay free of host paths and internal environment identifiers.
+> Registry of every planner brief, override, plan and audit dossier in this repository. Prompt bodies live in
+> `docs/prompts/local/`, which is gitignored on this public repository because they carry workstation paths and
+> training-run directories; the two raw owner prompts keep byte-exact SHA-256 pins in
+> [`verbatim.txt`](verbatim.txt) and are exempt from frontmatter injection. Every other file carries the canonical
+> YAML frontmatter (`project`, `version`, `internal_code`, `kind`, `status`, `date`, `agent`).
 
 | # | File | Version | Code | Kind | Status | Date | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- | :---: | :--- |
-| — | *(gitignored `local/`)* | `1.3.0` | `1030000` | `upgrade` | `completed` | `2026-12-07` | Original v1.3.0 planner brief, the raw plan, the tooling catalog and two early drafts - four files, CTF_TOOLING_CATALOG, PLAN_v1.3.0-raw, deepseek v4.1 max, dsh_ctf_dabadaba_skills_carbon_prompt (local archive only) |
-| 1 | *local/PLAN_v1.3.1.md* | `1.3.1` | `1030100` | `fix` | `completed` | `2026-12-09` | DSH 0.2.3-alpha.2 compatibility ranges, governance block, docs parity, and Track A host fix (local archive only) |
-| 2 | *local/PLAN_v1.4.0.md* | `1.4.0` | `1040000` | `upgrade` | `completed` | `2026-12-09` | Blind-solve protocol v4, Step 0 handout reachability gate, tool-less host fallbacks, 138-card experience corpus, and three validator rows (local archive only) |
-| 3 | *local/PLAN_v1.5.0.md* | `1.5.0` | `1050000` | `upgrade` | `active` | `2026-12-10` | Cloud blind-solve training on deepseek-flash (max), measured-oracle grading by canary/sealed digest/checker/forward reproduction, rootless service substrate, A/B harness for skill packs, 92-row routing set, and two evidence-backed skill folds (UPX stub triage, baked fallback literal) (local archive only) |
+| 1 | `local/deepseek-v4.1-max.md` | `—` | `—` | `—` | `—` | — | Raw owner planner prompt for the v1.3.0 build (frozen verbatim, SHA-256 pinned) |
+| 2 | `local/dsh_ctf_dabadaba_skills_carbon_prompt.md` | `—` | `—` | `—` | `—` | — | Raw owner audit-and-release prompt for the public v1.3.0 launch (frozen verbatim, SHA-256 pinned) |
+| 3 | `local/CTF_TOOLING_CATALOG.md` | `1.2.0` | `1020000` | `creation` | `completed` | 2026-12-07 | Master tool atlas: 400+ tools routed by challenge artefact and category |
+| 4 | `local/PLAN_v1.3.0.md` | `1.3.0` | `1030000` | `upgrade` | `completed` | 2026-12-07 | DSH CTF Dabadaba Skills - v1.3.0 Planning Dossier |
+| 5 | `local/PLAN_v1.3.1.md` | `1.3.1` | `1030100` | `fix` | `completed` | 2026-12-09 | Plan v1.3.1 — DSH 0.2.3-alpha.2 compatibility, host pnpm remediation, version parity |
+| 6 | `local/PLAN_v1.4.0.md` | `1.4.0` | `1040000` | `upgrade` | `completed` | 2026-12-09 | PLAN v1.4.0 (1040000) — Full-Spectrum Discovery, Heavy Subagent Training, Skill Distillation |
+| 7 | `local/PLAN_v1.5.0.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-09 | v1.5.0 anti-overfitting pure-offline plan: canary/sealed-digest/checker grading, service substrate, A/B harness, folds |
+| 8 | `local/01-v1.3.1-compat-planner-prompt.md` | `1.3.1` | `1030100` | `fix` | `completed` | 2026-12-09 | STRICT PLANNER-ONLY PROMPT — dsh-ctf-dabadaba-skills v1.3.1 (1030100) DSH Compatibility & Governance Fix |
+| 9 | `local/01-v1.4.0-training-planner-prompt.md` | `1.4.0` | `1040000` | `upgrade` | `completed` | 2026-12-09 | STRICT PLANNER-ONLY PROMPT — dsh-ctf-dabadaba-skills v1.4.0 (1040000) Full-Spectrum CTFtime/GitHub Discovery, Heavy Subagent Training & Skill Distilla |
+| 10 | `local/01-v1.5.0-planner-prompt.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-09 | STRICT PLANNER-ONLY PROMPT — dsh-ctf-dabadaba-skills v1.5.0 (1050000) Off-Peak Heavy Training, Containerized Blind Solving, Local & Extra-Source Reinf |
+| 11 | `local/02-v1.5.0-append-directives.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-09 | v1.5.0 (1050000) Append Directives — Corpus Scope Decision, Pre-Wave Fixes, 23/23 Gap Fill & Anti-Bloat Guardrails |
+| 12 | `local/03-v1.5.0-append-overrides.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-09 | v1.5.0 (1050000) Authoritative Override Addendum #3 — Precedence Lock, Gradability Gate, Podman Network Isolation & Billing Saturation Stop |
+| 13 | `local/04-v1.5.0-append-consolidation.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-09 | v1.5.0 (1050000) Final Consolidation Override #4 (04 > 03 > 02 > 01) |
+| 14 | `local/05-v1.5.0-buildability-fix.md` | `1.5.0` | `1050000` | `fix` | `completed` | 2026-12-09 | v1.5.0 Buildability & False-insufficient_handout Rescue Override (#5) |
+| 15 | `local/06-v1.5.0-concurrency-scaling.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-09 | v1.5.0 (1050000) High-Concurrency Subagent Saturation Directive (#6) |
+| 16 | `local/07-v1.5.0-offline-core4-pivot.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-09 | v1.5.0 (1050000) Authoritative Pivot — Pure Offline Core-4 Blind Training (rev, pwn, forensics, crypto) |
+| 17 | `local/08-v1.5.0-offline-expanded-override.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-09 | v1.5.0 (1050000) Authoritative Spec (#8-Rev2) — Anti-Overfitting Pure-Offline Skill Evolution |
+| 18 | `local/09-v1.5.0-deepseek-max-training-override.md` | `1.5.0` | `1050000` | `fix` | `completed` | 2026-12-10 | v1.5.0 (1050000) Override #9 — Switch All Blind Training Solvers to deepseek-v4.1-flash (max) & Restore Cloud Fleet Concurrency |
+| 19 | `local/10-v1.5.0-retry-failed-solves.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-10 | v1.5.0 (1050000) Override #10 — Retry & Finish Previously Failed Solves on deepseek-v4.1-flash (max) |
+| 20 | `local/11-v1.5.0-continuous-pool-saturation.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-10 | v1.5.0 (1050000) Override #11 — Eliminate Batch Tail-Drain & Enforce Continuous Concurrent Pool Saturation |
+| 21 | `local/12-v1.5.0-14plus2-slot-allocation.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-10 | v1.5.0 (1050000) Override #12 — Exact 14 + 2 = 16 Subagent Slot Allocation (Flat Direct Dispatch) |
+| 22 | `local/13-v1.5.0-25usd-cap-and-hardening.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-10 | v1.5.0 (1050000) Override #13 — Hard $25.00 USD Full-Lifecycle Budget Lock & Remaining 6-Flaw Hardening |
+
+## Archive state
+
+- `local/` — 22 files (17 prompts and overrides, 4 plans, 1 tool atlas), all `status: completed` after the
+  v1.5.0 closeout.
+- `_superseded/`, `_unassigned/`, `_trash/` — empty. Superseded drafts and orphan prompts were re-homed to
+  `atelier-cockpit/docs/prompts/` during the v1.3.0 and v1.4.0 intakes, with SHA-256 verification recorded in
+  `docs/history/`.
+- Validation: `python3 ~/Projects/atelier-cockpit/tools/prompts_index.py --repo . --check`, plus the repository
+  validator for the release contract.
