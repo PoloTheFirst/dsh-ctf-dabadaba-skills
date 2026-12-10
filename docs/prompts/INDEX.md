@@ -46,5 +46,7 @@
 - `_superseded/`, `_unassigned/`, `_trash/` — empty. Superseded drafts and orphan prompts were re-homed to
   `atelier-cockpit/docs/prompts/` during the v1.3.0 and v1.4.0 intakes, with SHA-256 verification recorded in
   `docs/history/`.
-- Validation: `python3 ~/Projects/atelier-cockpit/tools/prompts_index.py --repo . --check`, plus the repository
-  validator for the release contract.
+- Validation: prompt bodies under `local/` are untracked by design (the repository validator requires that directory
+  to be gitignored), so this registry is checked against the working tree; `tools/prompts_index.py` enumerates
+  git-tracked files only and therefore cannot see `local/`. The release contract itself is enforced by
+  `scripts/validate-repo.mjs`.
