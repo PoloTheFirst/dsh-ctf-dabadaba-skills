@@ -5,7 +5,7 @@ license: MIT
 compatibility: curl, jq, ffuf or feroxbuster, httpx, python3 >= 3.10; optional owasp-zap, caido, burpsuite, mitmproxy, gobuster, dirsearch, wfuzz, katana, hakrawler, gospider, waybackurls, gau, nuclei, arjun, x8, semgrep, ast-grep, whatweb, nikto, playwright, git-dumper, webcrack, testssl.sh.
 metadata:
   category: web
-  version: "1.6.0"
+  version: "1.6.1"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 

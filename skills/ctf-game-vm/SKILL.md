@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, ghidra (GhidraBoy/GhidraSwitch/console loaders), radare2, z3-solver; optional mgbdis, PyBoy, SameBoy, mGBA, BizHawk, Mesen, FCEUX, Snes9x, melonDS, DuckStation, PCSX2, PPSSPP, MAME, RetroArch, AssetRipper, Il2CppDumper, Cpp2IL, gdsdecomp, UndertaleModTool, JPEXS, spirv-dis.
 metadata:
   category: game-vm
-  version: "1.6.0"
+  version: "1.6.1"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode & CTF Tooling Atlas (MIT)"
 ---
 

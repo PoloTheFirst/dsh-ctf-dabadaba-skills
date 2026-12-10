@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, gdb (pwndbg or gef), lldb, valgrind, readelf, size, pahole, checksec, patchelf, seccomp-tools; optional pwntools, pwninit, glibc-all-in-one, ROPgadget, ropper, rp++, one_gadget, qemu-system, drgn, crash, d8, afl++, honggfuzz, boofuzz, radamsa, klee, rr, wine.
 metadata:
   category: pwn
-  version: "1.6.0"
+  version: "1.6.1"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 

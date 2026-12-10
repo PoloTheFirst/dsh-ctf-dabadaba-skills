@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, curl, jq, grpcurl, protoc, websocat or wscat; optional mitmproxy, caido, burpsuite, kiterunner, schemathesis, jwt_tool, inql, clairvoyance, graphw00f, httpie, xh, openssl.
 metadata:
   category: api
-  version: "1.6.0"
+  version: "1.6.1"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

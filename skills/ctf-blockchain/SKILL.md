@@ -5,7 +5,7 @@ license: MIT
 compatibility: foundry (forge, cast, anvil, chisel), python3 >= 3.10; optional hardhat, solc, vyper, slither, aderyn, mythril, halmos, echidna, medusa, hevm, heimdall, web3.py, solana-cli, anchor, sui, aptos, starkli, bitcoin-cli, bitcoinlib.
 metadata:
   category: blockchain
-  version: "1.6.0"
+  version: "1.6.1"
   upstream: "clean-room (awesome-ctf, 2026 Web3 CTF benchmark & CTF Tooling Atlas)"
 ---
 

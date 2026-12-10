@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.6.0`  
+**Release:** `1.6.1`  
 **Audit Date:** 2026-12-10  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
@@ -98,7 +98,7 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.5.1.md`.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.6.0.md`.
 - [x] All 23 `skills/*/SKILL.md` pass AAIF schema, the `<=150`-line validator cap, strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
 - [x] All 10 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` plus a compile check; secret/PII/host-path scan passes with zero findings across all repository files.
@@ -291,3 +291,15 @@ Scope: `src/index.ts`, all 23 `skills/*/SKILL.md` descriptions, five new `skills
 
 - `AGENTS.md` invariants 1-5 hold: scoped `@deepseek-ai/*` imports, flat AAIF layout with the 150-line budget, prebuilt `lib/` committed, pure SemVer on public surfaces with the numeric code confined to `atelier.yaml` and the changelog footer, and MIT-compatible analytical content with zero host paths or secrets.
 - Documentation hygiene: the helper roster is 15 scripts across 11 skills; `docs/history/v1.5.1.md` reproduces the pre-release changelog byte for byte; the prompt index registers 30 local files.
+
+## 12. v1.6.1 Plugin Details Document Fix (published 2026-12-11)
+
+**Defect.** The DSH plugin page rendered a red `The plugin declares an invalid details file.` line instead of the plugin's long description.
+
+**Root cause.** `locale/en.json` and `locale/zh.json` declared `meta.detail` as a prose sentence. The Host reads `meta.detail` as a relative Markdown path inside the package (`@deepseek-ai/dsh-plugin-detail/lib/index.js`, `detailPath()`), raises `DetailFailure` with reason `invalid` when the value is not such a path, and answers `plugin-manager/detail-unavailable` with that reason; the client maps it to `detailInvalid` (`dsh-client-ui-plugin-manager/src/client/BundleDetailSection.tsx`). The README fallback runs only when `meta.detail` is absent, so the prose value suppressed it.
+
+**Reproduction.** `readPackageDocument(localFiles(<repo>, '1.6.0'), '', ['en'], 4000000)` raised `DetailFailure` with the message `locale/en.json: meta.detail must name a Markdown file`. After the fix the same call returns `{ origin: 'readme', path: 'README.md' }`.
+
+**Fix.** Both locale files declare `"detail": "README.md"`, a path `files` already packs. The release identity moves to `1.6.1` / `1060100`; `v1.6.0` stays published with the defect and `docs/history/v1.6.0.md` archives its changelog verbatim.
+
+**Verification.** The seven-command exit-0 gate passes on `1.6.1`: install, `pnpm run check` (25 passed, 0 failed), index check, `py_compile` over 15 scripts, `pnpm pack --dry-run` producing `dsh-ctf-dabadaba-skills-1.6.1.tgz`, `atelierctl governance audit --repo .` (9 passed, 0 failed) and `atelier-daemon scan-secrets --all`.

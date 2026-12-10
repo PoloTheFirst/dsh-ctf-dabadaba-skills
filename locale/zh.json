@@ -2,6 +2,6 @@
   "meta": {
     "title": "DSH CTF Dabadaba 技能包",
     "description": "精选 23 项场景化 AAIF CTF 安全分析技能，覆盖 400+ Linux/Kali、Windows、冷门场景（Game Boy/UEFI/CAN/RFID/大型机/科研）、攻防运维与在线工具。",
-    "detail": "向 ctx.skills 注册 23 项扁平化 CTF 分析技能与渐进式参考文档，附带 10 个标准库 Python 3 辅助脚本，支持 23 类开关覆盖与 ctx.effect() 无残留卸载。"
+    "detail": "README.md"
   }
 }

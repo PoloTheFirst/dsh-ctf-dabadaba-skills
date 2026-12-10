@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, exiftool, magick (ImageMagick), pngcheck, zsteg, steghide, stegseek, sox, ffprobe, ffmpeg; optional aperisolve, stegsolve, outguess, jphide, openstego, mkvtoolnix, mp4box, multimon-ng, fldigi, qsstv, minimodem, snow, tesseract, zbarimg, pyzbar.
 metadata:
   category: stego
-  version: "1.6.0"
+  version: "1.6.1"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

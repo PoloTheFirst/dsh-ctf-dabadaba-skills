@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with python3 >= 3.10, file, strings, sha256sum, 7z, tar, diff, xxd; optional TrID, Kaitai Struct, fq, ImHex, jq, binwalk, unblob, cabextract, innoextract.
 metadata:
   category: workflow
-  version: "1.6.0"
+  version: "1.6.1"
   upstream: "Cristallin2006/DSH-CTF-Mode, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

@@ -2,6 +2,6 @@
   "meta": {
     "title": "DSH CTF Dabadaba Skills",
     "description": "23 scenario-driven AAIF CTF analysis skills covering 400+ Linux/Kali, Windows, niche (Game Boy/UEFI/CAN/RFID/mainframe/science), live A&D, and online CTF tools.",
-    "detail": "Registers 23 flat AAIF agentskills.io-compliant CTF skills on ctx.skills with progressive references, 10 standard-library Python 3 helper scripts, 23 category toggles, and clean ctx.effect() teardown."
+    "detail": "README.md"
   }
 }
