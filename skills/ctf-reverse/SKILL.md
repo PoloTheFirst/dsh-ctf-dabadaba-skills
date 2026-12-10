@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, ghidra (analyzeHeadless), radare2 or rizin, gdb, objdump, readelf, nm, strings, llvm-dwarfdump, z3-solver; optional binaryninja, hopper, retdec, cutter, lldb, frida, angr, unicorn, qiling, speakeasy, upx, diec, floss, capa, GoReSym, ilspycmd, pycdc, xdis, wabt, wine, GnuCOBOL, vice.
 metadata:
   category: reverse
-  version: "1.8.0"
+  version: "1.8.1"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 

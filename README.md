@@ -1,6 +1,6 @@
 # dsh-ctf-dabadaba-skills
 
-[![Release](https://img.shields.io/badge/release-v1.8.0-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.0)
+[![Release](https://img.shields.io/badge/release-v1.8.1-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2%2B-6366f1)](https://github.com/deepseek-ai/deepseek-harness)
 [![Agent Skills](https://img.shields.io/badge/AAIF-agentskills.io%20v1-f59e0b)](https://agentskills.io/)
@@ -27,7 +27,7 @@ Ships **23 scenario-driven skills**, **68 progressive reference guides**, **16 s
 
 ```bash
 # Install prebuilt release tarball (zero-build, recommended for CLI)
-dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.0/dsh-ctf-dabadaba-skills-1.8.0.tgz
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.1/dsh-ctf-dabadaba-skills-1.8.1.tgz
 
 # Or install directly from GitHub source
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-dabadaba-skills#main
@@ -50,7 +50,7 @@ pnpm install --frozen-lockfile && pnpm run check
 - **DSH Market (`dshmarket`):** Open **Plugins → Plugin Market** in DSH Desktop or `dsh web`, search for `dsh-ctf-dabadaba-skills` (submitted via `awesome-dsh-plugin`), and click **Install**.
 - **Prebuilt Release Tarball (CLI, zero build step):**
   ```bash
-  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.0/dsh-ctf-dabadaba-skills-1.8.0.tgz
+  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.1/dsh-ctf-dabadaba-skills-1.8.1.tgz
   ```
 - **GitHub Source (CLI or DSH Desktop → Settings → Plugins → Repository source):**
   ```bash
@@ -73,11 +73,11 @@ cp -r skills/* ~/.dsh/skills/
 cp -r skills/* ./.agents/skills/
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed in v1.8.0: six new depth references distilled from the redteam corpus (web injection and desync, PRNG and RSA ladders, heap and format strings, anti-analysis and VM recovery, Windows and network artifacts) on top of the v1.7.0 flag ledger.
+See [CHANGELOG.md](CHANGELOG.md) for what changed in v1.8.1: a documentation-accuracy release that corrects the helper roster and skill highlights in this README and in the user guide, so the packaged documents match the sixteen scripts and sixty-eight references the plugin actually ships.
 
 ---
 
-## Curated Skill Catalog (`v1.8.0`)
+## Curated Skill Catalog (`v1.8.1`)
 
 See [docs/TOOL_CATALOG.md](docs/TOOL_CATALOG.md) for the complete 400+ tool cross-reference, Atlas smoke-test script, and Kali/Arch/Debian/Python install commands.
 

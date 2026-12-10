@@ -90,7 +90,7 @@ versions:
     file: package.json
     regex: '"version"\s*:\s*"([^"]+)"'
     transform: bcm_version_code
-    pattern: '^1080000$'
+    pattern: '^1080100$'
 couplings: []
 links:
   - label: GitHub Repository

@@ -5,7 +5,7 @@ license: MIT
 compatibility: docker or podman, dive, skopeo, trivy, kubectl, jq; optional grype, syft, umoci, k9s, kind, kubeaudit, hadolint, checkov, tfsec, scoutsuite, prowler, aws, gcloud, az, helm, bloodhound, impacket, netexec, certipy, ldapsearch.
 metadata:
   category: cloud
-  version: "1.8.0"
+  version: "1.8.1"
   upstream: "clean-room (awesome-ctf, 2026 Cloud/K8s benchmark & CTF Tooling Atlas)"
 ---
 

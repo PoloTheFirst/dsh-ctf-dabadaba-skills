@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (pycryptodome, sympy, gmpy2, z3-solver, fpylll, ecdsa, py_ecc), openssl, sagemath; optional pari/gp, flatter, RsaCtfTool, rsatool, cado-nfs, yafu, ecm, hashcat, john, xortool, bkcrack, reveng, randcrack, liboqs, circom, snarkjs, sslyze, ssh-audit.
 metadata:
   category: crypto
-  version: "1.8.0"
+  version: "1.8.1"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 

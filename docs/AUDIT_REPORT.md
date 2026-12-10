@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.8.0`  
+**Release:** `1.8.1`  
 **Audit Date:** 2026-12-10  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
@@ -98,7 +98,7 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.7.0.md`.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.8.0.md`.
 - [x] All 23 `skills/*/SKILL.md` pass AAIF schema, the `<=150`-line validator cap, strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
 - [x] All 10 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` plus a compile check; secret/PII/host-path scan passes with zero findings across all repository files.
@@ -327,3 +327,15 @@ Scope: `src/index.ts`, all 23 `skills/*/SKILL.md` descriptions, five new `skills
 **Verification.** `pnpm run check` passes 25/25 with 68 references, each ≤150 lines; every new file is linked from its `SKILL.md`; the seven-command exit-0 gate passes and the package packs as `dsh-ctf-dabadaba-skills-1.8.0.tgz`.
 
 **Backlog not imported.** Exotic algebraic structures, ZKP construction depth, kernel exploitation depth, CAD/3D forensics, CTFd platform automation, and the module-routing table. Each needs its own distillation pass rather than a bulk copy.
+
+## 15. v1.8.1 Documentation Accuracy Pass (2026-12-11)
+
+**Defects closed.** Two documentation surfaces had drifted from the shipped tree: `README.md` claimed fifteen helper scripts while sixteen ship (the count was last corrected before `flag_ledger.py` landed), and `docs/USER_GUIDE.md` still described the original ten-script roster with the old read-only classification. `docs/prompts/INDEX.md` separately advertised a validation command (`tools/prompts_index.py --check`) that cannot pass here, because that tool enumerates git-tracked files while this repository requires `docs/prompts/local/` to be gitignored.
+
+**Corrections.** README headline 15 -> 16; README `ctf-web` and `ctf-writeup` rows rewritten to describe injection/auth/desync classes and the verified-only flag ledger; USER_GUIDE roster rewritten to sixteen scripts with the classification that matches the code (ten read-only analyzers, `der_ec.py`/`pwn_scaffold.py`/`pickle_forge.py` writing only to an explicit `--out`, `flag_ledger.py` appending digests to a ledger, and the two executors); INDEX validation paragraph replaced with the working-tree rule.
+
+**Packaged-artefact check.** The published `1.8.0` tarball embedded the pre-correction documents. This release rebuilds the package after the corrections, and the artefact was inspected directly: `package/README.md` inside `dsh-ctf-dabadaba-skills-1.8.1.tgz` states sixteen helpers and sixty-eight reference guides. The user guide is repository documentation and is not in the package payload, whose `files` list ships only the root `README.md`, `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+
+**Verification.** `pnpm run check` 25 passed / 0 failed (68 references <= 150 lines, 23 frontmatter versions at `1.8.1`, changelog contract), `generate-index.mjs --check` up to date, `py_compile` over 16 helpers, governance audit 9 passed / 0 failed, secret scan clean, and the seven-command exit-0 gate green on the release commit.
+
+**Scope note.** Documentation only: no `src/`, skill body, helper or plugin behaviour changed. Sections 5-14 remain dated snapshots of their release dates.

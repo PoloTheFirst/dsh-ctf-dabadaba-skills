@@ -1,26 +1,23 @@
-## v1.8.0 (2026-12-11)
+## v1.8.1 (2026-12-11)
 
-# Six Depth References Distilled from the Redteam Corpus
+# Documentation Accuracy: Helper Roster and Skill Highlights
 
 ### Added
 
-- `skills/ctf-web/references/injection-and-server-side.md` — SQL injection (union/blind/time, dialect tells, WAF bypass), SSTI engine table with RCE paths, command and argument injection, SSRF pivots, LFI wrappers, XXE and deserialization.
-- `skills/ctf-web/references/auth-client-and-desync.md` — JWT (`alg` confusion, `kid`/`jwk`, weak HMAC), OAuth redirect and PKCE flaws, session/CSRF, XSS sinks with CSP bypasses, prototype pollution, request smuggling and desync, cache poisoning, race conditions.
-- `skills/ctf-crypto/references/prng-and-nonce-attacks.md` — LCG and MT19937 state recovery, nonce reuse and biased-nonce lattices, a nine-step RSA ladder from small-`e` to Coppersmith, CBC padding oracles, LFSR and PQC recognition.
-- `skills/ctf-pwn/references/heap-and-format-string.md` — glibc heap layout across 2.26–2.34, tcache/fastbin/unsorted primitives, the named house techniques, FSOP, format-string reads and writes, ret2csu/ret2dlresolve, seccomp ORW.
-- `skills/ctf-reverse/references/anti-analysis-and-vm.md` — anti-debug and anti-VM checks with bypasses, packer handling, VM dispatch recovery alongside `vm_recover.py`, and Go/Rust/.NET/WASM runtime signatures.
-- `skills/ctf-forensics/references/windows-and-network-artifacts.md` — registry/EVTX/MFT/prefetch/Amcache/SRUM parsers, timeline discipline, Volatility plugins, pcap reassembly, TLS decryption and USB HID decoding.
+- `docs/AUDIT_REPORT.md` section 15 records this accuracy pass, the two documentation defects it closes, and the packaged-artefact check that proves the corrections ship inside the tarball.
 
 ### Changed
 
-- Reference guides 62 → 68 in `README.md`; each new file is linked from its owning `SKILL.md` `## References` list.
-- `THIRD_PARTY_NOTICES.md` records [SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model) (MIT) as the topic-coverage source, with all text rewritten and shortened for the 150-line budget.
-- Release identity `1.8.0` / `1080000` across `package.json`, `version.txt`, `atelier.yaml`, all 23 skill frontmatter blocks, `README.md`, `docs/USER_GUIDE.md`, `docs/TOOL_CATALOG.md`, `docs/GUIDELINES.md`, `docs/AUDIT_REPORT.md` and `index.json`.
-- The `v1.7.0` changelog is archived verbatim as `docs/history/v1.7.0.md`.
+- `README.md` headline corrected from fifteen to **sixteen** bundled helper scripts, matching `skills/*/scripts/`.
+- `README.md` skill rows for `ctf-web` and `ctf-writeup` now describe what those skills actually ship: injection/auth/desync classes and the verified-only `flag_ledger.py`.
+- `docs/USER_GUIDE.md` prerequisite section rewritten from ten helpers to the sixteen that ship, with the classification corrected (ten read-only analyzers, three `--out` writers, `flag_ledger.py`, and the two executors).
+- Release identity `1.8.1` / `1080100` across `package.json`, `version.txt`, `atelier.yaml`, all 23 skill frontmatter blocks, `README.md`, `docs/USER_GUIDE.md`, `docs/TOOL_CATALOG.md`, `docs/GUIDELINES.md`, `docs/AUDIT_REPORT.md` and `index.json`.
+- The `v1.8.0` changelog is archived verbatim as `docs/history/v1.8.0.md`.
 
 ### Fixed
 
-- None: this release adds reference depth and does not change plugin behaviour.
+- `docs/prompts/INDEX.md` advertised `tools/prompts_index.py --check` as its validation step, but that tool enumerates git-tracked files and `docs/prompts/local/` is gitignored by this repository's own rule, so the check could never pass. The index now states the real rule: the registry is checked against the working tree and the release contract is enforced by `scripts/validate-repo.mjs`.
+- The packaged tarball carried the pre-correction README and user guide; with this release the documents inside `dsh-ctf-dabadaba-skills-1.8.1.tgz` match the repository.
 
 ### Removed
 
@@ -28,18 +25,17 @@
 
 ### Tests
 
-- `pnpm run check` 25 passed / 0 failed, including the reference budget (68 references, every file ≤150 lines) and every `SKILL.md` link resolving on disk.
-- `node scripts/generate-index.mjs --check` up to date; `py_compile` over 16 helper scripts; `atelierctl governance audit --repo .` 9 passed / 0 failed; `atelier-daemon scan-secrets --all` clean.
+- `pnpm run check` 25 passed / 0 failed, including the 150-line reference budget (68 references), the 23-skill frontmatter version check against `1.8.1`, and the changelog contract.
+- `node scripts/generate-index.mjs --check` up to date; `py_compile` over 16 helpers; `atelierctl governance audit --repo .` 9 passed / 0 failed; `atelier-daemon scan-secrets --all` clean.
 
 ### Verified
 
-- New reference lengths: 89, 68, 68, 66, 61 and 66 lines — all under the 150-line cap the validator enforces.
-- `pnpm pack --dry-run` produces `dsh-ctf-dabadaba-skills-1.8.0.tgz` and the seven-command exit-0 gate passes.
+- Packed artefact inspected directly: `package/README.md` inside the tarball states sixteen helper scripts and sixty-eight reference guides. The user guide is repository documentation and is not part of the package payload (the `files` list ships `README.md`, `LICENSE` and `THIRD_PARTY_NOTICES.md` from the root).
+- `pnpm pack --dry-run` produces `dsh-ctf-dabadaba-skills-1.8.1.tgz`; the seven-command exit-0 gate passes on the release commit.
 
 ### Known limitations
 
-- The upstream corpus is 125 files and 60,946 lines; only 12 of its files are ≤150 lines, so this release is a distillation, not an import. Further topics remain on the backlog (exotic algebra, ZKP, kernel depth, CAD forensics, CTFd automation).
-- No measured effect: these are reference documents, and no paired evaluation was run for this release (the account budget was reserved, not spent).
-- Distillation risks omission: a technique absent here is not evidence that it is unusable, only that it did not survive the 150-line cut.
+- Documentation-only release: no skill, helper or plugin behaviour changed.
+- Historical audit sections 5-14 keep the counts that were true on their release dates; they are dated snapshots, not current claims.
 
-**Version code/name: 1080000 / 1.8.0.**
+**Version code/name: 1080100 / 1.8.1.**
