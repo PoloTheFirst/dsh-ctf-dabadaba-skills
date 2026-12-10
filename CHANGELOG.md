@@ -1,23 +1,26 @@
-## v1.7.0 (2026-12-11)
+## v1.8.0 (2026-12-11)
 
-# Flag Ledger, Stuck Threshold & Endgame Discipline
+# Six Depth References Distilled from the Redteam Corpus
 
 ### Added
 
-- `skills/ctf-writeup/scripts/flag_ledger.py`: an append-only flag ledger with `add`, `verify`, `list` and `report`. `add` stores only the candidate's SHA-256 and length, `verify` marks a challenge solved only against an evidence path or `text:<note>`, and `report --strict` exits non-zero while anything is unverified.
-- `skills/ctf-triage/SKILL.md` `## Step 4 — Time Budget, Stuck Threshold & Endgame`: one deliberate escalation at 30 minutes without a new verified fact, park at 45 with blockers written down, submit only verified flags, and spend the last 15–20 % of the clock reconciling unsubmitted flags instead of opening new hard challenges.
-- `skills/ctf-writeup/SKILL.md` flag-ledger section plus its `## Scripts` roster entry, so the ledger is one bash call from the printed base directory.
-- `docs/AUDIT_REPORT.md` section 13 recording this release, its verification and its limits.
+- `skills/ctf-web/references/injection-and-server-side.md` — SQL injection (union/blind/time, dialect tells, WAF bypass), SSTI engine table with RCE paths, command and argument injection, SSRF pivots, LFI wrappers, XXE and deserialization.
+- `skills/ctf-web/references/auth-client-and-desync.md` — JWT (`alg` confusion, `kid`/`jwk`, weak HMAC), OAuth redirect and PKCE flaws, session/CSRF, XSS sinks with CSP bypasses, prototype pollution, request smuggling and desync, cache poisoning, race conditions.
+- `skills/ctf-crypto/references/prng-and-nonce-attacks.md` — LCG and MT19937 state recovery, nonce reuse and biased-nonce lattices, a nine-step RSA ladder from small-`e` to Coppersmith, CBC padding oracles, LFSR and PQC recognition.
+- `skills/ctf-pwn/references/heap-and-format-string.md` — glibc heap layout across 2.26–2.34, tcache/fastbin/unsorted primitives, the named house techniques, FSOP, format-string reads and writes, ret2csu/ret2dlresolve, seccomp ORW.
+- `skills/ctf-reverse/references/anti-analysis-and-vm.md` — anti-debug and anti-VM checks with bypasses, packer handling, VM dispatch recovery alongside `vm_recover.py`, and Go/Rust/.NET/WASM runtime signatures.
+- `skills/ctf-forensics/references/windows-and-network-artifacts.md` — registry/EVTX/MFT/prefetch/Amcache/SRUM parsers, timeline discipline, Volatility plugins, pcap reassembly, TLS decryption and USB HID decoding.
 
 ### Changed
 
-- Helper roster 15 → 16 in `README.md`, `docs/ARCHITECTURE.md` and `docs/TOOL_CATALOG.md`, with `flag_ledger.py` classified as a ledger writer rather than a read-only analyzer.
-- Release identity `1.7.0` / `1070000` across `package.json`, `version.txt`, `atelier.yaml`, all 23 `skills/*/SKILL.md` frontmatter blocks, `README.md`, `docs/USER_GUIDE.md`, `docs/TOOL_CATALOG.md`, `docs/GUIDELINES.md`, `docs/AUDIT_REPORT.md` and `index.json`.
-- `CHANGELOG.md` follows the single-current-release contract; the `v1.6.1` entry is archived verbatim as `docs/history/v1.6.1.md`.
+- Reference guides 62 → 68 in `README.md`; each new file is linked from its owning `SKILL.md` `## References` list.
+- `THIRD_PARTY_NOTICES.md` records [SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model) (MIT) as the topic-coverage source, with all text rewritten and shortened for the 150-line budget.
+- Release identity `1.8.0` / `1080000` across `package.json`, `version.txt`, `atelier.yaml`, all 23 skill frontmatter blocks, `README.md`, `docs/USER_GUIDE.md`, `docs/TOOL_CATALOG.md`, `docs/GUIDELINES.md`, `docs/AUDIT_REPORT.md` and `index.json`.
+- The `v1.7.0` changelog is archived verbatim as `docs/history/v1.7.0.md`.
 
 ### Fixed
 
-- A guessed, remembered or duplicated flag can no longer be reported as solved through this repository's tooling: `verify` refuses to run without evidence, and `report --strict` keeps an unverified challenge visible as a non-zero exit.
+- None: this release adds reference depth and does not change plugin behaviour.
 
 ### Removed
 
@@ -25,18 +28,18 @@
 
 ### Tests
 
-- Ledger smoke test: `add` → `verify` rejected a `text:echo`-free claim, accepted a file path and a `text:` note, and `report --strict` returned zero once every challenge was verified.
-- `pnpm run check` 25 passed / 0 failed, including `--help` and compilation for all 16 helpers; `node scripts/generate-index.mjs --check` up to date; `atelierctl governance audit --repo .` 9 passed / 0 failed; `atelier-daemon scan-secrets --all` clean.
+- `pnpm run check` 25 passed / 0 failed, including the reference budget (68 references, every file ≤150 lines) and every `SKILL.md` link resolving on disk.
+- `node scripts/generate-index.mjs --check` up to date; `py_compile` over 16 helper scripts; `atelierctl governance audit --repo .` 9 passed / 0 failed; `atelier-daemon scan-secrets --all` clean.
 
 ### Verified
 
-- Seven-command exit-0 gate passed and `pnpm pack --dry-run` produces `dsh-ctf-dabadaba-skills-1.7.0.tgz`.
-- `flag_ledger.py --help` documents all four subcommands; the ledger file is created at `out/flag-ledger.jsonl` unless `--ledger` overrides it.
+- New reference lengths: 89, 68, 68, 66, 61 and 66 lines — all under the 150-line cap the validator enforces.
+- `pnpm pack --dry-run` produces `dsh-ctf-dabadaba-skills-1.8.0.tgz` and the seven-command exit-0 gate passes.
 
 ### Known limitations
 
-- The stuck-threshold and endgame guidance is prose: its effect is only observable across a multi-hour event and no live-event measurement accompanies this release.
-- `helper_call_rate` is 0.000 in every graded run to date (d40), so ledger adoption by the model is unproven; the helper is exercised by the repository's own smoke test only.
-- The ledger is only as strong as the evidence handed to `verify`: `text:<note>` accepts an operator claim by design, and the tool hashes the candidate rather than proving it came from the live target.
+- The upstream corpus is 125 files and 60,946 lines; only 12 of its files are ≤150 lines, so this release is a distillation, not an import. Further topics remain on the backlog (exotic algebra, ZKP, kernel depth, CAD forensics, CTFd automation).
+- No measured effect: these are reference documents, and no paired evaluation was run for this release (the account budget was reserved, not spent).
+- Distillation risks omission: a technique absent here is not evidence that it is unusable, only that it did not survive the 150-line cut.
 
-**Version code/name: 1070000 / 1.7.0.**
+**Version code/name: 1080000 / 1.8.0.**

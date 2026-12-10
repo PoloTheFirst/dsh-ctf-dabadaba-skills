@@ -1,4 +1,4 @@
-# Comprehensive CTF Tool Catalog (`v1.7.0`)
+# Comprehensive CTF Tool Catalog (`v1.8.0`)
 
 Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientific, live-ops, and online web CTF tools** integrated across all **23 skills** in `dsh-ctf-dabadaba-skills`—synthesized from the CTF Tooling Atlas, Kali Linux (`kali-linux-everything`), Ehekatl CTF Tools, `awesome-ctf`, `ctf-wiki`, `DSH-CTF-Mode`, and 2025–2026 competition archives.
 

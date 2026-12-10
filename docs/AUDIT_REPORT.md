@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.7.0`  
+**Release:** `1.8.0`  
 **Audit Date:** 2026-12-10  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
@@ -98,7 +98,7 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.6.1.md`.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.7.0.md`.
 - [x] All 23 `skills/*/SKILL.md` pass AAIF schema, the `<=150`-line validator cap, strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
 - [x] All 10 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` plus a compile check; secret/PII/host-path scan passes with zero findings across all repository files.
@@ -315,3 +315,15 @@ Scope: `src/index.ts`, all 23 `skills/*/SKILL.md` descriptions, five new `skills
 **Verification.** Ledger smoke test exercised add → verify (rejected without evidence, accepted with a file and with `text:`) → `report --strict` returning zero; `--help` lists all four subcommands; the seven-command exit-0 gate passed and `pnpm pack --dry-run` produced `dsh-ctf-dabadaba-skills-1.7.0.tgz`.
 
 **Limits.** The time-budget text is guidance and cannot be measured outside a multi-hour event; `helper_call_rate` remains 0.000 across every graded run to date, so adoption is unproven; and `text:<note>` evidence is an operator claim, not proof.
+
+## 14. v1.8.0 Reference Gap Audit & Distillation (2026-12-11)
+
+**Input.** `dsh-redteam-model` (SeaOf0, MIT) ships a CTF preset whose `refs/` tree holds 125 Markdown files and 60,946 lines across ten categories: web 23, crypto 20, reverse 20, pwn 19, forensics 15, misc 13, ai-ml 4, malware 4, osint 4, writeup 1, plus a `solve-challenge` entry. This repository shipped 62 references at 17–149 lines each before this release.
+
+**Gap.** Only two filenames overlap (`disk-and-memory.md`, `geolocation-and-media.md`), so the corpora are independent. The largest depth gaps were web (23 vs 3), crypto (20 vs 4), pwn (19 vs 3), reverse (20 vs 5) and forensics (15 vs 3). Verbatim import is impossible under this repository's rules: only 12 of the upstream files are ≤150 lines, and the validator caps every reference at 150.
+
+**Method.** Read the upstream category structure and headings, selected topics this repository covered thinnest, and rewrote each as a compact reference at 61–89 lines: web injection/server-side, web auth/client/desync, crypto PRNG and RSA ladder, pwn heap and format strings, reverse anti-analysis and VM, forensics Windows and network. Every file carries a `Sources:` line, and `THIRD_PARTY_NOTICES.md` records the upstream project, author and MIT licence.
+
+**Verification.** `pnpm run check` passes 25/25 with 68 references, each ≤150 lines; every new file is linked from its `SKILL.md`; the seven-command exit-0 gate passes and the package packs as `dsh-ctf-dabadaba-skills-1.8.0.tgz`.
+
+**Backlog not imported.** Exotic algebraic structures, ZKP construction depth, kernel exploitation depth, CAD/3D forensics, CTFd platform automation, and the module-routing table. Each needs its own distillation pass rather than a bulk copy.

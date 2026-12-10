@@ -11,6 +11,7 @@
 | [naravid19/claude-ctf-skills](https://github.com/naravid19/claude-ctf-skills) | naravid19 | MIT | Specialist routing pattern reference for `ctf-jail`; no files copied. |
 | [mukul975/anthropic-cybersecurity-skills](https://github.com/mukul975/anthropic-cybersecurity-skills) | mukul975 | MIT | Schema shape reference for the generated `index.json` registry; no files copied. |
 | [EvanThomasLuke/Awesome-AI-Hacking-Agents](https://github.com/EvanThomasLuke/Awesome-AI-Hacking-Agents) | Evan Thomas Luke | MIT | Agentic attack taxonomy reference for `ctf-jail` and `ctf-ai-ml`; no files copied. |
+| [SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model) | SeaOf0 and contributors | MIT | Topic coverage reference for the `ctf-web`, `ctf-crypto`, `ctf-pwn`, `ctf-reverse` and `ctf-forensics` references added in 1.8.0, and for the flag-ledger, stuck-threshold and endgame ideas in `ctf-writeup`/`ctf-triage`. All text rewritten and shortened to this repository 150-line budget. |
 
 CC BY-SA sources (ctf-wiki.org, hacktricks.wiki, PayloadsAllTheThings, and SecLists) are referenced by link only: no text from those sources is reproduced in this repository.
 

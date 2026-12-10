@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "generated_at": "2026-12-07T00:00:00Z",
   "repository": "https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills",
   "domain": "ctf",
@@ -94,6 +94,7 @@
       "references": [
         "references/ecc-and-lattices.md",
         "references/hashes-kdf-and-classical.md",
+        "references/prng-and-nonce-attacks.md",
         "references/rsa-and-number-theory.md",
         "references/symmetric-and-prng.md"
       ],
@@ -118,7 +119,8 @@
       "references": [
         "references/disk-and-memory.md",
         "references/documents-git-and-niche.md",
-        "references/os-logs-and-databases.md"
+        "references/os-logs-and-databases.md",
+        "references/windows-and-network-artifacts.md"
       ],
       "scripts": [
         "scripts/artifact_triage.py"
@@ -339,6 +341,7 @@
       "path": "skills/ctf-pwn",
       "entrypoint": "skills/ctf-pwn/SKILL.md",
       "references": [
+        "references/heap-and-format-string.md",
         "references/kernel-fuzzing-and-windows.md",
         "references/memory-classes-and-debugging.md",
         "references/mitigations-and-triage.md"
@@ -361,6 +364,7 @@
       "path": "skills/ctf-reverse",
       "entrypoint": "skills/ctf-reverse/SKILL.md",
       "references": [
+        "references/anti-analysis-and-vm.md",
         "references/dynamic-and-unpacking.md",
         "references/mainframe-and-retro-8bit.md",
         "references/srop-x86_64.md",
@@ -449,8 +453,10 @@
       "path": "skills/ctf-web",
       "entrypoint": "skills/ctf-web/SKILL.md",
       "references": [
+        "references/auth-client-and-desync.md",
         "references/discovery-and-proxies.md",
         "references/http-and-auth-audit.md",
+        "references/injection-and-server-side.md",
         "references/server-side-flaw-classes.md"
       ],
       "scripts": [],

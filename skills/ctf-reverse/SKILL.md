@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, ghidra (analyzeHeadless), radare2 or rizin, gdb, objdump, readelf, nm, strings, llvm-dwarfdump, z3-solver; optional binaryninja, hopper, retdec, cutter, lldb, frida, angr, unicorn, qiling, speakeasy, upx, diec, floss, capa, GoReSym, ilspycmd, pycdc, xdis, wabt, wine, GnuCOBOL, vice.
 metadata:
   category: reverse
-  version: "1.7.0"
+  version: "1.8.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -68,5 +68,6 @@ Check immediately:
 - [references/dynamic-and-unpacking.md](references/dynamic-and-unpacking.md) — `GDB`/`LLDB`/`Frida`/`DynamoRIO`, unpacking (`UPX`/`Qiling`), `FLOSS`/`capa`, `angr`/`Triton`, and `z3` solving.
 - [references/srop-x86_64.md](references/srop-x86_64.md) — `rt_sigframe`/`sigcontext` offsets, the `rsp-8` frame convention, the `read`-count syscall-number trick, and a one-syscall `write` frame oracle.
 - [references/mainframe-and-retro-8bit.md](references/mainframe-and-retro-8bit.md) — IBM Mainframe/COBOL/EBCDIC (`Hercules`/`GnuCOBOL`/`x3270`) and 8-bit/16-bit retro platforms (`VICE`/`DOSBox`/`Hatari`/`SimH`/`ca65`/`z80dasm`).
+- [references/anti-analysis-and-vm.md](references/anti-analysis-and-vm.md) — anti-debug and anti-VM checks, packer unpacking, VM dispatch recovery with `vm_recover.py`, and Go/Rust/.NET/WASM runtime signatures.
 - [scripts/binary_triage.py](scripts/binary_triage.py) — Zero-dependency Python 3 ELF/PE/Mach-O/WASM/DEX header, mitigation, and entropy inspector.
 - [scripts/vm_recover.py](scripts/vm_recover.py) — Zero-dependency Python 3 opcode-table decoder, bounded emulator, and BFS input search for custom VMs: `python3 scripts/vm_recover.py table --blob vm.bin --spec vm.json --limit 16`.

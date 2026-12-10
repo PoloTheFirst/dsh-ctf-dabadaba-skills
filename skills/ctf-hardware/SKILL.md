@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (numpy, scipy), binwalk, unblob, unsquashfs, sigrok-cli; optional UEFITool, chipsec, pulseview, ubi_reader, jefferson, EMBA, inspectrum, urh, gnuradio, rtl_433, SatDump, gpredict, can-utils, SavvyCAN, iverilog, verilator, gtkwave, yosys, nextpnr, proxmark3, libnfc, openocd, esptool, flashrom, qemu-user.
 metadata:
   category: hardware
-  version: "1.7.0"
+  version: "1.8.0"
   upstream: "clean-room (awesome-ctf, Kali Everything & CTF Tooling Atlas)"
 ---
 

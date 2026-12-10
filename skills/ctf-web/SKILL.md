@@ -5,7 +5,7 @@ license: MIT
 compatibility: curl, jq, ffuf or feroxbuster, httpx, python3 >= 3.10; optional owasp-zap, caido, burpsuite, mitmproxy, gobuster, dirsearch, wfuzz, katana, hakrawler, gospider, waybackurls, gau, nuclei, arjun, x8, semgrep, ast-grep, whatweb, nikto, playwright, git-dumper, webcrack, testssl.sh.
 metadata:
   category: web
-  version: "1.7.0"
+  version: "1.8.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -44,3 +44,5 @@ whatweb <target-url> 2>/dev/null || true
 - [references/discovery-and-proxies.md](references/discovery-and-proxies.md) — `Burp`/`OWASP ZAP`/`Caido`/`mitmproxy`/`HTTP Toolkit`, `ffuf`/`feroxbuster`/`arjun`/`x8`, `katana`/`gau`/`LinkFinder`, `gf`/`unfurl`, and `HAR`/JS analysis.
 - [references/http-and-auth-audit.md](references/http-and-auth-audit.md) — HTTP cache validators (`ETag`), cookies, CORS, JWT/OAuth checks, and reverse-proxy differentials.
 - [references/server-side-flaw-classes.md](references/server-side-flaw-classes.md) — `Semgrep`/`CodeQL`/`ast-grep` static review, source-to-sink flaw classes, URL/HTML encoding, DOM/CSP, and modern web framework notes.
+- [references/injection-and-server-side.md](references/injection-and-server-side.md) — SQLi unions/blind/time, SSTI engines, command and argument injection, SSRF pivots, LFI wrappers, XXE and deserialization.
+- [references/auth-client-and-desync.md](references/auth-client-and-desync.md) — JWT/OAuth flaws, XSS and CSP bypass, prototype pollution, request smuggling, cache poisoning and race conditions.

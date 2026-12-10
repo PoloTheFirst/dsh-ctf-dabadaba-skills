@@ -1,6 +1,6 @@
 # User Guide
 
-Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.7.0`).
+Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.8.0`).
 
 ---
 
@@ -51,7 +51,7 @@ For `ctf-blockchain`, install Foundry via `foundryup` (`forge`, `cast`, `anvil`)
 
 ```bash
 # Recommended: prebuilt GitHub Release tarball (zero build approval needed)
-dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.7.0/dsh-ctf-dabadaba-skills-1.7.0.tgz
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.0/dsh-ctf-dabadaba-skills-1.8.0.tgz
 
 # Or directly from GitHub main branch
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-dabadaba-skills#main

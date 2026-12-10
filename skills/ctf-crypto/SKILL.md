@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10 (pycryptodome, sympy, gmpy2, z3-solver, fpylll, ecdsa, py_ecc), openssl, sagemath; optional pari/gp, flatter, RsaCtfTool, rsatool, cado-nfs, yafu, ecm, hashcat, john, xortool, bkcrack, reveng, randcrack, liboqs, circom, snarkjs, sslyze, ssh-audit.
 metadata:
   category: crypto
-  version: "1.7.0"
+  version: "1.8.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -55,5 +55,6 @@ Identify immediately:
 - [references/rsa-and-number-theory.md](references/rsa-and-number-theory.md) — RSA attacks, `RsaCtfTool`/`rsatool`, `PARI/GP`/`Magma`/`ecm`/`cado-nfs`/`yafu`/`FactorDB`, and oracle verification.
 - [references/symmetric-and-prng.md](references/symmetric-and-prng.md) — AES/ChaCha20/RC4, `bkcrack` ZipCrypto KPA, `reveng`/`pycrc` CRC over GF(2), `Dieharder`/`PractRand`, PRNG recovery, and SAT/SMT.
 - [references/ecc-and-lattices.md](references/ecc-and-lattices.md) — ECC curves, ECDSA HNP, `flatter`/`fpylll`/`NTL` lattices, PQC (`liboqs`), ZKP (`circom`/`gnark`/`halo2`/`noir`), and Shamir/MPC.
+- [references/prng-and-nonce-attacks.md](references/prng-and-nonce-attacks.md) — LCG/MT19937 recovery, nonce reuse, the RSA attack ladder from small-e to Coppersmith, CBC oracles, LFSR and PQC recognition.
 - [scripts/crypto_triage.py](scripts/crypto_triage.py) — Zero-dependency Python 3 entropy, ECB duplicate, encoding, and integer factor triage helper.
 - [scripts/der_ec.py](scripts/der_ec.py) — Zero-dependency Python 3 SEC1/ASN.1 DER builder/parser, supersingular curve-order check, and ECDSA verify helper: `python3 scripts/der_ec.py verify --p 17 --a 0 --b 1 --gx 6 --gy 8 --n 18 --d 5 --r 10 --s 5 --z 3`.

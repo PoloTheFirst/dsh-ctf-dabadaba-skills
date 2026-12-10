@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, gdb (pwndbg or gef), lldb, valgrind, readelf, size, pahole, checksec, patchelf, seccomp-tools; optional pwntools, pwninit, glibc-all-in-one, ROPgadget, ropper, rp++, one_gadget, qemu-system, drgn, crash, d8, afl++, honggfuzz, boofuzz, radamsa, klee, rr, wine.
 metadata:
   category: pwn
-  version: "1.7.0"
+  version: "1.8.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
@@ -62,4 +62,5 @@ Win-path filename gate: resolve each win function's literal filename from `.roda
 - [references/mitigations-and-triage.md](references/mitigations-and-triage.md) — `checksec`, `patchelf`/`pwninit`, glibc/musl version parity, `rp++`/`ROPgadget`, `libc.rip`, and `seccomp-tools`.
 - [references/memory-classes-and-debugging.md](references/memory-classes-and-debugging.md) — `GDB`/`LLDB`, `how2heap`/`heap-viewer`/`villoc`, `Valgrind`, `ASan`/`UBSan`, `pahole`, and crash attribution.
 - [references/kernel-fuzzing-and-windows.md](references/kernel-fuzzing-and-windows.md) — Kernel (`QEMU`/`drgn`/`crash`/`syzkaller`), Browser JS engines (`d8`/`Turbolizer`), macOS Mach-O (`otool`/`jtool2`), multi-language fuzzing (`AFL++`/`honggfuzz`/`boofuzz`/`KLEE`), and Windows (`x64dbg`/`WinDbg`/`TTD`).
+- [references/heap-and-format-string.md](references/heap-and-format-string.md) — glibc heap layout across 2.26-2.34, tcache/fastbin/unsorted primitives, FSOP, format-string reads and writes, ret2csu/dlresolve, seccomp ORW.
 - [scripts/pwn_scaffold.py](scripts/pwn_scaffold.py) — Offline Python 3 cyclic offset, u32/u64 pack/unpack, leak classifier, and ROP chain builder: `python3 scripts/pwn_scaffold.py offset --length 256 --find 0x61616161 --size 8`.

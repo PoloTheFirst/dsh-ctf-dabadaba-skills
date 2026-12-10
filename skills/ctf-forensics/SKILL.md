@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, volatility3 (vol), sleuthkit, sqlite3, qpdf, pdfdetach, binwalk, unblob, foremost, scalpel; optional MemProcFS, autopsy, photorec, ddrescue, chainsaw, hayabusa, zircolite, Eric Zimmerman tools, regipy, plaso, Timesketch, mac_apt, oletools, msoffcrypto-tool, mdb-tools.
 metadata:
   category: forensics
-  version: "1.7.0"
+  version: "1.8.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
@@ -48,4 +48,5 @@ Always work on read-only copies and preserve original SHA-256 digests (`dcfldd`/
 - [references/disk-and-memory.md](references/disk-and-memory.md) — Volatility 3, `MemProcFS`, Sleuth Kit, filesystem undelete (`ntfsundelete`/`ext4magic`/`fatcat`/`apfs-fuse`/`libvshadow`), and E01/LUKS mounting.
 - [references/os-logs-and-databases.md](references/os-logs-and-databases.md) — Eric Zimmerman tools, `Chainsaw`/`Hayabusa`/`Zircolite`, Registry/Prefetch/SRUM, Linux/macOS (`mac_apt`/`APOLLO`), `Plaso`/`Timesketch`, and SQLite/MDB/ESE inspection.
 - [references/documents-git-and-niche.md](references/documents-git-and-niche.md) — `qpdf`/`peepdf`/`pdfcpu`/`Origami`, `oletools`/`XLMMacroDeobfuscator`/`pcodedmp`/`msoffcrypto-tool`, `.pst`/`.msg`, Git recovery, and 3D `.gcode`/`.stl`.
+- [references/windows-and-network-artifacts.md](references/windows-and-network-artifacts.md) — registry/EVTX/MFT/prefetch/SRUM parsers, timeline discipline, memory plugins, pcap reassembly and TLS decryption.
 - [scripts/artifact_triage.py](scripts/artifact_triage.py) — Zero-dependency Python 3 magic, entropy, and PNG/JPEG trailer inspector.
