@@ -15,7 +15,7 @@ Complete installation, prerequisite setup, configuration, verification, and trou
 
 ### Optional Domain CTF Tooling
 
-The 10 bundled helper scripts (`jwt_inspect.py`, `crypto_triage.py`, `artifact_triage.py`, `jail_static_matrix.py`, `patch_check.py`, `decode_chain.py`, `pcap_triage.py`, `binary_triage.py`, `science_probe.py`, `writeup_check.py`) use the Python 3 standard library only. Eight are read-only analyzers; `patch_check.py` replays operator-supplied probe commands, and `writeup_check.py` executes manifest steps and can write a redacted report. Install domain CLI tools as needed for your active CTF categories (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md) for the complete 400+ tool list and base-image smoke test):
+The 16 bundled helper scripts (`jwt_inspect.py`, `crypto_triage.py`, `der_ec.py`, `artifact_triage.py`, `jail_static_matrix.py`, `payload_shape.py`, `patch_check.py`, `decode_chain.py`, `pickle_forge.py`, `pcap_triage.py`, `pwn_scaffold.py`, `binary_triage.py`, `vm_recover.py`, `science_probe.py`, `flag_ledger.py`, `writeup_check.py`) use the Python 3 standard library only. Ten are read-only analyzers; `der_ec.py`, `pwn_scaffold.py` and `pickle_forge.py` write an artefact only to an explicit `--out` path; `flag_ledger.py` appends candidate digests to a ledger file; `patch_check.py` replays operator-supplied probe commands, and `writeup_check.py` executes manifest steps and can write a redacted report. Install domain CLI tools as needed for your active CTF categories (see [docs/TOOL_CATALOG.md](TOOL_CATALOG.md) for the complete 400+ tool list and base-image smoke test):
 
 #### Arch Linux / CachyOS
 
