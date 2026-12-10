@@ -1,11 +1,11 @@
 ---
 name: ctf-ai-ml
-description: Evaluates AI, ML, and LLM security CTF challenges across model/notebook forensics, tensor graphs, interpretability, adversarial robustness, and LLM/agent guardrails using PyTorch/TensorFlow/JAX, safetensors, onnxruntime, Netron, pickletools, fickling, modelscan, ART, TextAttack, SHAP, garak, pyrit, promptfoo, and Ollama.
+description: MUST load before bash on a model, tensor, notebook, or LLM-guardrail artifact. Evaluates AI/ML/LLM security challenges across model and notebook forensics, tensor graphs, interpretability, adversarial robustness, and guardrail bypass with PyTorch, onnxruntime, pickletools, SHAP, and garak.
 license: MIT
 compatibility: python3 >= 3.10 (numpy, scipy, safetensors, onnx, onnxruntime, h5py); optional torch, tensorflow, jax, fickling, modelscan, netron, scikit-learn, adversarial-robustness-toolbox, foolbox, cleverhans, textattack, shap, lime, captum, garak, pyrit, promptfoo, llm-guard, tiktoken, ollama, vllm, gguf, jq.
 metadata:
   category: ai-ml
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills & CTF Tooling Atlas (MIT, expanded clean-room)"
 ---
 

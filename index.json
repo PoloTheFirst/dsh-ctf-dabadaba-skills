@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.6.0",
   "generated_at": "2026-12-07T00:00:00Z",
   "repository": "https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills",
   "domain": "ctf",
@@ -8,7 +8,7 @@
     {
       "name": "ctf-ai-ml",
       "category": "ai-ml",
-      "description": "Evaluates AI, ML, and LLM security CTF challenges across model/notebook forensics, tensor graphs, interpretability, adversarial robustness, and LLM/agent guardrails using PyTorch/TensorFlow/JAX, safetensors, onnxruntime, Netron, pickletools, fickling, modelscan, ART, TextAttack, SHAP, garak, pyrit, promptfoo, and Ollama.",
+      "description": "MUST load before bash on a model, tensor, notebook, or LLM-guardrail artifact. Evaluates AI/ML/LLM security challenges across model and notebook forensics, tensor graphs, interpretability, adversarial robustness, and guardrail bypass with PyTorch, onnxruntime, pickletools, SHAP, and garak.",
       "path": "skills/ctf-ai-ml",
       "entrypoint": "skills/ctf-ai-ml/SKILL.md",
       "references": [
@@ -27,7 +27,7 @@
     {
       "name": "ctf-api",
       "category": "api",
-      "description": "Audits REST/OpenAPI, GraphQL, gRPC/Protobuf, WebSockets, JWT/JWKS, OAuth2/OIDC, and SAML APIs in authorized CTF labs using curl, jq, Postman/Bruno, kiterunner, schemathesis, grpcurl, protoc, inql, clairvoyance, graphw00f, websocat, jwt_tool, and mitmproxy.",
+      "description": "MUST load before the first curl on a REST, GraphQL, gRPC, JWT, OAuth2, or SAML endpoint. Audits APIs, WebSockets, JWKS, OIDC, and SAML in authorized CTF labs with curl, jq, kiterunner, schemathesis, grpcurl, inql, and jwt_tool.",
       "path": "skills/ctf-api",
       "entrypoint": "skills/ctf-api/SKILL.md",
       "references": [
@@ -49,7 +49,7 @@
     {
       "name": "ctf-blockchain",
       "category": "blockchain",
-      "description": "Audits EVM/Solidity/Vyper, Solana, Move, CosmWasm, NEAR, Substrate, TON, Cairo, and Bitcoin CTF challenges using Foundry, Hardhat, Slither, Aderyn, Halmos, Echidna, hevm, Heimdall-rs, solana-cli, Anchor, Bankrun, bitcoin-cli, and Dedaub/Tenderly/mempool.space.",
+      "description": "MUST load before the first cast, forge, or solana CLI call on an EVM, Solana, or other chain contract. Audits Solidity/Vyper, Move, CosmWasm, NEAR, TON, Cairo, and Bitcoin challenges with Foundry, Hardhat, Slither, Echidna, hevm, Anchor, and bitcoin-cli.",
       "path": "skills/ctf-blockchain",
       "entrypoint": "skills/ctf-blockchain/SKILL.md",
       "references": [
@@ -68,7 +68,7 @@
     {
       "name": "ctf-cloud",
       "category": "cloud",
-      "description": "Audits AWS/Azure/GCP cloud identities, Docker/OCI images, Kubernetes clusters, Terraform/IaC, and Active Directory domains in authorized CTF labs using docker, dive, skopeo, trivy, grype, syft, kubectl, kubeaudit, checkov, ScoutSuite, BloodHound, Impacket, NetExec, and Certipy.",
+      "description": "MUST load before the first aws, kubectl, or docker call on a cloud or container artifact. Audits AWS/Azure/GCP identities, Docker/OCI images, Kubernetes clusters, Terraform, and Active Directory with docker, skopeo, trivy, kubectl, checkov, Impacket, and BloodHound.",
       "path": "skills/ctf-cloud",
       "entrypoint": "skills/ctf-cloud/SKILL.md",
       "references": [
@@ -88,7 +88,7 @@
     {
       "name": "ctf-crypto",
       "category": "crypto",
-      "description": "Analyzes CTF cryptography across hashes/KDFs, OpenSSL/PGP/SSH/TLS, classical ciphers, RSA/factoring, symmetric/stream/CRC/ZIP crypto, PRNGs, ECC, lattices, PQC, ZKP, and secret sharing using SageMath, PARI/GP, flatter, fpylll, RsaCtfTool, pycryptodome, hashcat, and CyberChef.",
+      "description": "MUST load before bash on any ciphertext, key, hash, PRNG, or signature; bundles scripts/der_ec.py (DER/ECDSA build, parse, verify). Covers RSA/factoring, classical and stream ciphers, ECC, lattices, PQC, ZKP, and secret sharing with SageMath, fpylll, RsaCtfTool, and pycryptodome.",
       "path": "skills/ctf-crypto",
       "entrypoint": "skills/ctf-crypto/SKILL.md",
       "references": [
@@ -98,7 +98,8 @@
         "references/symmetric-and-prng.md"
       ],
       "scripts": [
-        "scripts/crypto_triage.py"
+        "scripts/crypto_triage.py",
+        "scripts/der_ec.py"
       ],
       "keywords": [
         "crypto",
@@ -111,7 +112,7 @@
     {
       "name": "ctf-forensics",
       "category": "forensics",
-      "description": "Investigates disk images, RAM dumps, Windows artifacts (Eric Zimmerman suite, Registry, EVTX, MFT), Linux/macOS logs, SQLite/ESE/MDB databases, documents (PDF/Office/email), Git repos, and 3D G-code using Volatility 3, MemProcFS, Sleuth Kit, Autopsy, Plaso, Chainsaw, Hayabusa, and qpdf.",
+      "description": "MUST load before bash on a disk image, memory dump, registry hive, or log set. Investigates Windows artifacts (Registry, EVTX, MFT), Linux/macOS logs, SQLite/ESE databases, PDF/Office documents, Git repos, and 3D G-code with Volatility 3, Sleuth Kit, Plaso, and Chainsaw.",
       "path": "skills/ctf-forensics",
       "entrypoint": "skills/ctf-forensics/SKILL.md",
       "references": [
@@ -133,7 +134,7 @@
     {
       "name": "ctf-game-vm",
       "category": "game-vm",
-      "description": "Reverses game clients, console ROMs (Game Boy .gb/.gbc, GBA, NES, SNES, N64, NDS/3DS, Switch, PSX/PS2/PSP, Xbox, Arcade), save files, Unity/Godot/Ren'Py/GameMaker/Flash/Scratch engines, SPIR-V shaders, and custom VMs using GhidraBoy, PyBoy, mGBA, BizHawk, AssetRipper, Il2CppDumper, and gdsdecomp.",
+      "description": "MUST load before bash on a game client, ROM, save file, or engine bundle. Reverses Game Boy/GBA/NES/SNES/N64/NDS/PSX ROMs, Unity/Godot/Ren'Py/GameMaker saves, SPIR-V shaders, and custom VMs with GhidraBoy, PyBoy, BizHawk, AssetRipper, and Il2CppDumper.",
       "path": "skills/ctf-game-vm",
       "entrypoint": "skills/ctf-game-vm/SKILL.md",
       "references": [
@@ -152,7 +153,7 @@
     {
       "name": "ctf-hardware",
       "category": "hardware",
-      "description": "Analyzes embedded/UEFI firmware, logic buses (UART/SPI/I2C/JTAG), automotive CAN/UDS, RF/SDR IQ waveforms, satellite telemetry, NFC/RFID/smart-card dumps, Verilog/FPGA circuits, and side-channel traces using unblob, binwalk, UEFITool, chipsec, sigrok-cli, URH, GnuRadio, SavvyCAN, Proxmark3, SatDump, iverilog, and ChipWhisperer.",
+      "description": "MUST load before bash on firmware, a bus capture, an SDR/IQ file, or a Verilog netlist. Analyzes UEFI firmware, UART/SPI/I2C/JTAG buses, automotive CAN/UDS, RF/SDR IQ, NFC/RFID dumps, FPGA circuits, and side-channel traces with binwalk, UEFITool, sigrok-cli, and ChipWhisperer.",
       "path": "skills/ctf-hardware",
       "entrypoint": "skills/ctf-hardware/SKILL.md",
       "references": [
@@ -171,7 +172,7 @@
     {
       "name": "ctf-jail",
       "category": "jail",
-      "description": "Escapes and audits restricted execution environments in CTF, covering Python and Bash jails, sandboxed interpreters, seccomp and capability boundaries, source normalization checks, GTFOBins/LOLBAS gadget lookups, format-string and attribute-chain tricks, and policy audits of eval/exec/import restrictions with ast, seccomp-tools, and static jail matrices.",
+      "description": "MUST load before bash inside a restricted interpreter or sandbox; bundles scripts/payload_shape.py (payload check, powers, padding). Escapes Python and Bash jails, seccomp and capability boundaries, source normalization checks, and format-string or attribute-chain tricks.",
       "path": "skills/ctf-jail",
       "entrypoint": "skills/ctf-jail/SKILL.md",
       "references": [
@@ -180,7 +181,8 @@
         "references/sandbox-audit-checklist.md"
       ],
       "scripts": [
-        "scripts/jail_static_matrix.py"
+        "scripts/jail_static_matrix.py",
+        "scripts/payload_shape.py"
       ],
       "keywords": [
         "jail",
@@ -193,7 +195,7 @@
     {
       "name": "ctf-live",
       "category": "live",
-      "description": "Coordinates authorized Attack-Defense and King-of-the-Hill live CTF operations with SLA-first availability, minimal service patching, telemetry (Prometheus, Grafana, Loki), host/network defense (Suricata, Zeek, Wazuh, Fail2ban, osquery, Velociraptor), and CTFd/rCTF/FAUST/ENOWARS game-server workflows. Use during live multi-team CTF events.",
+      "description": "MUST load before the first action in an Attack-Defense or King-of-the-Hill event. Coordinates SLA-first availability, minimal service patching, Prometheus/Grafana/Loki telemetry, Suricata/Zeek/Wazuh defense, and CTFd/rCTF/ENOWARS game-server workflows.",
       "path": "skills/ctf-live",
       "entrypoint": "skills/ctf-live/SKILL.md",
       "references": [
@@ -214,7 +216,7 @@
     {
       "name": "ctf-malware",
       "category": "malware",
-      "description": "Performs safe static triage, offline deobfuscation, fuzzy hashing, sandboxed emulation, process-dump inspection, and YARA/ClamAV rule authoring on suspicious CTF/DFIR samples using diec, pefile, FLOSS, capa, olevba, XLMMacroDeobfuscator, PSDecode, Speakeasy, Qiling, PE-sieve, and YARA.",
+      "description": "MUST load before bash on a suspicious sample, macro, or process dump. Performs safe static triage, offline deobfuscation, fuzzy hashing, sandboxed emulation, process-dump inspection, and YARA rule authoring with pefile, FLOSS, capa, olevba, Qiling, and YARA.",
       "path": "skills/ctf-malware",
       "entrypoint": "skills/ctf-malware/SKILL.md",
       "references": [
@@ -233,7 +235,7 @@
     {
       "name": "ctf-misc",
       "category": "misc",
-      "description": "Solves cross-category and niche CTF puzzles including multi-layer encodings, ISBN/check-digit identifiers, archives/diffs/timestamps, fonts (fontTools), MIDI (mido), XML/XPath, QR/barcodes, OCR, esolangs, Z3/MiniZinc/PySAT constraint puzzles, and sandbox architecture reviews.",
+      "description": "MUST load before bash on an encoding, archive, font, MIDI, or constraint puzzle; bundles scripts/pickle_forge.py (pickle build, disasm, allowlist). Solves multi-layer encodings, ISBN/check-digit puzzles, archives and diffs, fonts, MIDI, QR/barcodes, and Z3/PySAT constraint models.",
       "path": "skills/ctf-misc",
       "entrypoint": "skills/ctf-misc/SKILL.md",
       "references": [
@@ -241,7 +243,8 @@
         "references/niche-formats-and-records.md"
       ],
       "scripts": [
-        "scripts/decode_chain.py"
+        "scripts/decode_chain.py",
+        "scripts/pickle_forge.py"
       ],
       "keywords": [
         "misc",
@@ -254,7 +257,7 @@
     {
       "name": "ctf-mobile",
       "category": "mobile",
-      "description": "Reverses and audits Android APK/AAB/DEX/JNI, iOS IPA, and cross-platform (Flutter, React Native, Unity, Cordova, Xamarin) CTF apps using JADX, apktool, bundletool, MobSF, adb, scrcpy, Waydroid, Frida, objection, libimobiledevice, Blutter, reFlutter, and Il2CppDumper.",
+      "description": "MUST load before bash on an APK, IPA, or cross-platform app bundle. Reverses Android APK/AAB/DEX/JNI, iOS IPA, and Flutter/React Native/Unity/Cordova apps with JADX, apktool, MobSF, Frida, objection, libimobiledevice, and Il2CppDumper.",
       "path": "skills/ctf-mobile",
       "entrypoint": "skills/ctf-mobile/SKILL.md",
       "references": [
@@ -273,7 +276,7 @@
     {
       "name": "ctf-network",
       "category": "network",
-      "description": "Investigates PCAP/PCAPNG captures, network protocols, covert tunnels, TLS/Wi-Fi decryption, USB/Bluetooth captures, and ICS/SCADA traffic (Modbus, S7, BACnet, DNP3, SNMP) using capinfos, Wireshark, tshark, Zeek, Scapy, dpkt, NetworkMiner, and aircrack-ng.",
+      "description": "MUST load before bash on a PCAP, tunnel capture, or ICS/SCADA trace. Investigates PCAP/PCAPNG traffic, covert tunnels, TLS and Wi-Fi decryption, USB/Bluetooth captures, and Modbus/S7/BACnet/DNP3 flows with tshark, Zeek, Scapy, and aircrack-ng.",
       "path": "skills/ctf-network",
       "entrypoint": "skills/ctf-network/SKILL.md",
       "references": [
@@ -295,7 +298,7 @@
     {
       "name": "ctf-osint",
       "category": "osint",
-      "description": "Guides passive CTF OSINT verification across handles, domains, archives, geolocation, media provenance, ISBN/bibliographic lookups, and public blockchain explorers using Wayback, RDAP, crt.sh, Shodan/Censys/FOFA, Sherlock/Maigret/Blackbird, ExifTool, OSM/Overpass, QGIS, SunCalc, Sentinel Hub, and Whisper.",
+      "description": "MUST load before the first lookup of a handle, domain, image, or location. Guides passive verification across handles, domains, archives, geolocation, media provenance, and blockchain explorers with Wayback, RDAP, crt.sh, Shodan, ExifTool, Overpass, SunCalc, and Sentinel Hub.",
       "path": "skills/ctf-osint",
       "entrypoint": "skills/ctf-osint/SKILL.md",
       "references": [
@@ -314,7 +317,7 @@
     {
       "name": "ctf-ppc",
       "category": "ppc",
-      "description": "Solves Programming and Algorithmic CTF (PPC) challenges under strict time and memory limits using complexity analysis, PyPy3, C++/Rust/Go, NumPy/Numba, NetworkX, OR-Tools/PuLP/MiniZinc/PySAT, and hyperfine/py-spy profiling. Use for algorithmic, optimization, or interactive scoring tasks.",
+      "description": "MUST load before writing code for a timed algorithmic or optimisation challenge. Solves PPC tasks under strict time and memory limits with complexity analysis, PyPy3, NumPy/Numba, NetworkX, OR-Tools/PySAT, and hyperfine/py-spy profiling.",
       "path": "skills/ctf-ppc",
       "entrypoint": "skills/ctf-ppc/SKILL.md",
       "references": [
@@ -332,7 +335,7 @@
     {
       "name": "ctf-pwn",
       "category": "pwn",
-      "description": "Audits Linux, Windows, macOS, kernel, and JS-engine binaries for memory-safety root causes, mitigations (PIE, NX, RELRO, Canary, seccomp, CFG), libc parity, heap/struct layouts, and fuzzing triage using checksec, GDB/pwndbg, LLDB, Valgrind, patchelf, pwninit, d8, AFL++, and KLEE.",
+      "description": "MUST load before bash on an ELF/PE service or a crash; bundles scripts/pwn_scaffold.py (cyclic offsets, leak classifier, ROP chain emitter). Audits memory-safety root causes, PIE/NX/RELRO/Canary/seccomp mitigations, libc parity, heap layouts, and fuzzing triage with checksec, pwndbg, and pwntools.",
       "path": "skills/ctf-pwn",
       "entrypoint": "skills/ctf-pwn/SKILL.md",
       "references": [
@@ -340,7 +343,9 @@
         "references/memory-classes-and-debugging.md",
         "references/mitigations-and-triage.md"
       ],
-      "scripts": [],
+      "scripts": [
+        "scripts/pwn_scaffold.py"
+      ],
       "keywords": [
         "pwn",
         "buffer-overflow",
@@ -352,7 +357,7 @@
     {
       "name": "ctf-reverse",
       "category": "reverse",
-      "description": "Reverses compiled native binaries (ELF, PE/Windows, Mach-O), Go/Rust/.NET/JVM/Python/WASM/BEAM, packed executables, mainframes (COBOL/EBCDIC), and retro 8-bit systems using Ghidra, IDA, Binary Ninja, Hopper, Radare2/Rizin, GDB/LLDB, Frida, angr, Qiling, ILSpy, Recaf, WABT, and Dogbolt.",
+      "description": "MUST load before bash on an unknown binary or VM; bundles scripts/vm_recover.py (bytecode table, VM runner, opcode search). Reverses ELF/PE/Mach-O, Go/Rust/.NET/JVM/Python/WASM, packed executables, and retro 8-bit systems with Ghidra, IDA, Rizin, GDB, angr, and Qiling.",
       "path": "skills/ctf-reverse",
       "entrypoint": "skills/ctf-reverse/SKILL.md",
       "references": [
@@ -363,7 +368,8 @@
         "references/windows-and-managed-re.md"
       ],
       "scripts": [
-        "scripts/binary_triage.py"
+        "scripts/binary_triage.py",
+        "scripts/vm_recover.py"
       ],
       "keywords": [
         "reverse",
@@ -376,7 +382,7 @@
     {
       "name": "ctf-science",
       "category": "science",
-      "description": "Analyzes scientific, quantum, bioinformatics, chemistry, astronomy, physics, and healthcare CTF datasets (QASM, FASTA/BAM/VCF, SMILES/PDB, FITS, DICOM/FHIR) using Qiskit/Cirq/Stim, Biopython/samtools/BLAST, RDKit/Open Babel, Astropy/DS9/uproot, and pydicom. Use for science-themed CTF artifacts.",
+      "description": "MUST load before bash on a QASM, FASTA, SMILES, FITS, or DICOM dataset. Analyzes quantum, bioinformatics, chemistry, astronomy, physics, and healthcare datasets with Qiskit/Stim, Biopython/samtools, RDKit, Astropy, and pydicom.",
       "path": "skills/ctf-science",
       "entrypoint": "skills/ctf-science/SKILL.md",
       "references": [
@@ -397,7 +403,7 @@
     {
       "name": "ctf-stego",
       "category": "stego",
-      "description": "Uncovers hidden data in images, audio, video, text/Unicode, and container polyglots using ExifTool, ImageMagick, pngcheck, zsteg, StegSolve, StegOnline, AperiSolve, steghide, stegseek, Audacity, Spek, sox, FFmpeg, mkvtoolnix, snow, zwsp-steg, multimon-ng, and barcode/OCR tools.",
+      "description": "MUST load before bash on an image, audio, video, or polyglot carrier. Uncovers hidden data in images, audio, video, text/Unicode, and container polyglots with ExifTool, pngcheck, zsteg, steghide, sox, FFmpeg, mkvtoolnix, and barcode/OCR tools.",
       "path": "skills/ctf-stego",
       "entrypoint": "skills/ctf-stego/SKILL.md",
       "references": [
@@ -416,7 +422,7 @@
     {
       "name": "ctf-triage",
       "category": "workflow",
-      "description": "Classifies authorized CTF challenges across all 23 specialist skills, performs read-only hash/format/archive/diff intake, runs capability probes, maintains an evidence ledger, and links offline and online CTF toolchains. Use at the start of any multi-file or ambiguous CTF task.",
+      "description": "MUST load before bash on any CTF challenge whose category is not yet proven; it routes to the right specialist skill. Performs read-only hash/format/archive/diff intake, runs capability probes, keeps an evidence ledger, and links offline and online toolchains.",
       "path": "skills/ctf-triage",
       "entrypoint": "skills/ctf-triage/SKILL.md",
       "references": [
@@ -439,7 +445,7 @@
     {
       "name": "ctf-web",
       "category": "web",
-      "description": "Audits HTTP web applications, browser DOM/HAR logs, proxies, content/parameter discovery, static source review, caches, templates, and server-side flaws using DevTools, curl, Burp, OWASP ZAP, Caido, mitmproxy, HTTP Toolkit, ffuf, feroxbuster, katana, httpx, nuclei, Semgrep, and Playwright.",
+      "description": "MUST load before the first curl or DOM inspection on a web challenge. Audits HTTP apps, browser DOM/HAR logs, proxies, content discovery, static source, caches, templates, and server-side flaws with curl, ffuf, katana, nuclei, Semgrep, Playwright, and mitmproxy.",
       "path": "skills/ctf-web",
       "entrypoint": "skills/ctf-web/SKILL.md",
       "references": [
@@ -459,7 +465,7 @@
     {
       "name": "ctf-writeup",
       "category": "writeup",
-      "description": "Produces reproducible, auditable CTF writeups and evidence ledgers with SHA-256 artifact hashes, pinned tool versions, second-path verification, flag redaction, primary-source citations, and coordinated vulnerability disclosure checklists. Use when documenting, verifying, or publishing CTF solutions.",
+      "description": "MUST load when writing up or verifying a solved challenge. Produces reproducible writeups and evidence ledgers with SHA-256 artifact hashes, pinned tool versions, second-path verification, flag redaction, and disclosure checklists.",
       "path": "skills/ctf-writeup",
       "entrypoint": "skills/ctf-writeup/SKILL.md",
       "references": [

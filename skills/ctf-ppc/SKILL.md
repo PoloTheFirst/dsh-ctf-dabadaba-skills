@@ -1,11 +1,11 @@
 ---
 name: ctf-ppc
-description: Solves Programming and Algorithmic CTF (PPC) challenges under strict time and memory limits using complexity analysis, PyPy3, C++/Rust/Go, NumPy/Numba, NetworkX, OR-Tools/PuLP/MiniZinc/PySAT, and hyperfine/py-spy profiling. Use for algorithmic, optimization, or interactive scoring tasks.
+description: MUST load before writing code for a timed algorithmic or optimisation challenge. Solves PPC tasks under strict time and memory limits with complexity analysis, PyPy3, NumPy/Numba, NetworkX, OR-Tools/PySAT, and hyperfine/py-spy profiling.
 license: MIT
 compatibility: python3 >= 3.10; optional pypy3, g++/clang++, rustc, go, numpy, scipy, numba, Cython, sortedcontainers, bitarray, pandas, networkx, igraph, ortools, pulp, cvxpy, minizinc, python-sat, z3-solver, hyperfine, perf, py-spy.
 metadata:
   category: ppc
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 

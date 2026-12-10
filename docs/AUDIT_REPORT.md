@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.5.1`  
+**Release:** `1.6.0`  
 **Audit Date:** 2026-12-10  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
@@ -98,7 +98,7 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.5.1`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.5.0.md`.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.5.1.md`.
 - [x] All 23 `skills/*/SKILL.md` pass AAIF schema, the `<=150`-line validator cap, strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
 - [x] All 10 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` plus a compile check; secret/PII/host-path scan passes with zero findings across all repository files.
@@ -238,3 +238,27 @@ Scope: prose, locale manifests, and version identity. No `skills/*/SKILL.md` bod
 
 - `pnpm run typecheck && pnpm run build` -> clean, `git diff --exit-code lib/` -> no drift.
 - `pnpm run validate` -> 25 passed, 0 failed; `node scripts/generate-index.mjs --check` -> up to date; `python3 -m py_compile skills/*/scripts/*.py` -> clean.
+
+---
+
+## 10. v1.6.0 Skill Activation, Bundled Helpers & Live-Oracle Safeguards (2026-12-10)
+
+Scope: `src/index.ts`, all 23 `skills/*/SKILL.md` descriptions, five new `skills/*/scripts/*.py` helpers, the release identity, and the evaluation harness under `docs/prompts/local/training-v1.6.0/`.
+
+### 10.1 Changes
+
+- Activation: `ACTIVATION_ORDER = 900` and `ACTIVATION_TEXT` register a `${providerName}/activation` system-prompt section through a guarded `ctx.effect`, so the catalogue arrives with an explicit instruction to load the matching skill before the first bash call on challenge artefacts. `inject` keeps `skills` first and appends `systemPrompt`.
+- Descriptions: every `SKILL.md` description opens with an action trigger inside the validator budget (`descWords <= 55`, `desc.length <= 400`).
+- Helpers: `der_ec.py`, `vm_recover.py`, `pwn_scaffold.py`, `pickle_forge.py` and `payload_shape.py` are standard-library only, unit tested (7/7 and 9/9) and invoked in one bash call through the skill returned `resourceBase.path`.
+- Live-oracle rule: `ctf-triage` forbids submitting a remembered or public flag literal; `ctf-pwn` carries explicit exploit pacing; the five helper skills carry a checkpoint-discipline section.
+
+### 10.2 Measured effect
+
+- Paired evaluation, 36 graded runs over six sealed services at a 360 s cap: skill-load rate 83.3 % for the candidate against 0.0 % for `1.5.1`; canary-verified solves 6/18 against 8/18.
+- Helper call rate stayed 0.000 in both arms: the activation change is measured, the helper preference is not.
+- The solve difference rests on four discordant runs (exact McNemar p = 0.625), so this release is recorded as an activation change, not a capability gain.
+
+### 10.3 Corrections and gate
+
+- Helper roster: README said ten bundled scripts; fifteen ship. `docs/history/v1.5.1.md` keeps the previous changelog verbatim and `docs/prompts/INDEX.md` now registers the v1.6.0 plan and its seven prompts.
+- Seven-command exit-0 gate: `pnpm install --frozen-lockfile`, `pnpm run check` (25 passed, 0 failed), `node scripts/generate-index.mjs --check`, `python3 -m py_compile` over all 15 scripts, `pnpm pack --dry-run`, `atelierctl governance audit --repo .` (9/9) and `atelier-daemon scan-secrets --all` - all exit 0.

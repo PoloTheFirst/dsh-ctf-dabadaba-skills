@@ -1,11 +1,11 @@
 ---
 name: ctf-network
-description: Investigates PCAP/PCAPNG captures, network protocols, covert tunnels, TLS/Wi-Fi decryption, USB/Bluetooth captures, and ICS/SCADA traffic (Modbus, S7, BACnet, DNP3, SNMP) using capinfos, Wireshark, tshark, Zeek, Scapy, dpkt, NetworkMiner, and aircrack-ng.
+description: MUST load before bash on a PCAP, tunnel capture, or ICS/SCADA trace. Investigates PCAP/PCAPNG traffic, covert tunnels, TLS and Wi-Fi decryption, USB/Bluetooth captures, and Modbus/S7/BACnet/DNP3 flows with tshark, Zeek, Scapy, and aircrack-ng.
 license: MIT
 compatibility: python3 >= 3.10, tshark, dumpcap, capinfos, editcap, mergecap, reordercap, text2pcap, scapy; optional wireshark, termshark, zeek, suricata, tcpflow, ngrep, dpkt, pyshark, NetworkMiner, Arkime, aircrack-ng, pymodbus, snmpwalk.
 metadata:
   category: network
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, ljagiello/ctf-skills & CTF Tooling Atlas (MIT)"
 ---
 

@@ -1,11 +1,11 @@
 ---
 name: ctf-writeup
-description: Produces reproducible, auditable CTF writeups and evidence ledgers with SHA-256 artifact hashes, pinned tool versions, second-path verification, flag redaction, primary-source citations, and coordinated vulnerability disclosure checklists. Use when documenting, verifying, or publishing CTF solutions.
+description: MUST load when writing up or verifying a solved challenge. Produces reproducible writeups and evidence ledgers with SHA-256 artifact hashes, pinned tool versions, second-path verification, flag redaction, and disclosure checklists.
 license: MIT
 compatibility: POSIX shell with sha256sum, git; optional asciinema, script, jq, pytest.
 metadata:
   category: writeup
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "CTF Tooling Atlas §20.9 & Appendix E (MIT, authored clean-room)"
 ---
 

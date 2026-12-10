@@ -1,11 +1,11 @@
 ---
 name: ctf-triage
-description: Classifies authorized CTF challenges across all 23 specialist skills, performs read-only hash/format/archive/diff intake, runs capability probes, maintains an evidence ledger, and links offline and online CTF toolchains. Use at the start of any multi-file or ambiguous CTF task.
+description: MUST load before bash on any CTF challenge whose category is not yet proven; it routes to the right specialist skill. Performs read-only hash/format/archive/diff intake, runs capability probes, keeps an evidence ledger, and links offline and online toolchains.
 license: MIT
 compatibility: POSIX shell with python3 >= 3.10, file, strings, sha256sum, 7z, tar, diff, xxd; optional TrID, Kaitai Struct, fq, ImHex, jq, binwalk, unblob, cabextract, innoextract.
 metadata:
   category: workflow
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
@@ -14,6 +14,10 @@ metadata:
 Establish ground truth read-only before launching heavyweight domain tools. Operate strictly within authorized CTF competitions, lab ranges, or educational exercises, and never execute untrusted challenge artifacts directly on your host.
 
 **Step 0 - Handout reachability gate:** Run [references/handout-reachability-gate.md](references/handout-reachability-gate.md) before any tool call to decide whether the flag can exist offline and to record the verdict first.
+
+**Step 0 deadline:** reach that verdict within the first two tool calls (inventory plus one payout-reachability check). A payout that is absent, redacted, remote-only, or a documented placeholder is a recorded `insufficient_handout` report, not a scavenger hunt - do not spend the turn budget looking for a flag the handout does not contain.
+
+**Never submit a remembered flag literal:** if a candidate matches a known public flag, a template, or a prior writeup and was not read from the live target or oracle output, keep probing the live service - a rotated canary only accepts bytes the target itself minted.
 
 ## Step 1 — First-15-Minutes Read-Only Intake & Capability Probe
 

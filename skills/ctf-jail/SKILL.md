@@ -1,17 +1,19 @@
 ---
 name: ctf-jail
-description: Escapes and audits restricted execution environments in CTF, covering Python and Bash jails, sandboxed interpreters, seccomp and capability boundaries, source normalization checks, GTFOBins/LOLBAS gadget lookups, format-string and attribute-chain tricks, and policy audits of eval/exec/import restrictions with ast, seccomp-tools, and static jail matrices.
+description: MUST load before bash inside a restricted interpreter or sandbox; bundles scripts/payload_shape.py (payload check, powers, padding). Escapes Python and Bash jails, seccomp and capability boundaries, source normalization checks, and format-string or attribute-chain tricks.
 license: MIT
 compatibility: python3 >= 3.10, bash, node, seccomp-tools (optional), gdb (optional)
 metadata:
   category: jail
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, EvanThomasLuke/Awesome-AI-Hacking-Agents (MIT)"
 ---
 
 # CTF Jail Escape and Sandbox Boundary Analysis
 
 Use this skill when a challenge restricts what your payload may execute and the goal is a flag, a shell, or a demonstrated policy violation inside that restriction: Pyjail and Bashjail filters, sandboxed interpreters (JavaScript, Lua, Ruby, PHP disable_functions), seccomp and capability boundaries, read-only or chrooted filesystems, and audits of eval/exec/import policy. Hand off binary exploitation (ROP, heap, kernel, seccomp-only pwn chains) to ctf-pwn, browser sandboxes, SSTI and web-app filters to ctf-web, LLM prompt-injection and agent-guardrail challenges to ctf-ai-ml, and constraint/SAT/ASP puzzles that merely resemble a jail to ctf-misc.
+
+**Start here.** The `skill` result prints `Base directory for this skill: <path>`; invoke the helper there in ONE bash call: `python3 "<base>/scripts/payload_shape.py" {check,powers,pad}` - e.g. `check @payload.txt --max-len 64 --freq-pow2`, `pad @payload.txt`. Write custom shaping only when no subcommand matches.
 
 ## Step 1 - Classify the jail
 
@@ -79,9 +81,14 @@ python3 -c 'import ast; ast.parse(open("solve.py").read())'
 diff <(./jail < payload.txt) <(./oracle < payload.txt) || true
 `
 
+## Checkpoint discipline
+- Use `scripts/payload_shape.py` to test length, alphabet and power-of-two padding constraints before iterating payloads: `check`, `powers` and `pad`.
+- Persist the reachable gadget list and the shortest working payload to `out/` once found, then extend from it.
+
 ## References & Helpers
 
 - [references/jail-taxonomy-and-primitives.md](references/jail-taxonomy-and-primitives.md) - Classifies jail mechanisms and inventories source-level, runtime, and kernel primitives with a reachability matrix.
 - [references/python-jail-escape-patterns.md](references/python-jail-escape-patterns.md) - Python payload families: attribute chains, subclass hunting, frame walking, builtins recovery, and filter bypasses.
 - [references/sandbox-audit-checklist.md](references/sandbox-audit-checklist.md) - Ordered audit checklist for seccomp, capabilities, namespaces, filesystem and environment leakage, plus report format.
 - [scripts/jail_static_matrix.py](scripts/jail_static_matrix.py) - Stdlib-only static matrix: blocked-name hits, reachable imports, and attribute chains of length three or more.
+- [scripts/payload_shape.py](scripts/payload_shape.py) - Stdlib-only constrained-payload validator and padding planner for length, alphabet, dot/whitespace bans and power-of-two character frequencies; e.g. `python3 skills/ctf-jail/scripts/payload_shape.py check 'aabb' --freq-pow2`.

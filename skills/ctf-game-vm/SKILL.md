@@ -1,11 +1,11 @@
 ---
 name: ctf-game-vm
-description: Reverses game clients, console ROMs (Game Boy .gb/.gbc, GBA, NES, SNES, N64, NDS/3DS, Switch, PSX/PS2/PSP, Xbox, Arcade), save files, Unity/Godot/Ren'Py/GameMaker/Flash/Scratch engines, SPIR-V shaders, and custom VMs using GhidraBoy, PyBoy, mGBA, BizHawk, AssetRipper, Il2CppDumper, and gdsdecomp.
+description: MUST load before bash on a game client, ROM, save file, or engine bundle. Reverses Game Boy/GBA/NES/SNES/N64/NDS/PSX ROMs, Unity/Godot/Ren'Py/GameMaker saves, SPIR-V shaders, and custom VMs with GhidraBoy, PyBoy, BizHawk, AssetRipper, and Il2CppDumper.
 license: MIT
 compatibility: python3 >= 3.10, ghidra (GhidraBoy/GhidraSwitch/console loaders), radare2, z3-solver; optional mgbdis, PyBoy, SameBoy, mGBA, BizHawk, Mesen, FCEUX, Snes9x, melonDS, DuckStation, PCSX2, PPSSPP, MAME, RetroArch, AssetRipper, Il2CppDumper, Cpp2IL, gdsdecomp, UndertaleModTool, JPEXS, spirv-dis.
 metadata:
   category: game-vm
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode & CTF Tooling Atlas (MIT)"
 ---
 

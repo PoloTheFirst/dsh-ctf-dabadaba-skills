@@ -1,11 +1,11 @@
 ---
 name: ctf-stego
-description: Uncovers hidden data in images, audio, video, text/Unicode, and container polyglots using ExifTool, ImageMagick, pngcheck, zsteg, StegSolve, StegOnline, AperiSolve, steghide, stegseek, Audacity, Spek, sox, FFmpeg, mkvtoolnix, snow, zwsp-steg, multimon-ng, and barcode/OCR tools.
+description: MUST load before bash on an image, audio, video, or polyglot carrier. Uncovers hidden data in images, audio, video, text/Unicode, and container polyglots with ExifTool, pngcheck, zsteg, steghide, sox, FFmpeg, mkvtoolnix, and barcode/OCR tools.
 license: MIT
 compatibility: python3 >= 3.10, exiftool, magick (ImageMagick), pngcheck, zsteg, steghide, stegseek, sox, ffprobe, ffmpeg; optional aperisolve, stegsolve, outguess, jphide, openstego, mkvtoolnix, mp4box, multimon-ng, fldigi, qsstv, minimodem, snow, tesseract, zbarimg, pyzbar.
 metadata:
   category: stego
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

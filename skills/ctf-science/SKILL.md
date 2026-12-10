@@ -1,11 +1,11 @@
 ---
 name: ctf-science
-description: Analyzes scientific, quantum, bioinformatics, chemistry, astronomy, physics, and healthcare CTF datasets (QASM, FASTA/BAM/VCF, SMILES/PDB, FITS, DICOM/FHIR) using Qiskit/Cirq/Stim, Biopython/samtools/BLAST, RDKit/Open Babel, Astropy/DS9/uproot, and pydicom. Use for science-themed CTF artifacts.
+description: MUST load before bash on a QASM, FASTA, SMILES, FITS, or DICOM dataset. Analyzes quantum, bioinformatics, chemistry, astronomy, physics, and healthcare datasets with Qiskit/Stim, Biopython/samtools, RDKit, Astropy, and pydicom.
 license: MIT
 compatibility: python3 >= 3.10; optional qiskit, qiskit-aer, cirq, pennylane, stim, pytket, qutip, biopython, pysam, seqkit, samtools, bcftools, blast, rdkit, openbabel, astropy, healpy, skyfield, uproot, pydicom, dcmtk, nibabel.
 metadata:
   category: science
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 

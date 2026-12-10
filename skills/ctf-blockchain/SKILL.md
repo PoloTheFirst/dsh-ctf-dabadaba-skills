@@ -1,11 +1,11 @@
 ---
 name: ctf-blockchain
-description: Audits EVM/Solidity/Vyper, Solana, Move, CosmWasm, NEAR, Substrate, TON, Cairo, and Bitcoin CTF challenges using Foundry, Hardhat, Slither, Aderyn, Halmos, Echidna, hevm, Heimdall-rs, solana-cli, Anchor, Bankrun, bitcoin-cli, and Dedaub/Tenderly/mempool.space.
+description: MUST load before the first cast, forge, or solana CLI call on an EVM, Solana, or other chain contract. Audits Solidity/Vyper, Move, CosmWasm, NEAR, TON, Cairo, and Bitcoin challenges with Foundry, Hardhat, Slither, Echidna, hevm, Anchor, and bitcoin-cli.
 license: MIT
 compatibility: foundry (forge, cast, anvil, chisel), python3 >= 3.10; optional hardhat, solc, vyper, slither, aderyn, mythril, halmos, echidna, medusa, hevm, heimdall, web3.py, solana-cli, anchor, sui, aptos, starkli, bitcoin-cli, bitcoinlib.
 metadata:
   category: blockchain
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "clean-room (awesome-ctf, 2026 Web3 CTF benchmark & CTF Tooling Atlas)"
 ---
 

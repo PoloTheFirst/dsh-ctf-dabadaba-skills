@@ -51,7 +51,7 @@ export interface PluginConfig {
 /** Cordis plugin identifier. */
 export declare const name = "dsh-ctf-dabadaba-skills";
 /** Required DSH skill registry service. */
-export declare const inject: readonly ["skills"];
+export declare const inject: readonly ["skills", "systemPrompt"];
 /** Validated DSH plugin configuration schema. */
 export declare const Config: z<PluginConfig>;
 export interface ParsedSkillDocument {
@@ -76,5 +76,13 @@ export declare function discoverBundledSkills(skillsRoot: string, providerName: 
  * Cordis plugin entrypoint: mounts the bundled CTF skill provider on `ctx.skills`
  * and guarantees clean teardown via `ctx.effect()`.
  */
+/** Order of the activation section inside the assembled system prompt. */
+export declare const ACTIVATION_ORDER = 900;
+/**
+ * Standing activation rule. The tool catalogue arrives as a list of one-line
+ * summaries, which models routinely read as passive taxonomy; this section states
+ * that the entries are procedures to load before probing the artifacts.
+ */
+export declare const ACTIVATION_TEXT: string;
 export declare function apply(ctx: Context, config?: PluginConfig): void;
 //# sourceMappingURL=index.d.ts.map

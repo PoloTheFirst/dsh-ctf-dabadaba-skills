@@ -1,11 +1,11 @@
 ---
 name: ctf-live
-description: Coordinates authorized Attack-Defense and King-of-the-Hill live CTF operations with SLA-first availability, minimal service patching, telemetry (Prometheus, Grafana, Loki), host/network defense (Suricata, Zeek, Wazuh, Fail2ban, osquery, Velociraptor), and CTFd/rCTF/FAUST/ENOWARS game-server workflows. Use during live multi-team CTF events.
+description: MUST load before the first action in an Attack-Defense or King-of-the-Hill event. Coordinates SLA-first availability, minimal service patching, Prometheus/Grafana/Loki telemetry, Suricata/Zeek/Wazuh defense, and CTFd/rCTF/ENOWARS game-server workflows.
 license: MIT
 compatibility: POSIX shell with git, docker, tmux, tcpdump/tshark, curl, jq; optional ansible, prometheus, grafana, suricata, zeek, osquery, fail2ban, parallel.
 metadata:
   category: live
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 

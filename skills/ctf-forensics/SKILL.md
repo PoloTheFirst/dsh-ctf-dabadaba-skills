@@ -1,11 +1,11 @@
 ---
 name: ctf-forensics
-description: Investigates disk images, RAM dumps, Windows artifacts (Eric Zimmerman suite, Registry, EVTX, MFT), Linux/macOS logs, SQLite/ESE/MDB databases, documents (PDF/Office/email), Git repos, and 3D G-code using Volatility 3, MemProcFS, Sleuth Kit, Autopsy, Plaso, Chainsaw, Hayabusa, and qpdf.
+description: MUST load before bash on a disk image, memory dump, registry hive, or log set. Investigates Windows artifacts (Registry, EVTX, MFT), Linux/macOS logs, SQLite/ESE databases, PDF/Office documents, Git repos, and 3D G-code with Volatility 3, Sleuth Kit, Plaso, and Chainsaw.
 license: MIT
 compatibility: python3 >= 3.10, volatility3 (vol), sleuthkit, sqlite3, qpdf, pdfdetach, binwalk, unblob, foremost, scalpel; optional MemProcFS, autopsy, photorec, ddrescue, chainsaw, hayabusa, zircolite, Eric Zimmerman tools, regipy, plaso, Timesketch, mac_apt, oletools, msoffcrypto-tool, mdb-tools.
 metadata:
   category: forensics
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

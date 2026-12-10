@@ -30,11 +30,19 @@
 | 20 | `local/11-v1.5.0-continuous-pool-saturation.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-10 | v1.5.0 (1050000) Override #11 — Eliminate Batch Tail-Drain & Enforce Continuous Concurrent Pool Saturation |
 | 21 | `local/12-v1.5.0-14plus2-slot-allocation.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-10 | v1.5.0 (1050000) Override #12 — Exact 14 + 2 = 16 Subagent Slot Allocation (Flat Direct Dispatch) |
 | 22 | `local/13-v1.5.0-25usd-cap-and-hardening.md` | `1.5.0` | `1050000` | `upgrade` | `completed` | 2026-12-10 | v1.5.0 (1050000) Override #13 — Hard $25.00 USD Full-Lifecycle Budget Lock & Remaining 6-Flaw Hardening |
+| 23 | `local/PLAN_v1.6.0.md` | `1.6.0` | `1060000` | `upgrade` | `completed` | 2026-12-10 | Plan v1.6.0 - activation root cause, five bundled helpers, paired evaluation and release settlement |
+| 24 | `local/01-v1.6.0-planner-prompt.md` | `1.6.0` | `1060000` | `upgrade` | `completed` | 2026-12-10 | STRICT PLANNER-ONLY PROMPT - v1.6.0 (1060000) skill activation, bundled helper shipping and off-peak evaluation |
+| 25 | `local/02-v1.6.0-sync-v150-plugin-first.md` | `1.6.0` | `1060000` | `fix` | `completed` | 2026-12-10 | v1.6.0 sync of the v1.5.0 activation work with plugin-first ordering |
+| 26 | `local/03-v1.6.0-true-64-concurrency-fix.md` | `1.6.0` | `1060000` | `fix` | `completed` | 2026-12-10 | v1.6.0 true 64-slot cloud concurrency fix |
+| 27 | `local/04-v1.6.0-peak-hour-qwen-bridge.md` | `1.6.0` | `1060000` | `upgrade` | `completed` | 2026-12-10 | v1.6.0 peak-hour bridge routing |
+| 28 | `local/05-v1.6.0-halogen-local-peak-bridge.md` | `1.6.0` | `1060000` | `fix` | `completed` | 2026-12-10 | v1.6.0 halogen-local peak-hour bridge |
+| 29 | `local/06-v1.6.0-fix-stalled-halogen-pool.md` | `1.6.0` | `1060000` | `fix` | `completed` | 2026-12-10 | v1.6.0 stalled halogen pool: stale process tree, process-group timeouts |
+| 30 | `local/07-v1.6.0-settlement-prompt.md` | `1.6.0` | `1060000` | `upgrade` | `completed` | 2026-12-10 | v1.6.0 settlement - activation root-cause fix, Gate-0 smoke test and final h2h4 |
 
 ## Archive state
 
-- `local/` — 22 files (17 prompts and overrides, 4 plans, 1 tool atlas), all `status: completed` after the
-  v1.5.0 closeout.
+- `local/` — 30 files (22 prompts and overrides, 5 plans, 1 tool atlas, 2 raw owner prompts), all `status: completed` after the
+  v1.6.0 settlement.
 - `_superseded/`, `_unassigned/`, `_trash/` — empty. Superseded drafts and orphan prompts were re-homed to
   `atelier-cockpit/docs/prompts/` during the v1.3.0 and v1.4.0 intakes, with SHA-256 verification recorded in
   `docs/history/`.

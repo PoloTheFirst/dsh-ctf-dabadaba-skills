@@ -1,17 +1,19 @@
 ---
 name: ctf-crypto
-description: Analyzes CTF cryptography across hashes/KDFs, OpenSSL/PGP/SSH/TLS, classical ciphers, RSA/factoring, symmetric/stream/CRC/ZIP crypto, PRNGs, ECC, lattices, PQC, ZKP, and secret sharing using SageMath, PARI/GP, flatter, fpylll, RsaCtfTool, pycryptodome, hashcat, and CyberChef.
+description: MUST load before bash on any ciphertext, key, hash, PRNG, or signature; bundles scripts/der_ec.py (DER/ECDSA build, parse, verify). Covers RSA/factoring, classical and stream ciphers, ECC, lattices, PQC, ZKP, and secret sharing with SageMath, fpylll, RsaCtfTool, and pycryptodome.
 license: MIT
 compatibility: python3 >= 3.10 (pycryptodome, sympy, gmpy2, z3-solver, fpylll, ecdsa, py_ecc), openssl, sagemath; optional pari/gp, flatter, RsaCtfTool, rsatool, cado-nfs, yafu, ecm, hashcat, john, xortool, bkcrack, reveng, randcrack, liboqs, circom, snarkjs, sslyze, ssh-audit.
 metadata:
   category: crypto
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Cryptography Analysis
 
 Diagnose mathematical primitives, parameter weaknesses, oracle contracts, and cipher modes systematically. If the algorithm is compiled inside an executable, recover its exact logic with `ctf-reverse` first.
+
+**Start here.** The `skill` result prints `Base directory for this skill: <path>`; invoke the helper there in ONE bash call: `python3 "<base>/scripts/der_ec.py" {build,parse,order,verify}` - e.g. `build --p 17 --a 0 --b 1 --gx 6 --gy 8 --n 18 --d 5 --out key.der`. Write your own DER/ECDSA code only when no subcommand matches.
 
 ## Step 1 — Fast Byte, Digest & Format Triage
 
@@ -43,6 +45,10 @@ Identify immediately:
 - For high-dimension lattices (`dim >= 50`), prefer `flatter`, `fpylll` BKZ, or `NTL` over naive LLL.
 - Deterministically verify every recovered key or plaintext by re-encrypting against the exact challenge parameters.
 
+## Checkpoint discipline
+- Run `scripts/der_ec.py` before hand-writing DER parsing or scalar recovery: `build`, `parse`, `order` and `verify` cover ECDSA/ECDH key handling, each with `--help`.
+- Persist the recovered scalar, modulus or plaintext to `out/` together with the exact command that produced it; once a key verifies, spend the remaining budget forging or signing rather than re-deriving it.
+
 ## References & Helpers
 
 - [references/hashes-kdf-and-classical.md](references/hashes-kdf-and-classical.md) — OpenSSL, TLS/SSH/PGP/PKI, hashes/collisions/length extension, `*2john`/`hashcat`, `xortool`, and classical/Enigma toolkits.
@@ -50,3 +56,4 @@ Identify immediately:
 - [references/symmetric-and-prng.md](references/symmetric-and-prng.md) — AES/ChaCha20/RC4, `bkcrack` ZipCrypto KPA, `reveng`/`pycrc` CRC over GF(2), `Dieharder`/`PractRand`, PRNG recovery, and SAT/SMT.
 - [references/ecc-and-lattices.md](references/ecc-and-lattices.md) — ECC curves, ECDSA HNP, `flatter`/`fpylll`/`NTL` lattices, PQC (`liboqs`), ZKP (`circom`/`gnark`/`halo2`/`noir`), and Shamir/MPC.
 - [scripts/crypto_triage.py](scripts/crypto_triage.py) — Zero-dependency Python 3 entropy, ECB duplicate, encoding, and integer factor triage helper.
+- [scripts/der_ec.py](scripts/der_ec.py) — Zero-dependency Python 3 SEC1/ASN.1 DER builder/parser, supersingular curve-order check, and ECDSA verify helper: `python3 scripts/der_ec.py verify --p 17 --a 0 --b 1 --gx 6 --gy 8 --n 18 --d 5 --r 10 --s 5 --z 3`.

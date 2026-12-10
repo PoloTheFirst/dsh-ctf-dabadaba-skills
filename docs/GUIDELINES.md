@@ -26,7 +26,7 @@ license: MIT
 compatibility: python3 >= 3.10, tool-a, tool-b.
 metadata:
   category: misc
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "clean-room"
 ---
 ```
@@ -61,6 +61,6 @@ metadata:
 
 ## 7. Versioning & Release Hygiene
 
-- Public surfaces (`package.json`, `README.md`, `skills/*/SKILL.md`, Git tags) use standard **SemVer** (`1.5.1` / `v1.5.1`).
+- Public surfaces (`package.json`, `README.md`, `skills/*/SKILL.md`, Git tags) use standard **SemVer** (`1.6.0` / `v1.6.0`).
 - Root `CHANGELOG.md` follows the single-current-release seven-section format, with earlier releases archived under `docs/history/`.
 - Update `atelier.yaml` and `version.txt`, and run `pnpm run check` before opening a release PR.

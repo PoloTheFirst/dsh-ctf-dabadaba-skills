@@ -1,17 +1,19 @@
 ---
 name: ctf-reverse
-description: Reverses compiled native binaries (ELF, PE/Windows, Mach-O), Go/Rust/.NET/JVM/Python/WASM/BEAM, packed executables, mainframes (COBOL/EBCDIC), and retro 8-bit systems using Ghidra, IDA, Binary Ninja, Hopper, Radare2/Rizin, GDB/LLDB, Frida, angr, Qiling, ILSpy, Recaf, WABT, and Dogbolt.
+description: MUST load before bash on an unknown binary or VM; bundles scripts/vm_recover.py (bytecode table, VM runner, opcode search). Reverses ELF/PE/Mach-O, Go/Rust/.NET/JVM/Python/WASM, packed executables, and retro 8-bit systems with Ghidra, IDA, Rizin, GDB, angr, and Qiling.
 license: MIT
 compatibility: python3 >= 3.10, ghidra (analyzeHeadless), radare2 or rizin, gdb, objdump, readelf, nm, strings, llvm-dwarfdump, z3-solver; optional binaryninja, hopper, retdec, cutter, lldb, frida, angr, unicorn, qiling, speakeasy, upx, diec, floss, capa, GoReSym, ilspycmd, pycdc, xdis, wabt, wine, GnuCOBOL, vice.
 metadata:
   category: reverse
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Reverse Engineering
 
 Recover exact control flow, algorithms, constants, and validation logic from native, managed, obfuscated, packed, mainframe, or retro targets across Linux, Windows, and macOS. Route Android/iOS apps to `ctf-mobile` and modern game consoles/engines/custom VMs to `ctf-game-vm`.
+
+**Start here.** The `skill` result prints `Base directory for this skill: <path>`; invoke the helper there in ONE bash call: `python3 "<base>/scripts/vm_recover.py" {table,run,search}` - e.g. `table --blob maze.bin --spec vm.json --limit 8`. Write a bespoke emulator only when no subcommand matches.
 
 ## Step 1 — Fast Binary, Symbol & Packer Triage
 
@@ -55,6 +57,10 @@ Check immediately:
 - Compare decompiler pseudocode against actual assembly (`objdump -d -M intel` or P-code) whenever integer width, signedness, or SIMD operations appear.
 - Validate inverted inputs directly against the unmodified target (or via `wine` / `qemu-user` / retro emulator for cross-OS/cross-arch binaries).
 
+## Checkpoint discipline
+- Run `scripts/vm_recover.py` before writing a bespoke VM emulator: `table` decodes an opcode table, `run` executes a bounded trace, `search` BFS-searches the accepted input.
+- Persist the recovered opcode map, accepted input and byte offsets to `out/` as soon as they verify, then extend from that file instead of re-tracing.
+
 ## References & Helpers
 
 - [references/static-and-ghidra.md](references/static-and-ghidra.md) — Ghidra/IDA/Binja/Hopper/RetDec, MCP/plugins, `r2ghidra`/`r2frida`, `ghidriff`, and crypto-constant spotting.
@@ -63,3 +69,4 @@ Check immediately:
 - [references/srop-x86_64.md](references/srop-x86_64.md) — `rt_sigframe`/`sigcontext` offsets, the `rsp-8` frame convention, the `read`-count syscall-number trick, and a one-syscall `write` frame oracle.
 - [references/mainframe-and-retro-8bit.md](references/mainframe-and-retro-8bit.md) — IBM Mainframe/COBOL/EBCDIC (`Hercules`/`GnuCOBOL`/`x3270`) and 8-bit/16-bit retro platforms (`VICE`/`DOSBox`/`Hatari`/`SimH`/`ca65`/`z80dasm`).
 - [scripts/binary_triage.py](scripts/binary_triage.py) — Zero-dependency Python 3 ELF/PE/Mach-O/WASM/DEX header, mitigation, and entropy inspector.
+- [scripts/vm_recover.py](scripts/vm_recover.py) — Zero-dependency Python 3 opcode-table decoder, bounded emulator, and BFS input search for custom VMs: `python3 scripts/vm_recover.py table --blob vm.bin --spec vm.json --limit 16`.

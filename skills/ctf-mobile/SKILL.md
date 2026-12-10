@@ -1,11 +1,11 @@
 ---
 name: ctf-mobile
-description: Reverses and audits Android APK/AAB/DEX/JNI, iOS IPA, and cross-platform (Flutter, React Native, Unity, Cordova, Xamarin) CTF apps using JADX, apktool, bundletool, MobSF, adb, scrcpy, Waydroid, Frida, objection, libimobiledevice, Blutter, reFlutter, and Il2CppDumper.
+description: MUST load before bash on an APK, IPA, or cross-platform app bundle. Reverses Android APK/AAB/DEX/JNI, iOS IPA, and Flutter/React Native/Unity/Cordova apps with JADX, apktool, MobSF, Frida, objection, libimobiledevice, and Il2CppDumper.
 license: MIT
 compatibility: python3 >= 3.10, jadx, apktool, aapt2 or apkanalyzer, bundletool, adb, frida; optional MobSF, scrcpy, waydroid, baksmali, smali, androguard, uber-apk-signer, apk-mitm, objection, libimobiledevice, class-dump, blutter, reFlutter, Il2CppDumper, ghidra, sqlite3.
 metadata:
   category: mobile
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, ljagiello/ctf-skills & CTF Tooling Atlas (MIT)"
 ---
 

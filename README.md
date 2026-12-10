@@ -1,13 +1,13 @@
 # dsh-ctf-dabadaba-skills
 
-[![Release](https://img.shields.io/badge/release-v1.5.1-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.5.1)
+[![Release](https://img.shields.io/badge/release-v1.6.0-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.6.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2%2B-6366f1)](https://github.com/deepseek-ai/deepseek-harness)
 [![Agent Skills](https://img.shields.io/badge/AAIF-agentskills.io%20v1-f59e0b)](https://agentskills.io/)
 
 Curated, AAIF `agentskills.io`-compliant Capture The Flag (CTF) security analysis skills packaged as a ready-to-install **DeepSeek Harness (DSH)** Cordis plugin bundle—and directly usable as standalone `.dsh/skills/` or `.agents/skills/` directories.
 
-Ships **23 scenario-driven skills**, **62 progressive reference guides**, **10 standard-library Python 3 helper scripts**, and coverage for **400+ Linux/Kali, Windows/AD, niche (Game Boy `.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN, quantum/bio/science), live A&D, and online web CTF tools**—while keeping startup `SKILL.md` prompts concise for both frontier and local models.
+Ships **23 scenario-driven skills**, **62 progressive reference guides**, **15 standard-library Python 3 helper scripts**, and coverage for **400+ Linux/Kali, Windows/AD, niche (Game Boy `.gbc`, UEFI, CAN/UDS, RFID, mainframe/COBOL, retro 8-bit, ISBN, quantum/bio/science), live A&D, and online web CTF tools**—while keeping startup `SKILL.md` prompts concise for both frontier and local models.
 
 ---
 
@@ -27,7 +27,7 @@ Ships **23 scenario-driven skills**, **62 progressive reference guides**, **10 s
 
 ```bash
 # Install prebuilt release tarball (zero-build, recommended for CLI)
-dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.5.1/dsh-ctf-dabadaba-skills-1.5.1.tgz
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.6.0/dsh-ctf-dabadaba-skills-1.6.0.tgz
 
 # Or install directly from GitHub source
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-dabadaba-skills#main
@@ -50,7 +50,7 @@ pnpm install --frozen-lockfile && pnpm run check
 - **DSH Market (`dshmarket`):** Open **Plugins → Plugin Market** in DSH Desktop or `dsh web`, search for `dsh-ctf-dabadaba-skills` (submitted via `awesome-dsh-plugin`), and click **Install**.
 - **Prebuilt Release Tarball (CLI, zero build step):**
   ```bash
-  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.5.1/dsh-ctf-dabadaba-skills-1.5.1.tgz
+  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.6.0/dsh-ctf-dabadaba-skills-1.6.0.tgz
   ```
 - **GitHub Source (CLI or DSH Desktop → Settings → Plugins → Repository source):**
   ```bash
@@ -73,11 +73,11 @@ cp -r skills/* ~/.dsh/skills/
 cp -r skills/* ./.agents/skills/
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed in v1.5.1: a documentation refresh that pins every release reference to the current version, corrects the helper roster to the ten shipped scripts, and reconciles the documented line budgets with `scripts/validate-repo.mjs`.
+See [CHANGELOG.md](CHANGELOG.md) for what changed in v1.6.0: a system-prompt activation section plus action-trigger descriptions that make the model load the matching skill before its first bash call, five new standard-library helpers, an anti-recall rule for live-oracle flags, and the paired-evaluation harness fixes that cut a cached run to about $0.05.
 
 ---
 
-## Curated Skill Catalog (`v1.5.1`)
+## Curated Skill Catalog (`v1.6.0`)
 
 See [docs/TOOL_CATALOG.md](docs/TOOL_CATALOG.md) for the complete 400+ tool cross-reference, Atlas smoke-test script, and Kali/Arch/Debian/Python install commands.
 

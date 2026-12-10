@@ -1,11 +1,11 @@
 ---
 name: ctf-web
-description: Audits HTTP web applications, browser DOM/HAR logs, proxies, content/parameter discovery, static source review, caches, templates, and server-side flaws using DevTools, curl, Burp, OWASP ZAP, Caido, mitmproxy, HTTP Toolkit, ffuf, feroxbuster, katana, httpx, nuclei, Semgrep, and Playwright.
+description: MUST load before the first curl or DOM inspection on a web challenge. Audits HTTP apps, browser DOM/HAR logs, proxies, content discovery, static source, caches, templates, and server-side flaws with curl, ffuf, katana, nuclei, Semgrep, Playwright, and mitmproxy.
 license: MIT
 compatibility: curl, jq, ffuf or feroxbuster, httpx, python3 >= 3.10; optional owasp-zap, caido, burpsuite, mitmproxy, gobuster, dirsearch, wfuzz, katana, hakrawler, gospider, waybackurls, gau, nuclei, arjun, x8, semgrep, ast-grep, whatweb, nikto, playwright, git-dumper, webcrack, testssl.sh.
 metadata:
   category: web
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 

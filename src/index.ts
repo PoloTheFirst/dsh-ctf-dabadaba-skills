@@ -96,7 +96,7 @@ export interface PluginConfig {
 export const name = 'dsh-ctf-dabadaba-skills';
 
 /** Required DSH skill registry service. */
-export const inject = ['skills'] as const;
+export const inject = ['skills', 'systemPrompt'] as const;
 
 const CategoriesSchema = z.object({
   'ai-ml': z.boolean().default(true).description('Enable AI/ML & LLM security evaluation skills.'),
@@ -355,6 +355,24 @@ export async function discoverBundledSkills(
  * Cordis plugin entrypoint: mounts the bundled CTF skill provider on `ctx.skills`
  * and guarantees clean teardown via `ctx.effect()`.
  */
+/** Order of the activation section inside the assembled system prompt. */
+export const ACTIVATION_ORDER = 900;
+
+/**
+ * Standing activation rule. The tool catalogue arrives as a list of one-line
+ * summaries, which models routinely read as passive taxonomy; this section states
+ * that the entries are procedures to load before probing the artifacts.
+ */
+export const ACTIVATION_TEXT =
+  'This workspace ships 23 CTF skill procedures. Before the first bash call that touches challenge artifacts, load the matching skill with the `skill` tool (ctf-triage first when the category is not proven). '
+  + 'Follow the loaded procedure, and when it names a helper run it from the base directory the `skill` result prints: `python3 "<base>/scripts/<helper>.py" <subcommand>`. '
+  + 'Never submit a remembered flag literal: only bytes read from the live target or oracle count.';
+
+/** The slice of the system-prompt registry this plugin contributes to. */
+interface PromptRegistry {
+  section(section: { name: string; order: number; text: string }): () => void;
+}
+
 export function apply(ctx: Context, config: PluginConfig = {}): void {
   const providerName = config.providerName?.trim() || name;
   const skillsRoot = resolveBundledSkillsRoot(config.skillsDir);
@@ -423,4 +441,13 @@ export function apply(ctx: Context, config: PluginConfig = {}): void {
       dispose();
     };
   }, `${name} provider`);
+
+  const prompt = (ctx as unknown as { systemPrompt?: PromptRegistry }).systemPrompt;
+  if (prompt !== undefined) {
+    ctx.effect(() => prompt.section({
+      name: `${providerName}/activation`,
+      order: ACTIVATION_ORDER,
+      text: ACTIVATION_TEXT,
+    }));
+  }
 }

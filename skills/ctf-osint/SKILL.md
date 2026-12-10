@@ -1,11 +1,11 @@
 ---
 name: ctf-osint
-description: Guides passive CTF OSINT verification across handles, domains, archives, geolocation, media provenance, ISBN/bibliographic lookups, and public blockchain explorers using Wayback, RDAP, crt.sh, Shodan/Censys/FOFA, Sherlock/Maigret/Blackbird, ExifTool, OSM/Overpass, QGIS, SunCalc, Sentinel Hub, and Whisper.
+description: MUST load before the first lookup of a handle, domain, image, or location. Guides passive verification across handles, domains, archives, geolocation, media provenance, and blockchain explorers with Wayback, RDAP, crt.sh, Shodan, ExifTool, Overpass, SunCalc, and Sentinel Hub.
 license: MIT
 compatibility: curl, dig, whois, exiftool, jq, python3 >= 3.10; optional sherlock, maigret, blackbird, holehe, theHarvester, yt-dlp, ffmpeg, whisper, tesseract, isbnlib, python-stdnum, qgis.
 metadata:
   category: osint
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

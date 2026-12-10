@@ -1,11 +1,11 @@
 ---
 name: ctf-cloud
-description: Audits AWS/Azure/GCP cloud identities, Docker/OCI images, Kubernetes clusters, Terraform/IaC, and Active Directory domains in authorized CTF labs using docker, dive, skopeo, trivy, grype, syft, kubectl, kubeaudit, checkov, ScoutSuite, BloodHound, Impacket, NetExec, and Certipy.
+description: MUST load before the first aws, kubectl, or docker call on a cloud or container artifact. Audits AWS/Azure/GCP identities, Docker/OCI images, Kubernetes clusters, Terraform, and Active Directory with docker, skopeo, trivy, kubectl, checkov, Impacket, and BloodHound.
 license: MIT
 compatibility: docker or podman, dive, skopeo, trivy, kubectl, jq; optional grype, syft, umoci, k9s, kind, kubeaudit, hadolint, checkov, tfsec, scoutsuite, prowler, aws, gcloud, az, helm, bloodhound, impacket, netexec, certipy, ldapsearch.
 metadata:
   category: cloud
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "clean-room (awesome-ctf, 2026 Cloud/K8s benchmark & CTF Tooling Atlas)"
 ---
 

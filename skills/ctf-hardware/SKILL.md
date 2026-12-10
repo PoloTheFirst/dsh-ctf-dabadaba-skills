@@ -1,11 +1,11 @@
 ---
 name: ctf-hardware
-description: Analyzes embedded/UEFI firmware, logic buses (UART/SPI/I2C/JTAG), automotive CAN/UDS, RF/SDR IQ waveforms, satellite telemetry, NFC/RFID/smart-card dumps, Verilog/FPGA circuits, and side-channel traces using unblob, binwalk, UEFITool, chipsec, sigrok-cli, URH, GnuRadio, SavvyCAN, Proxmark3, SatDump, iverilog, and ChipWhisperer.
+description: MUST load before bash on firmware, a bus capture, an SDR/IQ file, or a Verilog netlist. Analyzes UEFI firmware, UART/SPI/I2C/JTAG buses, automotive CAN/UDS, RF/SDR IQ, NFC/RFID dumps, FPGA circuits, and side-channel traces with binwalk, UEFITool, sigrok-cli, and ChipWhisperer.
 license: MIT
 compatibility: python3 >= 3.10 (numpy, scipy), binwalk, unblob, unsquashfs, sigrok-cli; optional UEFITool, chipsec, pulseview, ubi_reader, jefferson, EMBA, inspectrum, urh, gnuradio, rtl_433, SatDump, gpredict, can-utils, SavvyCAN, iverilog, verilator, gtkwave, yosys, nextpnr, proxmark3, libnfc, openocd, esptool, flashrom, qemu-user.
 metadata:
   category: hardware
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "clean-room (awesome-ctf, Kali Everything & CTF Tooling Atlas)"
 ---
 

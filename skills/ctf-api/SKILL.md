@@ -1,11 +1,11 @@
 ---
 name: ctf-api
-description: Audits REST/OpenAPI, GraphQL, gRPC/Protobuf, WebSockets, JWT/JWKS, OAuth2/OIDC, and SAML APIs in authorized CTF labs using curl, jq, Postman/Bruno, kiterunner, schemathesis, grpcurl, protoc, inql, clairvoyance, graphw00f, websocat, jwt_tool, and mitmproxy.
+description: MUST load before the first curl on a REST, GraphQL, gRPC, JWT, OAuth2, or SAML endpoint. Audits APIs, WebSockets, JWKS, OIDC, and SAML in authorized CTF labs with curl, jq, kiterunner, schemathesis, grpcurl, inql, and jwt_tool.
 license: MIT
 compatibility: python3 >= 3.10, curl, jq, grpcurl, protoc, websocat or wscat; optional mitmproxy, caido, burpsuite, kiterunner, schemathesis, jwt_tool, inql, clairvoyance, graphw00f, httpie, xh, openssl.
 metadata:
   category: api
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

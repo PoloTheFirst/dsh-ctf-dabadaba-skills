@@ -1,17 +1,19 @@
 ---
 name: ctf-misc
-description: Solves cross-category and niche CTF puzzles including multi-layer encodings, ISBN/check-digit identifiers, archives/diffs/timestamps, fonts (fontTools), MIDI (mido), XML/XPath, QR/barcodes, OCR, esolangs, Z3/MiniZinc/PySAT constraint puzzles, and sandbox architecture reviews.
+description: MUST load before bash on an encoding, archive, font, MIDI, or constraint puzzle; bundles scripts/pickle_forge.py (pickle build, disasm, allowlist). Solves multi-layer encodings, ISBN/check-digit puzzles, archives and diffs, fonts, MIDI, QR/barcodes, and Z3/PySAT constraint models.
 license: MIT
 compatibility: python3 >= 3.10 (z3-solver, fonttools, mido, pillow, numpy), 7z, tar, diff, zbarimg, tesseract, jq; optional ImHex, CyberChef CLI, ciphey, pywhat, isbnlib, python-stdnum, schwifty, qrencode, dmtxread, cvc5, ortools, minizinc, python-sat, clingo, pulp, networkx.
 metadata:
   category: misc
-  version: "1.5.1"
+  version: "1.6.0"
   upstream: "ljagiello/ctf-skills, Cristallin2006/DSH-CTF-Mode, Ehekatl & CTF Tooling Atlas (MIT)"
 ---
 
 # CTF Miscellaneous, Encodings, Identifiers & Niche Puzzles
 
 Use this skill narrowly for cross-domain encodings, identifier/check-digit puzzles, archives/binary records, niche formats (fonts, MIDI, XML/XPath, esolangs), constraint/SAT puzzles, and restricted-environment architecture reviews. Prefer dedicated skills (`ctf-stego`, `ctf-ppc`, `ctf-science`, `ctf-hardware`, `ctf-game-vm`, `ctf-cloud`, `ctf-crypto`) whenever a specialist domain fits.
+
+**Start here.** The `skill` result prints `Base directory for this skill: <path>`; invoke the helper there in ONE bash call: `python3 "<base>/scripts/pickle_forge.py" {build,disasm,allowlist}` - e.g. `disasm --pickle p.pkl`, `build --program prog.json --out p.pkl`. Hand-craft bytes only when no subcommand matches.
 
 ## Step 1 — Multi-Layer Decoding & Archive/Byte Triage
 
@@ -41,8 +43,13 @@ Check immediately:
 
 - Route algorithmic time-limit puzzles to `ctf-ppc`, scientific/bio/quantum files to `ctf-science`, image/audio stego to `ctf-stego`, RF/firmware/Verilog to `ctf-hardware`, Game Boy/Unity/custom VMs to `ctf-game-vm`, Docker/K8s to `ctf-cloud`, and interpreter/sandbox jails to `ctf-jail`.
 
+## Checkpoint discipline
+- Use `scripts/pickle_forge.py` for pickle opcode construction, disassembly and allowlist modelling before crafting bytes by hand: `build`, `disasm` and `allowlist`.
+- Persist the decoded layer chain and every intermediate plaintext to `out/` as you go; a candidate written early survives a timeout.
+
 ## References & Helpers
 
 - [references/encodings-audio-and-constraints.md](references/encodings-audio-and-constraints.md) — Alphabet fingerprinting, QR repair, OCR, esolangs/golf languages, `z3`/`MiniZinc`/`PySAT`/`clingo`/`PuLP` modeling, and sandbox boundary checks.
 - [references/niche-formats-and-records.md](references/niche-formats-and-records.md) — `7z`/`ZipInfo`, `ImHex`/`struct`/`CRC-32`, Unix timestamps, Unicode, XML XPath, `fontTools`, MIDI (`mido`), and ISBN/check-digit/bibliographic validation.
 - [scripts/decode_chain.py](scripts/decode_chain.py) — Bounded multi-layer encoding detector and decoder (Python 3 stdlib).
+- [scripts/pickle_forge.py](scripts/pickle_forge.py) — Stdlib-only pickle opcode builder, static disassembler and GLOBAL/STACK_GLOBAL allowlist gate that never unpickles; e.g. `python3 scripts/pickle_forge.py disasm payload.pkl`.
