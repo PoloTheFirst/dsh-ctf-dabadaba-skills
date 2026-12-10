@@ -262,3 +262,32 @@ Scope: `src/index.ts`, all 23 `skills/*/SKILL.md` descriptions, five new `skills
 
 - Helper roster: README said ten bundled scripts; fifteen ship. `docs/history/v1.5.1.md` keeps the previous changelog verbatim and `docs/prompts/INDEX.md` now registers the v1.6.0 plan and its seven prompts.
 - Seven-command exit-0 gate: `pnpm install --frozen-lockfile`, `pnpm run check` (25 passed, 0 failed), `node scripts/generate-index.mjs --check`, `python3 -m py_compile` over all 15 scripts, `pnpm pack --dry-run`, `atelierctl governance audit --repo .` (9/9) and `atelier-daemon scan-secrets --all` - all exit 0.
+
+---
+
+## 11. v1.6.0 Post-Release Record (published 2026-12-10)
+
+### 11.1 Published artefacts
+
+- Commit `71d3391` (`release: v1.6.0 (1060000)`) on `main`; annotated tag `v1.6.0` (object `bb686d9`) pushed to `origin`.
+- GitHub Release: https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.6.0 with asset `dsh-ctf-dabadaba-skills-1.6.0.tgz` (222 212 bytes, `sha256:f0d1b5717ba5ecd09737ace7698d86a3cedb63c7f9f051ba0a213806610ff402`).
+- Every shipped surface pins `1.6.0` / `1060000`: `package.json`, `version.txt`, `atelier.yaml`, `index.json`, `CHANGELOG.md`, `README.md`, `docs/USER_GUIDE.md`, `docs/TOOL_CATALOG.md`, and the frontmatter of all 23 `skills/*/SKILL.md`.
+
+### 11.2 Verification at publish
+
+- Seven-command exit-0 gate: install, `pnpm run check` (25 passed, 0 failed), index check, `py_compile` over 15 scripts, `pnpm pack --dry-run`, `atelierctl governance audit --repo .` (9/9) and `atelier-daemon scan-secrets --all`.
+- `lib/` rebuilds byte-identically from `src/`, `index.json` is byte-identical to generator output, and 214 relative links across 132 tracked Markdown files resolve.
+- `atelierctl governance sync-preview --repo .` reports `has_changes: false` with `ssot_sha256 cdafa985db9e0e23`, so the three adapter files carry the current governance pin.
+
+### 11.3 Empirical findings, epochs 1-6
+
+- Activation: before the action-trigger descriptions and the `ACTIVATION_ORDER = 900` system-prompt section, 1 of 252 campaign sessions opened a `SKILL.md`; after them the paired evaluation measured a skill-load rate of 0.833 (30/36 graded runs) against 0.000 for `1.5.1`.
+- Helper adoption is unresolved: `helper_call_rate` was 0.000 in Gate 0 (1/6) and 0.000 across all 36 paired runs (d40). The 15 helpers ship as documented capability, not demonstrated behaviour.
+- Solve parity: over 360 s caps the candidate solved 6/18 sealed services against 8/18 for `1.5.1`; four runs were discordant (exact McNemar p = 0.625), so the release claims an activation change, not a capability gain.
+- Harness defects found and fixed across the campaign: d19-d41 (synthetic 600 s rows, the jail wrapper newline, referenced flag-path staging, sealed-service restaging, per-arm `DSH_HOME` prompt cache, arm registration, resolved-cwd attribution, lazy usage-ledger flush).
+- Cost: the campaign closed at 40.856 USD of a 51.0948 USD governor ceiling; a cached 12-run paired batch costs roughly 0.044-0.089 USD per run once the per-arm system prompt is warm.
+
+### 11.4 Cockpit compliance
+
+- `AGENTS.md` invariants 1-5 hold: scoped `@deepseek-ai/*` imports, flat AAIF layout with the 150-line budget, prebuilt `lib/` committed, pure SemVer on public surfaces with the numeric code confined to `atelier.yaml` and the changelog footer, and MIT-compatible analytical content with zero host paths or secrets.
+- Documentation hygiene: the helper roster is 15 scripts across 11 skills; `docs/history/v1.5.1.md` reproduces the pre-release changelog byte for byte; the prompt index registers 30 local files.
