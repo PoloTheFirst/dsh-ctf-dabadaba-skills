@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10, volatility3 (vol), sleuthkit, sqlite3, qpdf, pdfdetach, binwalk, unblob, foremost, scalpel; optional MemProcFS, autopsy, photorec, ddrescue, chainsaw, hayabusa, zircolite, Eric Zimmerman tools, regipy, plaso, Timesketch, mac_apt, oletools, msoffcrypto-tool, mdb-tools.
 metadata:
   category: forensics
-  version: "1.6.1"
+  version: "1.7.0"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 

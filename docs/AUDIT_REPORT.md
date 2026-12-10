@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.6.1`  
+**Release:** `1.7.0`  
 **Audit Date:** 2026-12-10  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
@@ -98,7 +98,7 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.6.0.md`.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.6.1.md`.
 - [x] All 23 `skills/*/SKILL.md` pass AAIF schema, the `<=150`-line validator cap, strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
 - [x] All 10 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` plus a compile check; secret/PII/host-path scan passes with zero findings across all repository files.
@@ -303,3 +303,15 @@ Scope: `src/index.ts`, all 23 `skills/*/SKILL.md` descriptions, five new `skills
 **Fix.** Both locale files declare `"detail": "README.md"`, a path `files` already packs. The release identity moves to `1.6.1` / `1060100`; `v1.6.0` stays published with the defect and `docs/history/v1.6.0.md` archives its changelog verbatim.
 
 **Verification.** The seven-command exit-0 gate passes on `1.6.1`: install, `pnpm run check` (25 passed, 0 failed), index check, `py_compile` over 15 scripts, `pnpm pack --dry-run` producing `dsh-ctf-dabadaba-skills-1.6.1.tgz`, `atelierctl governance audit --repo .` (9 passed, 0 failed) and `atelier-daemon scan-secrets --all`.
+
+## 13. v1.7.0 Flag Ledger & Endgame Discipline (2026-12-11)
+
+**Scope.** `skills/ctf-writeup/scripts/flag_ledger.py`, the `Step 4` time-budget section in `skills/ctf-triage/SKILL.md`, the ledger section in `skills/ctf-writeup/SKILL.md`, the 15 → 16 helper roster, and the `1.7.0` / `1070000` identity.
+
+**Why.** A 48-hour jeopardy is a breadth game judged on the scoreboard, and its two cheapest failure modes are submitting a guessed or remembered literal and finishing with verified flags that were never submitted. The ledger makes the first impossible to record as solved; the endgame rule addresses the second.
+
+**Design.** `add` writes an append-only JSONL row containing the challenge, module, candidate SHA-256 and length — never the literal. `verify` marks the latest row verified only when handed an evidence path that exists or a `text:<note>` claim. `report --strict` renders a Markdown table and exits non-zero while any challenge is unverified. The helper is standard-library only and path-parameterised, so the ledger lives in the solver's working directory.
+
+**Verification.** Ledger smoke test exercised add → verify (rejected without evidence, accepted with a file and with `text:`) → `report --strict` returning zero; `--help` lists all four subcommands; the seven-command exit-0 gate passed and `pnpm pack --dry-run` produced `dsh-ctf-dabadaba-skills-1.7.0.tgz`.
+
+**Limits.** The time-budget text is guidance and cannot be measured outside a multi-hour event; `helper_call_rate` remains 0.000 across every graded run to date, so adoption is unproven; and `text:<note>` evidence is an operator claim, not proof.

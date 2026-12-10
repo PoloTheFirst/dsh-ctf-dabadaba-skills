@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with python3 >= 3.10, file, strings, sha256sum, 7z, tar, diff, xxd; optional TrID, Kaitai Struct, fq, ImHex, jq, binwalk, unblob, cabextract, innoextract.
 metadata:
   category: workflow
-  version: "1.6.1"
+  version: "1.7.0"
   upstream: "Cristallin2006/DSH-CTF-Mode, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
@@ -64,6 +64,19 @@ Record immediately:
 - Maintain **Verified Facts**, **Active Hypotheses**, and **Closed Dead Ends** via [references/evidence-ledger.md](references/evidence-ledger.md).
 - Consult [references/artifact-selection-matrix.md](references/artifact-selection-matrix.md) for unknown file extensions, 15-minute triage pacing, and containment/flag rules.
 - For browser-based CTF tools (CyberChef, dCode, Aperi'Solve, Dogbolt, PacketTotal, etc.), check [references/online-tools-index.md](references/online-tools-index.md) and **never upload private credentials or non-CTF data** to third-party services.
+
+## Step 4 — Time Budget, Stuck Threshold & Endgame
+
+- **Stuck threshold (30–45 min):** when a challenge yields no new verified fact for 30 minutes, make one deliberate
+  escalation (a different tool, a different specialist skill, or a hint when the event prices it favourably); at 45
+  minutes park it with its blockers and tried paths written down. Parking is a decision — not silent abandonment and
+  not a blind retry.
+- **Submit only verified flags:** record every candidate in `ctf-writeup`'s `scripts/flag_ledger.py` before
+  submitting, and submit only what carries evidence (platform echo or local checker output). A remembered,
+  duplicated or guessed literal never reaches the platform.
+- **Endgame (last 15–20 % of the clock):** reconcile unsubmitted verified flags first, take the cheap remaining
+  challenges, open no new hard challenge, and keep live-service patches stable. A verified flag that never reached
+  the scoreboard scores nothing.
 
 ## References
 

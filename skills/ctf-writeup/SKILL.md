@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with sha256sum, git; optional asciinema, script, jq, pytest.
 metadata:
   category: writeup
-  version: "1.6.1"
+  version: "1.7.0"
   upstream: "CTF Tooling Atlas §20.9 & Appendix E (MIT, authored clean-room)"
 ---
 
@@ -64,8 +64,20 @@ Not solvable offline: a solve whose only path crossed a live service or a hosted
 PubChem, an online decompiler). Record the transcript and its digest instead, and say plainly that
 the replay is not reproducible offline.
 
+## Flag Ledger (`scripts/flag_ledger.py`)
+
+The `skill` result prints `Base directory for this skill: <path>`; invoke the helper there in ONE bash call:
+`python3 "<base>/scripts/flag_ledger.py" {add,verify,list,report}` — e.g.
+`add --challenge web-easy --module web --candidate @candidate.txt`, then
+`verify --challenge web-easy --evidence platform-echo.txt`, then `report --strict`.
+
+`add` stores only the candidate's SHA-256 and length, never the literal; `verify` refuses to mark a challenge
+solved without an evidence path or `text:<note>`; `report --strict` exits non-zero while any challenge is
+unverified, so a guessed flag cannot be reported as solved.
+
 ## Scripts
 
+- [scripts/flag_ledger.py](scripts/flag_ledger.py) — append-only flag ledger: `add` records a candidate digest, `verify` marks it solved only against evidence, `list`/`report` render the table.
 - [scripts/writeup_check.py](scripts/writeup_check.py) — `verify` re-proves an evidence manifest (artifact digests, tool versions, step digests); `redact` finds flag shapes, tokens, credential URLs, internal hosts and home paths.
 
 ## References

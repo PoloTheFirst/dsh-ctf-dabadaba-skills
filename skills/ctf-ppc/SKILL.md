@@ -5,7 +5,7 @@ license: MIT
 compatibility: python3 >= 3.10; optional pypy3, g++/clang++, rustc, go, numpy, scipy, numba, Cython, sortedcontainers, bitarray, pandas, networkx, igraph, ortools, pulp, cvxpy, minizinc, python-sat, z3-solver, hyperfine, perf, py-spy.
 metadata:
   category: ppc
-  version: "1.6.1"
+  version: "1.7.0"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 

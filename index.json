@@ -1,5 +1,5 @@
 {
-  "version": "1.6.1",
+  "version": "1.7.0",
   "generated_at": "2026-12-07T00:00:00Z",
   "repository": "https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills",
   "domain": "ctf",
@@ -473,6 +473,7 @@
         "references/writeup-and-evidence-template.md"
       ],
       "scripts": [
+        "scripts/flag_ledger.py",
         "scripts/writeup_check.py"
       ],
       "keywords": [

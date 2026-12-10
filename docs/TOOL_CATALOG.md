@@ -1,4 +1,4 @@
-# Comprehensive CTF Tool Catalog (`v1.6.1`)
+# Comprehensive CTF Tool Catalog (`v1.7.0`)
 
 Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientific, live-ops, and online web CTF tools** integrated across all **23 skills** in `dsh-ctf-dabadaba-skills`—synthesized from the CTF Tooling Atlas, Kali Linux (`kali-linux-everything`), Ehekatl CTF Tools, `awesome-ctf`, `ctf-wiki`, `DSH-CTF-Mode`, and 2025–2026 competition archives.
 
@@ -32,7 +32,7 @@ Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientifi
 | **`ctf-cloud`** | `docker`/`podman`, `dive`, `skopeo`, `umoci`, `crane`, `trivy`, `grype`, `syft`, `hadolint`, `docker-bench-security`, `kubectl`, `k9s`/`kubectx`/`stern`, `kind`/`k3s`, `kube-bench`/`kube-hunter`/`kubeaudit`, `checkov`/`tfsec`, `ScoutSuite`/`Prowler`, `CloudMapper`/`PMapper`/`enumerate-iam`, `Steampipe`/`CloudQuery`, `AzureHound`/`ROADTools`/`Stormspotter`, `S3Scanner`/`CloudEnum`/`GCPBucketBrute`, `aws`/`gcloud`/`az`, `helm`, `BloodHound`, `Impacket`, `NetExec`, `enum4linux-ng`, `ldapsearch`, `Certipy` | `SharpHound`, `ADExplorer`, `PingCastle`, `Purple Knight` | Cloud console policy simulators & OCI registry APIs |
 | **`ctf-jail`** | `python3` (`ast`, `sys.audit` hooks), `seccomp-tools`, `strace`/`ltrace`, `capsh`/`getcap`, `bwrap`/`nsjail`/`firejail`, `docker inspect`/`podman`, `ldd`, GTFOBins lookups, `jail_static_matrix.py` | AppContainer and Job Object probes, LOLBAS lookups | **GTFOBins**, **LOLBAS**, `seccomp-tools dump`, AST explorers |
 
-**Bundled helper scripts (15):** `jwt_inspect.py` (`ctf-api`), `crypto_triage.py`, `der_ec.py` (`ctf-crypto`), `artifact_triage.py` (`ctf-forensics`), `jail_static_matrix.py`, `payload_shape.py` (`ctf-jail`), `patch_check.py` (`ctf-live`), `decode_chain.py`, `pickle_forge.py` (`ctf-misc`), `pcap_triage.py` (`ctf-network`), `pwn_scaffold.py` (`ctf-pwn`), `binary_triage.py`, `vm_recover.py` (`ctf-reverse`), `science_probe.py` (`ctf-science`), `writeup_check.py` (`ctf-writeup`).
+**Bundled helper scripts (16):** `jwt_inspect.py` (`ctf-api`), `crypto_triage.py`, `der_ec.py` (`ctf-crypto`), `artifact_triage.py` (`ctf-forensics`), `jail_static_matrix.py`, `payload_shape.py` (`ctf-jail`), `patch_check.py` (`ctf-live`), `decode_chain.py`, `pickle_forge.py` (`ctf-misc`), `pcap_triage.py` (`ctf-network`), `pwn_scaffold.py` (`ctf-pwn`), `binary_triage.py`, `vm_recover.py` (`ctf-reverse`), `science_probe.py` (`ctf-science`), `flag_ledger.py`, `writeup_check.py` (`ctf-writeup`).
 
 ### 1.1 Jail / Sandbox Depth Payload (`ctf-jail`)
 

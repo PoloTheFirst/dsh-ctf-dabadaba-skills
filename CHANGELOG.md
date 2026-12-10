@@ -1,39 +1,42 @@
-## v1.6.1 (2026-12-11)
+## v1.7.0 (2026-12-11)
 
-# Plugin Details Document Fix
+# Flag Ledger, Stuck Threshold & Endgame Discipline
 
 ### Added
 
-- None: this patch changes declarations and documentation only.
+- `skills/ctf-writeup/scripts/flag_ledger.py`: an append-only flag ledger with `add`, `verify`, `list` and `report`. `add` stores only the candidate's SHA-256 and length, `verify` marks a challenge solved only against an evidence path or `text:<note>`, and `report --strict` exits non-zero while anything is unverified.
+- `skills/ctf-triage/SKILL.md` `## Step 4 — Time Budget, Stuck Threshold & Endgame`: one deliberate escalation at 30 minutes without a new verified fact, park at 45 with blockers written down, submit only verified flags, and spend the last 15–20 % of the clock reconciling unsubmitted flags instead of opening new hard challenges.
+- `skills/ctf-writeup/SKILL.md` flag-ledger section plus its `## Scripts` roster entry, so the ledger is one bash call from the printed base directory.
+- `docs/AUDIT_REPORT.md` section 13 recording this release, its verification and its limits.
 
 ### Changed
 
-- `locale/en.json` and `locale/zh.json` declare `meta.detail` as `README.md`, the Markdown path DSH renders as a plugin's long description, instead of a prose sentence.
-- `README.md`, `docs/USER_GUIDE.md`, `docs/TOOL_CATALOG.md`, `docs/GUIDELINES.md`, `docs/AUDIT_REPORT.md`, `index.json` and all 23 `skills/*/SKILL.md` frontmatter blocks carry the `1.6.1` release identity.
+- Helper roster 15 → 16 in `README.md`, `docs/ARCHITECTURE.md` and `docs/TOOL_CATALOG.md`, with `flag_ledger.py` classified as a ledger writer rather than a read-only analyzer.
+- Release identity `1.7.0` / `1070000` across `package.json`, `version.txt`, `atelier.yaml`, all 23 `skills/*/SKILL.md` frontmatter blocks, `README.md`, `docs/USER_GUIDE.md`, `docs/TOOL_CATALOG.md`, `docs/GUIDELINES.md`, `docs/AUDIT_REPORT.md` and `index.json`.
+- `CHANGELOG.md` follows the single-current-release contract; the `v1.6.1` entry is archived verbatim as `docs/history/v1.6.1.md`.
 
 ### Fixed
 
-- The DSH plugin page reported "The plugin declares an invalid details file." and never showed the long description: `meta.detail` must be a relative Markdown path inside the package, and the prose value raised `DetailFailure` with reason `invalid` on every page load.
-- The published `1.6.0` tarball carries the same prose value, so `v1.6.0` installs show the same error; this patch replaces it.
+- A guessed, remembered or duplicated flag can no longer be reported as solved through this repository's tooling: `verify` refuses to run without evidence, and `report --strict` keeps an unverified challenge visible as a non-zero exit.
 
 ### Removed
 
-- The stale "10 standard-library Python 3 helper scripts" claim in both locale files; fifteen helpers ship and the README already documents them.
+- None.
 
 ### Tests
 
-- `pnpm run check` passes 25 checks with 0 failures, covering the `1.6.1` -> `1060100` version math, `version.txt`, `atelier.yaml`, the changelog contract and the frontmatter of all 23 skills.
-- `python3 -m py_compile` over the 15 helper scripts, `node scripts/generate-index.mjs --check` and `atelierctl governance audit --repo .` (9 passed, 0 failed).
+- Ledger smoke test: `add` → `verify` rejected a `text:echo`-free claim, accepted a file path and a `text:` note, and `report --strict` returned zero once every challenge was verified.
+- `pnpm run check` 25 passed / 0 failed, including `--help` and compilation for all 16 helpers; `node scripts/generate-index.mjs --check` up to date; `atelierctl governance audit --repo .` 9 passed / 0 failed; `atelier-daemon scan-secrets --all` clean.
 
 ### Verified
 
-- Reproduced the defect before the fix: `readPackageDocument()` raised `DetailFailure` with reason `invalid` and the message `locale/en.json: meta.detail must name a Markdown file`.
-- After the fix the same call returns `{ origin: 'readme', path: 'README.md' }`, so the plugin page renders the document instead of the error line.
-- `pnpm pack --dry-run` produces `dsh-ctf-dabadaba-skills-1.6.1.tgz` and `atelier-daemon scan-secrets --all` reports no findings.
+- Seven-command exit-0 gate passed and `pnpm pack --dry-run` produces `dsh-ctf-dabadaba-skills-1.7.0.tgz`.
+- `flag_ledger.py --help` documents all four subcommands; the ledger file is created at `out/flag-ledger.jsonl` unless `--ledger` overrides it.
 
 ### Known limitations
 
-- `v1.6.0` stays published with the defect until an install moves to `1.6.1`; the marketplace entry has to point at the new tarball for that to happen.
-- Helper adoption is still unmeasured as behaviour: `helper_call_rate` remains 0.000 across the paired evaluations (d40), so the helpers ship as documented capability rather than demonstrated practice.
+- The stuck-threshold and endgame guidance is prose: its effect is only observable across a multi-hour event and no live-event measurement accompanies this release.
+- `helper_call_rate` is 0.000 in every graded run to date (d40), so ledger adoption by the model is unproven; the helper is exercised by the repository's own smoke test only.
+- The ledger is only as strong as the evidence handed to `verify`: `text:<note>` accepts an operator claim by design, and the tool hashes the candidate rather than proving it came from the live target.
 
-**Version code/name: 1060100 / 1.6.1.**
+**Version code/name: 1070000 / 1.7.0.**
