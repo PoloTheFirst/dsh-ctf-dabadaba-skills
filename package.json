@@ -1,6 +1,6 @@
 {
   "name": "dsh-ctf-dabadaba-skills",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "packageManager": "pnpm@12.25.1",
   "description": "Curated, AAIF-compliant CTF agent skills packaged as a DeepSeek Harness (DSH) Cordis plugin bundle.",
   "icon": "assets/icon-180.png",
@@ -63,7 +63,11 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "validate": "node scripts/validate-repo.mjs",
     "check": "pnpm run typecheck && pnpm run build && pnpm run validate",
-    "index": "node scripts/generate-index.mjs"
+    "index": "node scripts/generate-index.mjs",
+    "lint": "eslint . --max-warnings 0 --report-unused-disable-directives",
+    "test": "node scripts/validate-repo.mjs",
+    "format:check": "ruff format --check -- skills/*/scripts/*.py && taplo format --check -- pyproject.toml",
+    "lint:python": "ruff check -- skills/*/scripts/*.py && mypy --explicit-package-bases --ignore-missing-imports -- skills/*/scripts/*.py"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "~3.19.0",
@@ -76,8 +80,16 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "~4.2.0-alpha.1",
     "@deepseek-ai/dsh-skill": "0.2.3-alpha.2",
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint/css": "2.0.1",
+    "@eslint/js": "10.0.1",
+    "@eslint/json": "2.1.2",
+    "@eslint/markdown": "9.0.0",
     "@types/node": "^22.10.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
     "semver": "^7.8.6",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "typescript-eslint": "8.75.0"
   }
 }

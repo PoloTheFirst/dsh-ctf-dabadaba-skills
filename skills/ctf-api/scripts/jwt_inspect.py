@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only JWT / JWS header, claims, and hygiene inspector (Python 3 stdlib only)."""
+
 from __future__ import annotations
 
 import argparse
@@ -16,13 +17,15 @@ def b64url_decode(segment: str) -> bytes:
 
 def format_epoch(value: object) -> str:
     if isinstance(value, (int, float)):
-        dt = datetime.datetime.fromtimestamp(value, tz=datetime.timezone.utc)
+        dt = datetime.datetime.fromtimestamp(value, tz=datetime.UTC)
         return f"{value} ({dt.isoformat()})"
     return repr(value)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Decode and inspect a JWT without verifying or modifying signatures.")
+    parser = argparse.ArgumentParser(
+        description="Decode and inspect a JWT without verifying or modifying signatures."
+    )
     parser.add_argument("token", help="Compact JWS/JWT string (header.payload.signature)")
     args = parser.parse_args()
 

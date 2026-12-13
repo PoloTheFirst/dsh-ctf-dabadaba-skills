@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only binary header, mitigation, and section entropy inspector (Python 3 stdlib)."""
+
 from __future__ import annotations
 
 import argparse
@@ -53,7 +54,9 @@ def inspect_elf(data: bytes) -> None:
                 nx = "enabled" if (p_flags & 1) == 0 else "disabled(RWX)"
             elif p_type == 0x6474E552:  # PT_GNU_RELRO
                 relro = "present"
-        print(f"format=ELF{bits} arch={arch} endian={'LE' if endian == '<' else 'BE'} pie={pie} nx={nx} relro={relro} canary_sym={canary}")
+        print(
+            f"format=ELF{bits} arch={arch} endian={'LE' if endian == '<' else 'BE'} pie={pie} nx={nx} relro={relro} canary_sym={canary}"
+        )
         if e_shoff and e_shnum and e_shstrndx < e_shnum:
             str_hdr = e_shoff + e_shstrndx * e_shentsize
             if str_hdr + 40 <= len(data):
@@ -75,7 +78,9 @@ def inspect_elf(data: bytes) -> None:
                 if high_ent:
                     print("sections: " + ", ".join(high_ent[:12]))
     else:
-        print(f"format=ELF{bits} arch={arch} endian={'LE' if endian == '<' else 'BE'} pie={pie} canary_sym={canary}")
+        print(
+            f"format=ELF{bits} arch={arch} endian={'LE' if endian == '<' else 'BE'} pie={pie} canary_sym={canary}"
+        )
 
 
 def main() -> int:

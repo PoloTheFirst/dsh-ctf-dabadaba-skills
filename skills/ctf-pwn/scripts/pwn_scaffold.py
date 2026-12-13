@@ -4,6 +4,7 @@
 Python 3 stdlib only, no sockets and no transport: every subcommand is a pure
 function over arguments or files, so a payload can be built and checked offline.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -12,6 +13,7 @@ import pathlib
 import re
 import string
 import sys
+from typing import Literal, cast
 
 ALPHABET = string.ascii_lowercase + string.ascii_uppercase + string.digits
 ADDRESS = re.compile(r"0x[0-9a-fA-F]{4,16}|\b\d{6,20}\b")
@@ -39,7 +41,7 @@ def de_bruijn(order: int, alphabet: str, limit: int) -> str:
             return
         if t > order:
             if order % period == 0:
-                out.extend(a[1:period + 1])
+                out.extend(a[1 : period + 1])
             return
         a[t] = a[t - period]
         generate(t + 1, period)
@@ -56,13 +58,14 @@ def de_bruijn(order: int, alphabet: str, limit: int) -> str:
 
 
 def parse_needle(text: str, size: int, endian: str) -> bytes:
+    order = cast(Literal["little", "big"], endian)
     body = text.strip()
     if not body:
         raise PwnError("empty needle")
     if body.lower().startswith("0x"):
         value = int(body, 16)
         try:
-            return value.to_bytes(size, endian)
+            return value.to_bytes(size, order)
         except OverflowError as exc:
             raise PwnError(f"{body} does not fit in {size} bytes") from exc
     if len(body) >= 4 and len(body) % 2 == 0 and re.fullmatch(r"[0-9a-fA-F]+", body):
@@ -96,7 +99,13 @@ def cmd_pack(args: argparse.Namespace) -> dict:
         raw = bytes.fromhex(args.hex)
         if len(raw) != size:
             raise PwnError(f"--hex must hold exactly {size} bytes")
-        return {"bits": args.bits, "endian": args.endian, "size": size, "hex": args.hex, "value": int.from_bytes(raw, args.endian)}
+        return {
+            "bits": args.bits,
+            "endian": args.endian,
+            "size": size,
+            "hex": args.hex,
+            "value": int.from_bytes(raw, args.endian),
+        }
     if args.value is None:
         raise PwnError("--value is required unless --unpack is set")
     try:
@@ -138,13 +147,15 @@ def cmd_leaks(args: argparse.Namespace) -> dict:
             continue
         for token in ADDRESS.findall(line):
             value = int(token, 16) if token.lower().startswith("0x") else int(token)
-            leaks.append({
-                "line": number,
-                "raw": token,
-                "value": value,
-                "hex": hex(value),
-                "class": classify(value, ranges),
-            })
+            leaks.append(
+                {
+                    "line": number,
+                    "raw": token,
+                    "value": value,
+                    "hex": hex(value),
+                    "class": classify(value, ranges),
+                }
+            )
     counts: dict[str, int] = {}
     for leak in leaks:
         counts[leak["class"]] = counts.get(leak["class"], 0) + 1
@@ -159,7 +170,9 @@ def cmd_leaks(args: argparse.Namespace) -> dict:
 def load_words(args: argparse.Namespace) -> list[int]:
     words = list(args.word or [])
     if args.from_file:
-        for number, line in enumerate(pathlib.Path(args.from_file).read_text(encoding="utf-8").splitlines(), 1):
+        for number, line in enumerate(
+            pathlib.Path(args.from_file).read_text(encoding="utf-8").splitlines(), 1
+        ):
             body = line.split("#", 1)[0].strip()
             if not body:
                 continue
@@ -200,7 +213,9 @@ def build_parser() -> argparse.ArgumentParser:
     offset.add_argument("--length", type=int, default=128, help="pattern length (default 128)")
     offset.add_argument("--find", help="0xVALUE, hex bytes, or literal text to locate")
     offset.add_argument("--size", type=int, default=8, help="byte width for a 0xVALUE needle (default 8)")
-    offset.add_argument("--endian", choices=("little", "big"), default="little", help="byte order for a 0xVALUE needle")
+    offset.add_argument(
+        "--endian", choices=("little", "big"), default="little", help="byte order for a 0xVALUE needle"
+    )
     offset.set_defaults(func=cmd_offset)
 
     pack = sub.add_parser("pack", help="pack or unpack a u32/u64 in either endianness")
@@ -213,12 +228,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     leaks = sub.add_parser("leaks", help="extract and classify addresses found in a log")
     leaks.add_argument("--log", required=True, help="text log to scan")
-    leaks.add_argument("--range", action="append", default=[], help="name=0xLOW-0xHIGH, repeatable; replaces the defaults")
+    leaks.add_argument(
+        "--range", action="append", default=[], help="name=0xLOW-0xHIGH, repeatable; replaces the defaults"
+    )
     leaks.add_argument("--pattern", help="only scan lines matching this regex")
     leaks.set_defaults(func=cmd_leaks)
 
     chain = sub.add_parser("chain", help="assemble gadget addresses and args into a packed chain file")
-    chain.add_argument("--word", action="append", type=lambda text: int(text, 0), help="integer word, repeatable")
+    chain.add_argument(
+        "--word", action="append", type=lambda text: int(text, 0), help="integer word, repeatable"
+    )
     chain.add_argument("--from-file", help="file with one integer per line, # comments allowed")
     chain.add_argument("--bits", type=int, choices=(32, 64), default=64, help="word size (default 64)")
     chain.add_argument("--endian", choices=("little", "big"), default="little", help="byte order")

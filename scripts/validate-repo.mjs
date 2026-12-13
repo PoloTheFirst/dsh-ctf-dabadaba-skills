@@ -13,7 +13,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import semver from 'semver';
 import { parse as parseYaml } from 'yaml';
-import { buildIndex, renderIndex } from './generate-index.mjs';
+import { renderIndex } from './generate-index.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ALLOWED_CATEGORIES = new Set([
@@ -58,7 +58,7 @@ function fail(label) {
   console.error(`FAIL  ${label}`);
 }
 
-function walkFiles(dir, skip = new Set(['node_modules', '.git', '.pnpm-store', '__pycache__'])) {
+function walkFiles(dir, skip = new Set(['node_modules', '.git', '.pnpm-store', '__pycache__', '.ruff_cache', '.mypy_cache'])) {
   const out = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (skip.has(entry.name)) continue;

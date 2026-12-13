@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline attack-defence drill grader: audit a unified patch, then replay local repro probes."""
+
 from __future__ import annotations
 
 import argparse
@@ -11,13 +12,44 @@ import sys
 from pathlib import Path
 
 GUARD_MARKERS = (
-    "realpath", "abspath", "resolve(", "is_relative_to", "startswith", "allowlist", "whitelist",
-    "shlex", "execv", "subprocess.run([", "validate", "sanitiz", "escape", "bind_params",
-    "parameteri", "placeholder", "int(", "isinstance", "re.fullmatch", "re.match", "try:",
+    "realpath",
+    "abspath",
+    "resolve(",
+    "is_relative_to",
+    "startswith",
+    "allowlist",
+    "whitelist",
+    "shlex",
+    "execv",
+    "subprocess.run([",
+    "validate",
+    "sanitiz",
+    "escape",
+    "bind_params",
+    "parameteri",
+    "placeholder",
+    "int(",
+    "isinstance",
+    "re.fullmatch",
+    "re.match",
+    "try:",
 )
 SINK_MARKERS = (
-    "os.system", "os.popen", "shell=True", "eval(", "exec(", "../", "%2e%2e", "pickle.loads",
-    "yaml.load(", ".format(", "execute(\" +", "query +", "+ query", "f\"", "requests.get(" + "url)",
+    "os.system",
+    "os.popen",
+    "shell=True",
+    "eval(",
+    "exec(",
+    "../",
+    "%2e%2e",
+    "pickle.loads",
+    "yaml.load(",
+    ".format(",
+    'execute(" +',
+    "query +",
+    "+ query",
+    'f"',
+    "requests.get(" + "url)",
 )
 
 
@@ -25,8 +57,14 @@ def parse_patch(text):
     files, cur, lineno = [], None, 0
     for raw in text.splitlines():
         if raw.startswith("+++"):
-            cur = {"name": raw[4:].split("\t")[0].strip(), "hunks": 0, "added": 0, "removed": 0,
-                   "guards": [], "sinks": []}
+            cur = {
+                "name": raw[4:].split("\t")[0].strip(),
+                "hunks": 0,
+                "added": 0,
+                "removed": 0,
+                "guards": [],
+                "sinks": [],
+            }
             files.append(cur)
             continue
         if raw.startswith(("---", "diff ", "index ", "new file", "deleted file", "similarity", "rename")):
@@ -71,31 +109,36 @@ def cmd_audit(paths):
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError as exc:
-            print("error: %s: %s" % (path, exc), file=sys.stderr)
+            print(f"error: {path}: {exc}", file=sys.stderr)
             issues += 1
             continue
         records = parse_patch(text)
-        print("== %s (%d file(s) touched)" % (path, len(records)))
+        print(f"== {path} ({len(records)} file(s) touched)")
         if not records:
             print("   not a unified diff: no +++ file header found")
         for rec in records:
-            print("   %s: hunks %d, +%d, -%d" % (rec["name"], rec["hunks"], rec["added"], rec["removed"]))
-            print("      guards: %s" % (", ".join("%s@%d" % (m, n) for n, m in rec["guards"]) or "none"))
-            print("      sinks removed: %s" % (", ".join(m for (m,) in rec["sinks"]) or "none"))
-            print("      verdict: %s" % verdict(rec))
+            print("   {}: hunks {}, +{}, -{}".format(rec["name"], rec["hunks"], rec["added"], rec["removed"]))
+            print("      guards: {}".format(", ".join(f"{m}@{n}" for n, m in rec["guards"]) or "none"))
+            print("      sinks removed: {}".format(", ".join(m for (m,) in rec["sinks"]) or "none"))
+            print(f"      verdict: {verdict(rec)}")
     return 1 if issues else 0
 
 
 def run_probe(probe, root, timeout):
     try:
-        proc = subprocess.run(probe["cmd"], cwd=probe.get("cwd", str(root)), capture_output=True,
-                              timeout=probe.get("timeout", timeout), shell=False)
+        proc = subprocess.run(  # noqa: S603 -- command comes from the local probe manifest
+            probe["cmd"],
+            cwd=probe.get("cwd", str(root)),
+            capture_output=True,
+            timeout=probe.get("timeout", timeout),
+            shell=False,
+        )
         out = proc.stdout.decode("utf-8", "replace")
         return out, proc.returncode, False
     except subprocess.TimeoutExpired:
         return "", None, True
     except OSError as exc:
-        return "", "spawn-error: %s" % exc, False
+        return "", f"spawn-error: {exc}", False
 
 
 def check_probe(probe, out, code, timed_out):
@@ -104,10 +147,10 @@ def check_probe(probe, out, code, timed_out):
     expect = probe.get("expect", {})
     want = expect.get("exit", 0)
     if code != want:
-        return ["exit %s != %s" % (code, want)]
+        return [f"exit {code} != {want}"]
     reasons = []
     if "stdout" in expect and out.strip() != expect["stdout"]:
-        reasons.append("stdout %r != %r" % (out.strip()[:60], expect["stdout"]))
+        reasons.append("stdout {!r} != {!r}".format(out.strip()[:60], expect["stdout"]))
     if "regex" in expect:
         found = re.search(expect["regex"], out) is not None
         if expect.get("invert") and found:
@@ -123,7 +166,7 @@ def cmd_replay(manifest, timeout):
     try:
         spec = json.loads(manifest.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        print("error: %s: %s" % (manifest, exc), file=sys.stderr)
+        print(f"error: {manifest}: {exc}", file=sys.stderr)
         return 2
     probes = spec.get("probes", [])
     if not probes:
@@ -131,22 +174,30 @@ def cmd_replay(manifest, timeout):
         return 2
     root = manifest.parent
     passed = 0
-    print("== %s (%d probes)" % (manifest, len(probes)))
+    print(f"== {manifest} ({len(probes)} probes)")
     for probe in probes:
         out, code, timed_out = run_probe(probe, root, timeout)
         reasons = check_probe(probe, out, code, timed_out)
         digest = hashlib.sha256(out.encode("utf-8")).hexdigest()[:16]
         label = probe.get("id", " ".join(str(c) for c in probe["cmd"]))
-        print("   %-4s %s digest=%s%s" % ("PASS" if not reasons else "FAIL", label, digest,
-                                          "" if not reasons else "  " + "; ".join(reasons)))
+        print(
+            "   {:<4} {} digest={}{}".format(
+                "PASS" if not reasons else "FAIL",
+                label,
+                digest,
+                "" if not reasons else "  " + "; ".join(reasons),
+            )
+        )
         passed += 0 if reasons else 1
-    print("%d of %d probes passed" % (passed, len(probes)))
+    print(f"{passed} of {len(probes)} probes passed")
     return 0 if passed == len(probes) else 1
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Audit a unified patch and replay local repro probes "
-                                                "(read-only on the patch, no sockets opened by this tool).")
+    parser = argparse.ArgumentParser(
+        description="Audit a unified patch and replay local repro probes "
+        "(read-only on the patch, no sockets opened by this tool)."
+    )
     sub = parser.add_subparsers(dest="mode", required=True)
     audit_p = sub.add_parser("audit", help="summarize one or more unified diffs and grade each file")
     audit_p.add_argument("patches", nargs="+", type=Path)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Writeup reproducibility gate: verify an evidence manifest, or redact a draft before publishing."""
+
 from __future__ import annotations
 
 import argparse
@@ -49,17 +50,17 @@ def cmd_redact(paths, write, dry_run):
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError as exc:
-            print("error: %s: %s" % (path, exc), file=sys.stderr)
+            print(f"error: {path}: {exc}", file=sys.stderr)
             total += 1
             continue
         hits = scan(text)
-        print("== %s: %d finding(s)" % (path, len(hits)))
+        print(f"== {path}: {len(hits)} finding(s)")
         for number, repl, line in hits:
-            print("   line %d -> %s | %s" % (number, repl, line))
+            print(f"   line {number} -> {repl} | {line}")
         total += len(hits)
         if write and not dry_run:
             Path(write).write_text(redact_text(text), encoding="utf-8")
-            print("   wrote redacted copy to %s" % write)
+            print(f"   wrote redacted copy to {write}")
     return 1 if total else 0
 
 
@@ -75,7 +76,7 @@ def cmd_verify(manifest, timeout):
     try:
         spec = json.loads(manifest.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        print("error: %s: %s" % (manifest, exc), file=sys.stderr)
+        print(f"error: {manifest}: {exc}", file=sys.stderr)
         return 2
     root = manifest.parent
     checks, passed = 0, 0
@@ -84,49 +85,55 @@ def cmd_verify(manifest, timeout):
         nonlocal checks, passed
         checks += 1
         passed += 1 if ok else 0
-        print("   %-4s %s%s" % ("PASS" if ok else "FAIL", label, "" if ok else "  " + detail))
+        print("   {:<4} {}{}".format("PASS" if ok else "FAIL", label, "" if ok else "  " + detail))
 
-    print("== %s" % manifest)
+    print(f"== {manifest}")
     for item in spec.get("artifacts", []):
         path = root / item["path"]
         if not path.is_file():
-            report(False, "artifact %s" % item["path"], "missing")
+            report(False, "artifact {}".format(item["path"]), "missing")
             continue
         got = digest_file(path)
         size_ok = "bytes" not in item or path.stat().st_size == item["bytes"]
         digest_ok = got == item.get("sha256", got)
-        report(size_ok and digest_ok, "artifact %s" % item["path"],
-               "digest %s != recorded" % got[:16] if not digest_ok else "size mismatch")
+        report(
+            size_ok and digest_ok,
+            "artifact {}".format(item["path"]),
+            f"digest {got[:16]} != recorded" if not digest_ok else "size mismatch",
+        )
     for item in spec.get("tools", []):
         try:
-            proc = subprocess.run(item["cmd"], cwd=str(root), capture_output=True, timeout=timeout)
+            proc = subprocess.run(  # noqa: S603 -- command comes from the local evidence manifest
+                item["cmd"], cwd=str(root), capture_output=True, timeout=timeout
+            )
             text = (proc.stdout + proc.stderr).decode("utf-8", "replace")
         except (OSError, subprocess.TimeoutExpired) as exc:
-            report(False, "tool %s" % " ".join(item["cmd"]), str(exc))
+            report(False, "tool {}".format(" ".join(item["cmd"])), str(exc))
             continue
         ok = re.search(item.get("regex", "."), text) is not None
-        report(ok, "tool %s" % " ".join(item["cmd"]), text.strip()[:60])
+        report(ok, "tool {}".format(" ".join(item["cmd"])), text.strip()[:60])
     last = ""
     for step in spec.get("steps", []):
         try:
-            proc = subprocess.run(step["cmd"], cwd=str(root), capture_output=True,
-                                  timeout=step.get("timeout", timeout))
+            proc = subprocess.run(  # noqa: S603 -- command comes from the local evidence manifest
+                step["cmd"], cwd=str(root), capture_output=True, timeout=step.get("timeout", timeout)
+            )
             out = proc.stdout.decode("utf-8", "replace")
         except (OSError, subprocess.TimeoutExpired) as exc:
-            report(False, "step %s" % step.get("id", "?"), str(exc))
+            report(False, "step {}".format(step.get("id", "?")), str(exc))
             continue
         last = out
         reasons = []
         if proc.returncode != step.get("expect", {}).get("exit", 0):
-            reasons.append("exit %s" % proc.returncode)
+            reasons.append(f"exit {proc.returncode}")
         want = step.get("expect", {}).get("sha256")
         got = hashlib.sha256(out.encode("utf-8")).hexdigest()
         if want and got != want:
-            reasons.append("stdout digest %s != recorded" % got[:16])
+            reasons.append(f"stdout digest {got[:16]} != recorded")
         regex = step.get("expect", {}).get("regex")
         if regex and re.search(regex, out) is None:
             reasons.append("required pattern missing")
-        report(not reasons, "step %s digest=%s" % (step.get("id", "?"), got[:16]), "; ".join(reasons))
+        report(not reasons, "step {} digest={}".format(step.get("id", "?"), got[:16]), "; ".join(reasons))
     final = spec.get("final", {})
     if final:
         reasons = []
@@ -139,14 +146,16 @@ def cmd_verify(manifest, timeout):
             elif digest_file(path) != final.get("sha256", digest_file(path)):
                 reasons.append("final file digest differs")
         report(not reasons, "final", "; ".join(reasons))
-    print("%d of %d checks passed" % (passed, checks))
+    print(f"{passed} of {checks} checks passed")
     return 0 if checks and passed == checks else 1
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Verify a writeup evidence manifest against local "
-                                                "artifacts and recorded digests, or redact a draft "
-                                                "before publication (no network access).")
+    parser = argparse.ArgumentParser(
+        description="Verify a writeup evidence manifest against local "
+        "artifacts and recorded digests, or redact a draft "
+        "before publication (no network access)."
+    )
     sub = parser.add_subparsers(dest="mode", required=True)
     verify_p = sub.add_parser("verify", help="re-check artifact digests, tool versions and step digests")
     verify_p.add_argument("manifest", type=Path)

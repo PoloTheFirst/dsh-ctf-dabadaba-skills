@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only forensic artifact triage helper (Python 3 stdlib only)."""
+
 from __future__ import annotations
 
 import argparse
@@ -86,7 +87,9 @@ def main() -> int:
     data = args.path.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     magic = detect_magic(data)
-    print(f"file={args.path.name} size={len(data)} sha256={digest[:16]}... magic={magic} entropy={shannon_entropy(data):.3f}")
+    print(
+        f"file={args.path.name} size={len(data)} sha256={digest[:16]}... magic={magic} entropy={shannon_entropy(data):.3f}"
+    )
     if data.startswith(b"\x89PNG\r\n\x1a\n"):
         inspect_png(data)
     elif data.startswith(b"\xff\xd8\xff"):

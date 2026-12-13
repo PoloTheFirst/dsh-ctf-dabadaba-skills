@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Bounded multi-layer encoding detector and decoder (Python 3 stdlib only)."""
+
 from __future__ import annotations
 
 import argparse
 import base64
 import codecs
+import contextlib
 import pathlib
 import re
 import sys
@@ -30,25 +32,23 @@ def try_decoders(text: str) -> list[tuple[str, bytes]]:
         candidates.append(("hex", bytes.fromhex(compact)))
 
     if re.fullmatch(r"[A-Z2-7=]{8,}", compact):
-        try:
-            padded = compact + "=" * ((8 - len(compact) % 8) % 8)
+        padded = compact + "=" * ((8 - len(compact) % 8) % 8)
+        with contextlib.suppress(Exception):
             candidates.append(("base32", base64.b32decode(padded, casefold=False)))
-        except Exception:
-            pass
 
     if re.fullmatch(r"[A-Za-z0-9+/=_-]{8,}", compact):
-        try:
-            padded = compact + "=" * ((4 - len(compact) % 4) % 4)
-            raw = base64.urlsafe_b64decode(padded) if ("-" in compact or "_" in compact) else base64.b64decode(padded)
+        padded = compact + "=" * ((4 - len(compact) % 4) % 4)
+        raw = (
+            base64.urlsafe_b64decode(padded)
+            if ("-" in compact or "_" in compact)
+            else base64.b64decode(padded)
+        )
+        with contextlib.suppress(Exception):
             candidates.append(("base64", raw))
-        except Exception:
-            pass
 
     if len(compact) >= 8 and all(33 <= ord(c) <= 117 for c in compact):
-        try:
+        with contextlib.suppress(Exception):
             candidates.append(("ascii85", base64.a85decode(compact)))
-        except Exception:
-            pass
 
     if "%" in text and re.search(r"%[0-9a-fA-F]{2}", text):
         unquoted = urllib.parse.unquote(text).encode("utf-8")

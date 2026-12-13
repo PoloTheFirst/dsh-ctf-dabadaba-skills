@@ -2,7 +2,7 @@
 
 ## 1. Copy-Ready 10-Section Writeup Template
 
-```markdown
+````markdown
 # <Event Name> — <Challenge Title>
 
 ## 1. Challenge Metadata
@@ -54,7 +54,7 @@
 
 ## 10. References
 - [<Primary Doc / RFC / Standard>](https://example.org) — retrieved YYYY-MM-DD
-```
+````
 
 ## 2. Deterministic Evidence Capture Commands
 

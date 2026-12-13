@@ -1,41 +1,48 @@
-## v1.8.1 (2026-12-11)
+## v1.8.2 (2026-12-13)
 
-# Documentation Accuracy: Helper Roster and Skill Highlights
+# Native lint profiles, a fail-closed CI gate and release-integrity restoration
+
+The plugin now ships the canonical Atelier lint profiles for its JavaScript, TypeScript, Python, JSON, CSS and Markdown sources, a combined CI gate that executes formatting, lint and tests without ignoring failures, and a single-release changelog with the required introduction. Governance and full lint findings return to zero for the 23-skill bundle.
 
 ### Added
 
-- `docs/AUDIT_REPORT.md` section 15 records this accuracy pass, the two documentation defects it closes, and the packaged-artefact check that proves the corrections ship inside the tarball.
+- Canonical `eslint.config.mjs` flat profile and `pyproject.toml` Ruff/mypy profile at the repository root, with the locked linter-dependency floors recorded in `package.json` and `pnpm-lock.yaml`.
+- `lint`, `test`, Ruff check, Ruff format-check and mypy steps in the combined GitHub Actions gate, which now runs formatting, lint and tests without `continue-on-error` or ignored failures.
+- `docs/prompts/v1.8.2/` archive with the pinned owner prompt for this release.
 
 ### Changed
 
-- `README.md` headline corrected from fifteen to **sixteen** bundled helper scripts, matching `skills/*/scripts/`.
-- `README.md` skill rows for `ctf-web` and `ctf-writeup` now describe what those skills actually ship: injection/auth/desync classes and the verified-only `flag_ledger.py`.
-- `docs/USER_GUIDE.md` prerequisite section rewritten from ten helpers to the sixteen that ship, with the classification corrected (ten read-only analyzers, three `--out` writers, `flag_ledger.py`, and the two executors).
-- Release identity `1.8.1` / `1080100` across `package.json`, `version.txt`, `atelier.yaml`, all 23 skill frontmatter blocks, `README.md`, `docs/USER_GUIDE.md`, `docs/TOOL_CATALOG.md`, `docs/GUIDELINES.md`, `docs/AUDIT_REPORT.md` and `index.json`.
-- The `v1.8.0` changelog is archived verbatim as `docs/history/v1.8.0.md`.
+- Release identity `1.8.2` / `1080200` across `package.json`, `version.txt`, `atelier.yaml`, all 23 skill frontmatter blocks, `index.json`, `README.md`, the user guide, guidelines, tool catalog, audit report and the documentation registries.
+- The root changelog now carries only the active release; the shipped v1.8.1 record is preserved byte-for-byte as `docs/history/v1.8.1.md`.
+- Python helpers were reformatted with Ruff and aligned with the strict typing contract; JavaScript, TypeScript, Markdown, JSON and CSS sources lint clean under the canonical native profile.
+- `docs/FILE_INDEX.md`, the documentation catalog, the inventory and the version register were regenerated for the new release.
 
 ### Fixed
 
-- `docs/prompts/INDEX.md` advertised `tools/prompts_index.py --check` as its validation step, but that tool enumerates git-tracked files and `docs/prompts/local/` is gitignored by this repository's own rule, so the check could never pass. The index now states the real rule: the registry is checked against the working tree and the release contract is enforced by `scripts/validate-repo.mjs`.
-- The packaged tarball carried the pre-correction README and user guide; with this release the documents inside `dsh-ctf-dabadaba-skills-1.8.1.tgz` match the repository.
+- `ATELIER-POL-004`: restored the canonical native profiles and the zero-warning `eslint` command, and installed the locked linter dependencies.
+- `ATELIER-CI-001`: the workflow now executes executable formatting, lint and test steps.
+- `ATELIER-REL-001` and `ATELIER-REL-002`: the active changelog has the required introduction and exact footer, and the annotated release tag points at the release commit.
+- Percent-format style, exception hygiene, typing and Markdown label/heading findings across the bundled helpers and documents were fixed without weakening any test.
 
 ### Removed
 
-- None.
+- The unused `buildIndex` import in `scripts/validate-repo.mjs`.
 
 ### Tests
 
-- `pnpm run check` 25 passed / 0 failed, including the 150-line reference budget (68 references), the 23-skill frontmatter version check against `1.8.1`, and the changelog contract.
-- `node scripts/generate-index.mjs --check` up to date; `py_compile` over 16 helpers; `atelierctl governance audit --repo .` 9 passed / 0 failed; `atelier-daemon scan-secrets --all` clean.
+- `pnpm run test` (repository validation suite) — passing; observed counts recorded in section 16 of `docs/AUDIT_REPORT.md`.
+- `pnpm run lint` — zero errors under the canonical ESLint profile; `ruff check` and `mypy` — zero findings across 16 helpers; `ruff format --check` and `taplo format --check` — clean.
+- `atelierctl lint --all` — zero errors; `atelierctl governance audit --repo .` — zero failed checks; `atelier-daemon scan-secrets --all` — clean.
 
 ### Verified
 
-- Packed artefact inspected directly: `package/README.md` inside the tarball states sixteen helper scripts and sixty-eight reference guides. The user guide is repository documentation and is not part of the package payload (the `files` list ships `README.md`, `LICENSE` and `THIRD_PARTY_NOTICES.md` from the root).
-- `pnpm pack --dry-run` produces `dsh-ctf-dabadaba-skills-1.8.1.tgz`; the seven-command exit-0 gate passes on the release commit.
+- Local verification ran the pinned commands from the repository root on the release commit; the GitHub Actions workflow re-runs the same formatting, lint, type and validation gates on Ubuntu.
+- `git status` is clean apart from intentionally untracked local prompt archives; the six protected workstation drafts are outside this repository and unaffected.
+- No personal home paths, credential literals or private hosts are present in the changed files; the validator host-path scan reported zero findings.
 
 ### Known limitations
 
-- Documentation-only release: no skill, helper or plugin behaviour changed.
-- Historical audit sections 5-14 keep the counts that were true on their release dates; they are dated snapshots, not current claims.
+- The GitHub Actions runner is authoritative for the exact Ubuntu toolchain; local runs used the same commands and pinned dependency floors.
+- `ruff` and `mypy` cover the bundled standard-library helpers; CTF challenge artifacts are not executed by this release's gates.
 
-**Version code/name: 1080100 / 1.8.1.**
+**Version code/name: 1080200 / 1.8.2.**

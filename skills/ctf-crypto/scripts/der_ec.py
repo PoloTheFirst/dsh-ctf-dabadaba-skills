@@ -6,6 +6,7 @@ Pure Python 3 integer arithmetic: no crypto libraries, no network, deterministic
 that DER back, `order` returns #E = p + 1 for a j = 0 supersingular curve (a = 0, p % 3 == 2),
 and `verify` runs the ECDSA verification equation (u1*G + u2*Q).x mod n == r.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -103,9 +104,7 @@ def point_add(
     return (x3, (slope * (x1 - x3) - y1) % p)
 
 
-def point_mul(
-    point: tuple[int, int] | None, scalar: int, a: int, p: int
-) -> tuple[int, int] | None:
+def point_mul(point: tuple[int, int] | None, scalar: int, a: int, p: int) -> tuple[int, int] | None:
     result: tuple[int, int] | None = None
     addend = point
     while scalar > 0:
@@ -138,9 +137,7 @@ def specified_domain(p: int, a: int, b: int, gx: int, gy: int, n: int) -> bytes:
     )
 
 
-def ec_private_key(
-    p: int, a: int, b: int, gx: int, gy: int, n: int, d: int
-) -> tuple[bytes, tuple[int, int]]:
+def ec_private_key(p: int, a: int, b: int, gx: int, gy: int, n: int, d: int) -> tuple[bytes, tuple[int, int]]:
     if p <= 3 or n <= 0:
         raise EcError("p and n must be positive")
     if not on_curve(gx, gy, a, b, p):
@@ -155,7 +152,9 @@ def ec_private_key(
         _int(1),
         _octets(d.to_bytes(width, "big")),
         _explicit(0, specified_domain(p, a, b, gx, gy, n)),
-        _explicit(1, _bitstring(b"\x04" + public[0].to_bytes(width, "big") + public[1].to_bytes(width, "big"))),
+        _explicit(
+            1, _bitstring(b"\x04" + public[0].to_bytes(width, "big") + public[1].to_bytes(width, "big"))
+        ),
     )
     return der, public
 
@@ -170,7 +169,7 @@ def _read(buf: bytes, offset: int) -> tuple[int, bytes, int]:
         count = length & 0x7F
         if count == 0 or cursor + count > len(buf):
             raise EcError(f"bad DER length at offset {offset}")
-        length = int.from_bytes(buf[cursor:cursor + count], "big")
+        length = int.from_bytes(buf[cursor : cursor + count], "big")
         cursor += count
     end = cursor + length
     if end > len(buf):
@@ -209,7 +208,7 @@ def parse_ec_private_key(der: bytes) -> dict[str, int]:
         if len(bits) < 3 or bits[0] != 0x00 or bits[1] != 0x04 or (len(bits) - 2) % 2:
             raise EcError("publicKey must be an uncompressed 0x04 BIT STRING")
         half = (len(bits) - 2) // 2
-        public = (int.from_bytes(bits[2:2 + half], "big"), int.from_bytes(bits[2 + half:], "big"))
+        public = (int.from_bytes(bits[2 : 2 + half], "big"), int.from_bytes(bits[2 + half :], "big"))
     tag, domain, _ = _read(params, 0)
     _expect(0x30, tag, "SpecifiedECDomain")
 
@@ -242,8 +241,8 @@ def parse_ec_private_key(der: bytes) -> dict[str, int]:
         "p": int.from_bytes(p_bytes, "big"),
         "a": int.from_bytes(a_bytes, "big"),
         "b": int.from_bytes(b_bytes, "big"),
-        "gx": int.from_bytes(base[1:1 + half], "big"),
-        "gy": int.from_bytes(base[1 + half:], "big"),
+        "gx": int.from_bytes(base[1 : 1 + half], "big"),
+        "gy": int.from_bytes(base[1 + half :], "big"),
         "n": int.from_bytes(order_bytes, "big"),
         "d": int.from_bytes(d_bytes, "big"),
     }
@@ -297,7 +296,7 @@ def cmd_verify(args: argparse.Namespace) -> dict:
     if not on_curve(args.gx, args.gy, a, b, p):
         raise EcError("base point is not on the curve")
     if args.d is not None:
-        if not 0 < args.d:
+        if not args.d > 0:
             raise EcError("d must be positive")
         public = point_mul((args.gx, args.gy), args.d, a, p)
         if public is None:
@@ -315,9 +314,7 @@ def cmd_verify(args: argparse.Namespace) -> dict:
     w = pow(args.s, -1, n)
     u1 = args.z * w % n
     u2 = args.r * w % n
-    point = point_add(
-        point_mul((args.gx, args.gy), u1, a, p), point_mul(public, u2, a, p), a, p
-    )
+    point = point_add(point_mul((args.gx, args.gy), u1, a, p), point_mul(public, u2, a, p), a, p)
     if point is None:
         result["reason"] = "u1*G + u2*Q is the point at infinity"
         return result

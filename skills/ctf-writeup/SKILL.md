@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with sha256sum, git; optional asciinema, script, jq, pytest.
 metadata:
   category: writeup
-  version: "1.8.1"
+  version: "1.8.2"
   upstream: "CTF Tooling Atlas §20.9 & Appendix E (MIT, authored clean-room)"
 ---
 

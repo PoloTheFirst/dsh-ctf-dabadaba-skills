@@ -7,8 +7,8 @@
       "version": "current-source",
       "category": "release",
       "frozen": false,
-      "sha256": "8c9be9eb2be4602a4221e08914d71ea68e53e76db44d3962ed61ede2bd477daa",
-      "bytes": 2849
+      "sha256": "46d33d3207c31aa34f469fa999502e53a1a358d0174141844d0063b9ca415c47",
+      "bytes": 3658
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -25,8 +25,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "b313b905d33eb58db80b1d07ed936fe41b741736eda5432965dc0a977cc148e7",
-      "bytes": 39940
+      "sha256": "da57fa7f916793b78327e3b0d3a789f5764e178753ec7f8e4fd49c1f45c75947",
+      "bytes": 42154
     },
     {
       "path": "docs/GUIDELINES.md",
@@ -34,7 +34,7 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "ecd790820ed0535e7b1503da7b4fce9375e043b59fe2d84d4446f9721602399c",
+      "sha256": "ed0b37ad2cc546e7e14f4ebb28d788aee6801d7daad4ece510ed98463eaf87cd",
       "bytes": 3977
     },
     {
@@ -43,7 +43,7 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "c32ade57416457492431cef4c2ac12578469928665e2ccf8cc58bad9ed55599d",
+      "sha256": "9f5deb2d480a1ade1e207240429c20aaedf1354209bb82537b307e47b29c0f00",
       "bytes": 17692
     },
     {
@@ -52,7 +52,7 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "d6cebbb51694cfc53e3f629e2271f0caa233a26fc12f20e66023d185ac523ab3",
+      "sha256": "b3b420a2ae46cb4005e2a8177b2d5770393f7f54619df7bf7526b20f98fac9aa",
       "bytes": 6924
     },
     {
@@ -61,8 +61,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "406af94f45b55ef6da0775250e0aeae1a9836cac5914debb137a35bbc43ebedc",
-      "bytes": 6067
+      "sha256": "2132858a73c793b08dd3edbe18bd2b2d54421ea7fcecbda4dffe88f5aa2c1e28",
+      "bytes": 7589
     },
     {
       "path": "docs/_meta/versions.json",
@@ -70,8 +70,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "7eaf9747a57839ef8e66fc65b587285e5e2b4902749cd6fc29d79796c83a861e",
-      "bytes": 2562
+      "sha256": "b255e311827f1a764fd0dd5b5b3386b5f3be4d36187bb08d9aa91c342715c0c6",
+      "bytes": 2725
     },
     {
       "path": "docs/history/v1.0.0.md",
@@ -182,13 +182,22 @@
       "bytes": 3483
     },
     {
+      "path": "docs/history/v1.8.1.md",
+      "version": "1.8.1",
+      "category": "release",
+      "frozen": true,
+      "originalPath": "docs/history/v1.8.1.md",
+      "sha256": "8c9be9eb2be4602a4221e08914d71ea68e53e76db44d3962ed61ede2bd477daa",
+      "bytes": 2849
+    },
+    {
       "path": "docs/prompts/INDEX.md",
       "originalPath": "docs/prompts/INDEX.md",
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "3accaf994b1e2a7020f3e9f528b9556c8d96511dd180800b2705c8b9ea02b61d",
-      "bytes": 7730
+      "sha256": "5724f5faea962ca9c0434ab5573954a6e6b39a4896cbb24b376826bcf2b42c88",
+      "bytes": 7942
     },
     {
       "path": "docs/prompts/v1.8.1/01-governance-follow-up.md",
@@ -207,6 +216,24 @@
       "frozen": false,
       "sha256": "3d93095cf3f3a1ffc4a98947fb936c3d4aab1e1329e1168abe2b31c85edf4442",
       "bytes": 607
+    },
+    {
+      "path": "docs/prompts/v1.8.2/01-governance-cleanup-release.md",
+      "version": "1.8.2",
+      "category": "governance",
+      "frozen": true,
+      "originalPath": "docs/prompts/v1.8.2/01-governance-cleanup-release.md",
+      "sha256": "1703cf5d393ce1eded34b935d3fa52785741b778283d0d692e41e5ef05ef6da4",
+      "bytes": 3280
+    },
+    {
+      "path": "docs/prompts/v1.8.2/INDEX.md",
+      "version": "1.8.2",
+      "category": "governance",
+      "frozen": false,
+      "originalPath": "docs/prompts/v1.8.2/INDEX.md",
+      "sha256": "b93ab3b7ae944f3de53056951f0ec8c807764da23b6b02dbd6b8ced8a57376c4",
+      "bytes": 545
     }
   ]
 }

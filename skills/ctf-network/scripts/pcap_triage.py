@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Zero-dependency PCAP / PCAPNG header, link-layer, and packet counter (Python 3 stdlib)."""
+
 from __future__ import annotations
 
 import argparse
@@ -45,7 +46,9 @@ def inspect_pcap(data: bytes, endian: str, nano: bool) -> None:
         total_bytes += incl_len
         pos += incl_len
     dur = (last_ts - first_ts) if (first_ts is not None and last_ts is not None) else 0.0
-    print(f"format=PCAP v{maj}.{minv} endian={'LE' if endian == '<' else 'BE'} snaplen={snaplen} link={LINKTYPES.get(link, link)}")
+    print(
+        f"format=PCAP v{maj}.{minv} endian={'LE' if endian == '<' else 'BE'} snaplen={snaplen} link={LINKTYPES.get(link, link)}"
+    )
     print(f"packets={count} captured_bytes={total_bytes} duration={dur:.3f}s")
 
 

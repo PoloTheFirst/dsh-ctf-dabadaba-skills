@@ -4,6 +4,7 @@
 The disassembler is a static byte walker over an opcode table: this helper never
 imports pickle and never calls pickle.loads, so hostile input is never executed.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -21,28 +22,74 @@ L1, L4 = "l1", "l4"
 WIDTH = {U1: 1, U2: 2, U4: 4, U8: 8, S1: 1, S4: 4, S8: 8, B1: 1, B4: 4, B8: 8, L1: 1, L4: 4}
 
 _TABLE = (
-    ("(", "MARK", NONE), (".", "STOP", NONE), ("0", "POP", NONE), ("1", "POP_MARK", NONE),
-    ("2", "DUP", NONE), ("F", "FLOAT", LINE), ("I", "INT", LINE), ("J", "BININT", I4),
-    ("K", "BININT1", U1), ("L", "LONG", LINE), ("M", "BININT2", U2), ("N", "NONE", NONE),
-    ("P", "PERSID", LINE), ("Q", "BINPERSID", NONE), ("R", "REDUCE", NONE),
-    ("S", "STRING", LINE), ("T", "BINSTRING", S4), ("U", "SHORT_BINSTRING", S1),
-    ("V", "UNICODE", LINE), ("X", "BINUNICODE", S4), ("a", "APPEND", NONE),
-    ("b", "BUILD", NONE), ("c", "GLOBAL", LINE2), ("d", "DICT", NONE),
-    ("}", "EMPTY_DICT", NONE), ("e", "APPENDS", NONE), ("g", "GET", LINE),
-    ("h", "BINGET", U1), ("i", "INST", LINE2), ("j", "LONG_BINGET", U4),
-    ("l", "LIST", NONE), ("]", "EMPTY_LIST", NONE), ("o", "OBJ", NONE),
-    ("p", "PUT", LINE), ("q", "BINPUT", U1), ("r", "LONG_BINPUT", U4),
-    ("s", "SETITEM", NONE), ("t", "TUPLE", NONE), (")", "EMPTY_TUPLE", NONE),
-    ("u", "SETITEMS", NONE), ("G", "BINFLOAT", F8), ("\x80", "PROTO", U1),
-    ("\x81", "NEWOBJ", NONE), ("\x82", "EXT1", U1), ("\x83", "EXT2", U2),
-    ("\x84", "EXT4", U4), ("\x85", "TUPLE1", NONE), ("\x86", "TUPLE2", NONE),
-    ("\x87", "TUPLE3", NONE), ("\x88", "NEWTRUE", NONE), ("\x89", "NEWFALSE", NONE),
-    ("\x8a", "LONG1", L1), ("\x8b", "LONG4", L4), ("\x8c", "SHORT_BINUNICODE", S1),
-    ("\x8d", "BINUNICODE8", S8), ("\x8e", "BINBYTES8", B8), ("\x8f", "EMPTY_SET", NONE),
-    ("\x90", "ADDITEMS", NONE), ("\x91", "FROZENSET", NONE), ("\x92", "NEWOBJ_EX", NONE),
-    ("\x93", "STACK_GLOBAL", NONE), ("\x94", "MEMOIZE", NONE), ("\x95", "FRAME", U8),
-    ("\x96", "BYTEARRAY8", B8), ("\x97", "NEXT_BUFFER", NONE),
-    ("\x98", "READONLY_BUFFER", NONE), ("B", "BINBYTES", B4), ("C", "SHORT_BINBYTES", B1),
+    ("(", "MARK", NONE),
+    (".", "STOP", NONE),
+    ("0", "POP", NONE),
+    ("1", "POP_MARK", NONE),
+    ("2", "DUP", NONE),
+    ("F", "FLOAT", LINE),
+    ("I", "INT", LINE),
+    ("J", "BININT", I4),
+    ("K", "BININT1", U1),
+    ("L", "LONG", LINE),
+    ("M", "BININT2", U2),
+    ("N", "NONE", NONE),
+    ("P", "PERSID", LINE),
+    ("Q", "BINPERSID", NONE),
+    ("R", "REDUCE", NONE),
+    ("S", "STRING", LINE),
+    ("T", "BINSTRING", S4),
+    ("U", "SHORT_BINSTRING", S1),
+    ("V", "UNICODE", LINE),
+    ("X", "BINUNICODE", S4),
+    ("a", "APPEND", NONE),
+    ("b", "BUILD", NONE),
+    ("c", "GLOBAL", LINE2),
+    ("d", "DICT", NONE),
+    ("}", "EMPTY_DICT", NONE),
+    ("e", "APPENDS", NONE),
+    ("g", "GET", LINE),
+    ("h", "BINGET", U1),
+    ("i", "INST", LINE2),
+    ("j", "LONG_BINGET", U4),
+    ("l", "LIST", NONE),
+    ("]", "EMPTY_LIST", NONE),
+    ("o", "OBJ", NONE),
+    ("p", "PUT", LINE),
+    ("q", "BINPUT", U1),
+    ("r", "LONG_BINPUT", U4),
+    ("s", "SETITEM", NONE),
+    ("t", "TUPLE", NONE),
+    (")", "EMPTY_TUPLE", NONE),
+    ("u", "SETITEMS", NONE),
+    ("G", "BINFLOAT", F8),
+    ("\x80", "PROTO", U1),
+    ("\x81", "NEWOBJ", NONE),
+    ("\x82", "EXT1", U1),
+    ("\x83", "EXT2", U2),
+    ("\x84", "EXT4", U4),
+    ("\x85", "TUPLE1", NONE),
+    ("\x86", "TUPLE2", NONE),
+    ("\x87", "TUPLE3", NONE),
+    ("\x88", "NEWTRUE", NONE),
+    ("\x89", "NEWFALSE", NONE),
+    ("\x8a", "LONG1", L1),
+    ("\x8b", "LONG4", L4),
+    ("\x8c", "SHORT_BINUNICODE", S1),
+    ("\x8d", "BINUNICODE8", S8),
+    ("\x8e", "BINBYTES8", B8),
+    ("\x8f", "EMPTY_SET", NONE),
+    ("\x90", "ADDITEMS", NONE),
+    ("\x91", "FROZENSET", NONE),
+    ("\x92", "NEWOBJ_EX", NONE),
+    ("\x93", "STACK_GLOBAL", NONE),
+    ("\x94", "MEMOIZE", NONE),
+    ("\x95", "FRAME", U8),
+    ("\x96", "BYTEARRAY8", B8),
+    ("\x97", "NEXT_BUFFER", NONE),
+    ("\x98", "READONLY_BUFFER", NONE),
+    ("B", "BINBYTES", B4),
+    ("C", "SHORT_BINBYTES", B1),
 )
 OPCODES = {char: (name, kind) for char, name, kind in _TABLE}
 BY_NAME = {name: (char, kind) for char, name, kind in _TABLE}
@@ -58,7 +105,7 @@ class PickleError(ValueError):
 def _take(data: bytes, pos: int, size: int, what: str) -> tuple[bytes, int]:
     if size < 0 or pos + size > len(data):
         raise PickleError(f"truncated {what} payload at offset {pos}")
-    return data[pos:pos + size], pos + size
+    return data[pos : pos + size], pos + size
 
 
 def _read_line(data: bytes, pos: int) -> tuple[str, int]:
@@ -264,8 +311,15 @@ def scan_callables(data: bytes) -> list[dict]:
     stack: list = []
     memo: dict = {}
     refs: list[dict] = []
-    string_ops = ("SHORT_BINUNICODE", "BINUNICODE", "BINUNICODE8", "UNICODE",
-                  "SHORT_BINSTRING", "BINSTRING", "STRING")
+    string_ops = (
+        "SHORT_BINUNICODE",
+        "BINUNICODE",
+        "BINUNICODE8",
+        "UNICODE",
+        "SHORT_BINSTRING",
+        "BINSTRING",
+        "STRING",
+    )
     for op in ops:
         name = op["opcode"]
         if name == "GLOBAL":
@@ -387,15 +441,17 @@ def cmd_build(args: argparse.Namespace) -> int:
     if args.out:
         pathlib.Path(args.out).write_bytes(data)
     ops, trailing = disassemble(data)
-    _emit({
-        "ok": True,
-        "protocol": 2 if protocol is None else protocol,
-        "length": len(data),
-        "bytes_hex": data.hex(),
-        "ops": ops,
-        "trailing_bytes": trailing,
-        "out": args.out,
-    })
+    _emit(
+        {
+            "ok": True,
+            "protocol": 2 if protocol is None else protocol,
+            "length": len(data),
+            "bytes_hex": data.hex(),
+            "ops": ops,
+            "trailing_bytes": trailing,
+            "out": args.out,
+        }
+    )
     return 0
 
 
@@ -414,21 +470,25 @@ def cmd_allowlist(args: argparse.Namespace) -> int:
     for ref in scan_callables(data):
         target = ref["target"]
         permitted = target is not None and _matches(target, allowed)
-        entries.append({
-            "offset": ref["offset"],
-            "opcode": ref["opcode"],
-            "target": target,
-            "allowed": permitted,
-        })
+        entries.append(
+            {
+                "offset": ref["offset"],
+                "opcode": ref["opcode"],
+                "target": target,
+                "allowed": permitted,
+            }
+        )
         if not permitted:
             blocked.append(target)
-    _emit({
-        "ok": not blocked,
-        "length": len(data),
-        "allowed": allowed,
-        "callables": entries,
-        "blocked": blocked,
-    })
+    _emit(
+        {
+            "ok": not blocked,
+            "length": len(data),
+            "allowed": allowed,
+            "callables": entries,
+            "blocked": blocked,
+        }
+    )
     return 0 if not blocked else 1
 
 

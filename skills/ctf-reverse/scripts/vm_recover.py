@@ -12,6 +12,7 @@ Effects: set reg/val, store addr/val, push val, pop reg, out val, read reg,
 jmp addr, jnz val/addr, halt. `read` consumes one byte of --input and is the
 branch point for `search`.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -86,7 +87,7 @@ class Spec:
 
 
 class State:
-    __slots__ = ("pc", "regs", "stack", "mem", "data", "pos", "out")
+    __slots__ = ("data", "mem", "out", "pc", "pos", "regs", "stack")
 
     def __init__(self, pc: int = 0) -> None:
         self.pc = pc
@@ -97,7 +98,7 @@ class State:
         self.pos = 0
         self.out: list[int] = []
 
-    def clone(self) -> "State":
+    def clone(self) -> State:
         copy = State(self.pc)
         copy.regs = dict(self.regs)
         copy.stack = list(self.stack)
@@ -130,7 +131,7 @@ def decode(blob: bytes, spec: Spec, pc: int) -> tuple[str, list[int], int]:
     operands = []
     cursor = pc + 1
     for operand_width in widths:
-        operands.append(int.from_bytes(blob[cursor:cursor + operand_width], "big"))
+        operands.append(int.from_bytes(blob[cursor : cursor + operand_width], "big"))
         cursor += operand_width
     return name, operands, width
 
@@ -224,7 +225,7 @@ def advance(
     spec: Spec,
     limit: int,
     goal: dict | None = None,
-    trace: list | None = None,
+    trace: list | collections.deque | None = None,
 ) -> tuple[str, int]:
     steps = 0
     while steps < limit:
@@ -235,7 +236,14 @@ def advance(
         except Halt:
             if trace is not None:
                 halted = state.pc
-                trace.append({"step": steps + 1, "pc": halted, "op": decode(blob, spec, halted)[0], "regs": dict(state.regs)})
+                trace.append(
+                    {
+                        "step": steps + 1,
+                        "pc": halted,
+                        "op": decode(blob, spec, halted)[0],
+                        "regs": dict(state.regs),
+                    }
+                )
             return "halt", steps + 1
         except Blocked:
             return "blocked", steps
@@ -359,7 +367,7 @@ def cmd_search(args: argparse.Namespace) -> dict:
         state, fed = queue.popleft()
         state.data = fed
         state.pos = len(fed)
-        status, steps = advance(state, blob, spec, args.max_steps, goal)
+        status, _steps = advance(state, blob, spec, args.max_steps, goal)
         expanded += 1
         if status == "goal" or (status == "halt" and "halt" in goal):
             _, replay_steps, path = _replay(blob, spec, fed, args.max_steps)

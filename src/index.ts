@@ -181,7 +181,7 @@ export function parseSkillDocument(raw: string, expectedDirName: string): Parsed
   if (match?.[1] === undefined) {
     throw new Error(`missing YAML frontmatter for "${expectedDirName}"`);
   }
-  const parsed = parse(match[1]);
+  const parsed: unknown = parse(match[1]);
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
     throw new Error(`invalid YAML frontmatter object for "${expectedDirName}"`);
   }
@@ -374,14 +374,17 @@ interface PromptRegistry {
 }
 
 export function apply(ctx: Context, config: PluginConfig = {}): void {
-  const providerName = config.providerName?.trim() || name;
+  const configuredProviderName = config.providerName?.trim();
+  const providerName = configuredProviderName === undefined || configuredProviderName === ''
+    ? name
+    : configuredProviderName;
   const skillsRoot = resolveBundledSkillsRoot(config.skillsDir);
   const reportedWarnings = new Set<string>();
 
   const warnOnce = (message: string): void => {
     if (reportedWarnings.has(message)) return;
     reportedWarnings.add(message);
-    ctx.logger?.warn(message);
+    ctx.logger.warn(message);
   };
 
   ctx.effect(function* () {

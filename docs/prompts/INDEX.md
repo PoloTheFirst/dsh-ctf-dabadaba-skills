@@ -51,3 +51,4 @@
   to be gitignored), so this registry is checked against the working tree; `tools/prompts_index.py` enumerates
   git-tracked files only and therefore cannot see `local/`. The release contract itself is enforced by
   `scripts/validate-repo.mjs`.
+| 32 | `v1.8.2/01-governance-cleanup-release.md` | 1.8.2 | 1080200 | Governance cleanup | archived | 2026-12-13 | [Native lint profiles, CI gate and release integrity](v1.8.2/INDEX.md) · verbatim owner prompt |

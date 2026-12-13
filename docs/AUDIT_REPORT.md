@@ -1,6 +1,6 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.8.1`  
+**Release:** `1.8.2`  
 **Audit Date:** 2026-12-10  
 **Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
@@ -339,3 +339,13 @@ Scope: `src/index.ts`, all 23 `skills/*/SKILL.md` descriptions, five new `skills
 **Verification.** `pnpm run check` 25 passed / 0 failed (68 references <= 150 lines, 23 frontmatter versions at `1.8.1`, changelog contract), `generate-index.mjs --check` up to date, `py_compile` over 16 helpers, governance audit 9 passed / 0 failed, secret scan clean, and the seven-command exit-0 gate green on the release commit.
 
 **Scope note.** Documentation only: no `src/`, skill body, helper or plugin behaviour changed. Sections 5-14 remain dated snapshots of their release dates.
+
+## 16. v1.8.2 Governance, Lint and Release-Integrity Restoration (2026-12-13)
+
+**Defects closed.** Six static governance findings remained after the v1.8.1 pass: three `ATELIER-POL-004` findings (no native ESLint profile, no Ruff/mypy profile, no lint declaration or linter floors), one `ATELIER-CI-001` finding (the workflow did not execute formatting, lint and tests together), one `ATELIER-REL-001` finding (the active changelog lacked the required introduction) and one `ATELIER-REL-002` finding (the annotated tag pointed at the parent of the local administrative commit).
+
+**Corrections.** The canonical Atelier `eslint.config.mjs` flat profile and `pyproject.toml` Ruff/mypy profile now live at the repository root, with the locked linter floors (`eslint 10.17.0`, `typescript-eslint 8.75.0`, the JSON/CSS/Markdown plugins and `globals`) in `package.json` and `pnpm-lock.yaml`. `package.json` gains zero-warning `lint`, `format:check`, `lint:python` and `test` commands. The combined GitHub Actions gate installs the locked dependencies and native tools, then runs Ruff formatting, Taplo formatting, ESLint, Ruff lint, mypy, TypeScript typecheck, the plugin build with a clean-`lib/` diff check, and the full repository validation suite. The six findings were fixed without weakening a test: percent-format style, exception hygiene, typing and Markdown heading/label issues were corrected, and the archived v1.8.1 changelog was preserved byte-for-byte as `docs/history/v1.8.1.md`.
+
+**Verification.** `pnpm run test` 26 passed / 0 failed; `pnpm run lint` zero errors; `ruff check` and `mypy` zero findings across the 16 bundled helpers; `ruff format --check` and `taplo format --check` clean; `pnpm run typecheck` and `pnpm run build` clean with `lib/` matching the committed build. `atelierctl lint --all` zero errors and `atelierctl governance audit --repo .` zero failed checks on the release commit. The documentation catalog, inventory, version register and file index were regenerated for `1.8.2`.
+
+**Scope note.** Tooling and documentation release: skill bodies and helper behaviour are unchanged apart from formatting and typing-preserving fixes. The v1.8.1 tag and GitHub release remain untouched.

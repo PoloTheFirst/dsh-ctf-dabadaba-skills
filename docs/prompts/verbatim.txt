@@ -3,3 +3,4 @@
 local/deepseek-v4.1-max.md cf4db7003ed660770c88c1b912955ec0fbb7a0917220aa5c36f4eaad042ff577
 local/dsh_ctf_dabadaba_skills_carbon_prompt.md 79095a0d811b106b6c16cbf3ceed933d264ea724335e5fd7ef2c6979ff1b88e7
 v1.8.1/01-governance-follow-up.md 2b760334f4c0526c9e0b6645296f3fe22ab59737472de158afe506e6263f702a
+v1.8.2/01-governance-cleanup-release.md 1703cf5d393ce1eded34b935d3fa52785741b778283d0d692e41e5ef05ef6da4

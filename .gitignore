@@ -24,3 +24,7 @@ __pycache__/
 *.log
 .DS_Store
 tmp/
+
+# Python linter caches
+.ruff_cache/
+.mypy_cache/

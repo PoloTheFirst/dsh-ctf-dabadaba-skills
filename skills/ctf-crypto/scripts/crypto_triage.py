@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Read-only cryptographic artifact triage helper (Python 3 stdlib only)."""
+
 from __future__ import annotations
 
 import argparse
 import base64
 import collections
+import contextlib
 import math
 import pathlib
 import re
@@ -56,15 +58,17 @@ def analyze_blob(raw: bytes) -> None:
     compact = re.sub(r"\s+", "", text)
     if re.fullmatch(r"[0-9a-fA-F]+", compact) and len(compact) % 2 == 0 and len(compact) >= 16:
         decoded = bytes.fromhex(compact)
-        print(f"hex_detected: {len(decoded)} bytes, entropy={shannon_entropy(decoded):.3f}, dup16={ecb_duplicates(decoded, 16)}")
+        print(
+            f"hex_detected: {len(decoded)} bytes, entropy={shannon_entropy(decoded):.3f}, dup16={ecb_duplicates(decoded, 16)}"
+        )
     elif re.fullmatch(r"[A-Za-z0-9+/=_-]+", compact) and len(compact) >= 16:
-        try:
-            padded = compact + "=" * ((4 - len(compact) % 4) % 4)
+        padded = compact + "=" * ((4 - len(compact) % 4) % 4)
+        with contextlib.suppress(Exception):
             decoded = base64.b64decode(padded, validate=False)
             if decoded:
-                print(f"base64_candidate: {len(decoded)} bytes, entropy={shannon_entropy(decoded):.3f}, dup16={ecb_duplicates(decoded, 16)}")
-        except Exception:
-            pass
+                print(
+                    f"base64_candidate: {len(decoded)} bytes, entropy={shannon_entropy(decoded):.3f}, dup16={ecb_duplicates(decoded, 16)}"
+                )
 
     ints = re.findall(r"\b\d{15,}\b", text)
     for idx, tok in enumerate(ints[:6], 1):

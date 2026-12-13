@@ -47,9 +47,9 @@ Generators, coroutines, and tracebacks all expose frames. From a frame, f_global
 
 ## 6. Building strings under a denylist
 
-- chr and bytes: ''.join(map(chr, [111, 115])) avoids literal letters.
+- chr and bytes: `''.join(map(chr, [111, 115]))` avoids literal letters.
 - Format: '{0}{1}'.format('o', 's') and '%c%c' % (111, 115).
-- Reverse and slice: 'so'[::-1].
+- Reverse and slice: `'so'[::-1]`.
 - getattr with a computed name: getattr(obj, '__cla' + 'ss__').
 - f-strings can nest expressions, and their inner expressions are a frequent AST-policy blind spot.
 

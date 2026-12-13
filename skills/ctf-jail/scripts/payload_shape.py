@@ -5,6 +5,7 @@ Checks length, alphabet, dot/whitespace bans and per-character power-of-two
 frequencies, and plans the shortest padding that makes every frequency a power
 of two.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -61,38 +62,48 @@ def evaluate(
     counts = char_counts(text)
     checks: list[dict] = []
     if max_len is not None:
-        checks.append({
-            "constraint": "max_len",
-            "ok": len(text) <= max_len,
-            "detail": f"{len(text)}/{max_len}",
-        })
+        checks.append(
+            {
+                "constraint": "max_len",
+                "ok": len(text) <= max_len,
+                "detail": f"{len(text)}/{max_len}",
+            }
+        )
     if alphabet is not None:
         extra = sorted(set(text) - set(alphabet))
-        checks.append({
-            "constraint": "alphabet",
-            "ok": not extra,
-            "detail": "disallowed=" + "".join(extra),
-        })
+        checks.append(
+            {
+                "constraint": "alphabet",
+                "ok": not extra,
+                "detail": "disallowed=" + "".join(extra),
+            }
+        )
     if no_dot:
-        checks.append({
-            "constraint": "no_dot",
-            "ok": "." not in text,
-            "detail": f"dot_count={text.count('.')}",
-        })
+        checks.append(
+            {
+                "constraint": "no_dot",
+                "ok": "." not in text,
+                "detail": f"dot_count={text.count('.')}",
+            }
+        )
     if no_whitespace:
         bad = sorted({char for char in text if char.isspace()})
-        checks.append({
-            "constraint": "no_whitespace",
-            "ok": not bad,
-            "detail": "whitespace=" + ",".join(repr(char) for char in bad),
-        })
+        checks.append(
+            {
+                "constraint": "no_whitespace",
+                "ok": not bad,
+                "detail": "whitespace=" + ",".join(repr(char) for char in bad),
+            }
+        )
     if freq_pow2:
         bad_counts = {char: count for char, count in counts.items() if not is_power_of_two(count)}
-        checks.append({
-            "constraint": "frequency_pow2",
-            "ok": not bad_counts,
-            "detail": "non_pow2=" + json.dumps(bad_counts, sort_keys=True),
-        })
+        checks.append(
+            {
+                "constraint": "frequency_pow2",
+                "ok": not bad_counts,
+                "detail": "non_pow2=" + json.dumps(bad_counts, sort_keys=True),
+            }
+        )
     return counts, checks
 
 
@@ -130,13 +141,15 @@ def cmd_check(args: argparse.Namespace) -> int:
         args.freq_pow2,
     )
     ok = all(check["ok"] for check in checks)
-    _emit({
-        "ok": ok,
-        "length": len(text),
-        "counts": counts,
-        "checks": checks,
-        "stripped_trailing_newline": stripped,
-    })
+    _emit(
+        {
+            "ok": ok,
+            "length": len(text),
+            "counts": counts,
+            "checks": checks,
+            "stripped_trailing_newline": stripped,
+        }
+    )
     return 0 if ok else 1
 
 
@@ -146,14 +159,16 @@ def cmd_powers(args: argparse.Namespace) -> int:
         raise PayloadError("cannot report character frequency for empty input")
     counts = char_counts(text)
     flags = {char: is_power_of_two(count) for char, count in counts.items()}
-    _emit({
-        "ok": True,
-        "length": len(text),
-        "counts": counts,
-        "power_of_two": flags,
-        "all_power_of_two": all(flags.values()),
-        "stripped_trailing_newline": stripped,
-    })
+    _emit(
+        {
+            "ok": True,
+            "length": len(text),
+            "counts": counts,
+            "power_of_two": flags,
+            "all_power_of_two": all(flags.values()),
+            "stripped_trailing_newline": stripped,
+        }
+    )
     return 0
 
 
@@ -162,16 +177,18 @@ def cmd_pad(args: argparse.Namespace) -> int:
     padding, targets = plan_padding(text, args.alphabet)
     padded = text + padding
     ok = args.max_len is None or len(padded) <= args.max_len
-    _emit({
-        "ok": ok,
-        "length": len(text),
-        "padded_length": len(padded),
-        "added": len(padding),
-        "padding": padding,
-        "padded": padded,
-        "targets": targets,
-        "stripped_trailing_newline": stripped,
-    })
+    _emit(
+        {
+            "ok": ok,
+            "length": len(text),
+            "padded_length": len(padded),
+            "added": len(padding),
+            "padding": padding,
+            "padded": padded,
+            "targets": targets,
+            "stripped_trailing_newline": stripped,
+        }
+    )
     return 0 if ok else 1
 
 
@@ -188,7 +205,9 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--alphabet", default=None, help="Exact set of allowed characters")
     check.add_argument("--no-dot", action="store_true", help="Reject a payload containing a dot")
     check.add_argument("--no-whitespace", action="store_true", help="Reject any whitespace character")
-    check.add_argument("--freq-pow2", action="store_true", help="Require every character count to be a power of two")
+    check.add_argument(
+        "--freq-pow2", action="store_true", help="Require every character count to be a power of two"
+    )
     check.set_defaults(handler=cmd_check)
 
     powers = sub.add_parser("powers", help="Report per-character frequency and power-of-two status")
