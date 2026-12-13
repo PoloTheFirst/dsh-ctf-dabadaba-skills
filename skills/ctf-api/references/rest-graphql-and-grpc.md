@@ -4,21 +4,21 @@
 
 ```bash
 # Inspect JSON response and follow JSON Pointer paths (RFC 6901)
-curl -sS https://target.local/api/v1/items | jq '.items[0]'
+curl -sS https://[REDACTED-HOST]/api/v1/items | jq '.items[0]'
 
 # Compare ETag / If-None-Match conditional requests (RFC 9110)
-curl -i -sS -H 'If-None-Match: "etag-value"' https://target.local/api/v1/profile
+curl -i -sS -H 'If-None-Match: "etag-value"' https://[REDACTED-HOST]/api/v1/profile
 
 # Inspect CORS preflight response cleanly
 curl -i -X OPTIONS -H "Origin: https://untrusted.example" \
-  -H "Access-Control-Request-Method: PUT" https://target.local/api/v1/profile
+  -H "Access-Control-Request-Method: PUT" https://[REDACTED-HOST]/api/v1/profile
 ```
 
 ## GraphQL Auditing
 
 ```bash
 # Check if introspection is enabled
-curl -sS -X POST https://target.local/graphql \
+curl -sS -X POST https://[REDACTED-HOST]/graphql \
   -H 'Content-Type: application/json' \
   -d '{"query":"{ __schema { types { name fields { name } } } }"}' | jq '.data.__schema.types[].name'
 ```
@@ -42,8 +42,8 @@ protoc --decode_raw < payload.bin
 ## WebSockets & Server-Sent Events (SSE)
 
 ```bash
-websocat -v ws://target.local:8080/ws
-curl -N -H "Accept: text/event-stream" https://target.local/events
+websocat -v ws://[REDACTED-HOST]:8080/ws
+curl -N -H "Accept: text/event-stream" https://[REDACTED-HOST]/events
 ```
 
 - Check WebSocket handshake `Origin` validation, per-message authorization (not just initial upgrade auth), and message schema validation.

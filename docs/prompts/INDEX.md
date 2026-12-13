@@ -1,9 +1,9 @@
 # Prompt & Plan Index (`dsh-ctf-dabadaba-skills`)
 
-> Registry of every planner brief, override, plan and audit dossier in this repository. Prompt bodies live in
+> Registry of every planner brief, override, plan and audit dossier in this repository. Private prompt bodies live in
 > `docs/prompts/local/`, which is gitignored on this public repository because they carry workstation paths and
 > training-run directories; the two raw owner prompts keep byte-exact SHA-256 pins in
-> [`verbatim.txt`](verbatim.txt) and are exempt from frontmatter injection. Every other file carries the canonical
+> [`verbatim.txt`](verbatim.txt) and are exempt from frontmatter injection. The later public audit excerpt is also pinned verbatim. Other archived planner records carry the canonical
 > YAML frontmatter (`project`, `version`, `internal_code`, `kind`, `status`, `date`, `agent`).
 
 | # | File | Version | Code | Kind | Status | Date | Summary |
@@ -38,6 +38,7 @@
 | 28 | `local/05-v1.6.0-halogen-local-peak-bridge.md` | `1.6.0` | `1060000` | `fix` | `completed` | 2026-12-10 | v1.6.0 halogen-local peak-hour bridge |
 | 29 | `local/06-v1.6.0-fix-stalled-halogen-pool.md` | `1.6.0` | `1060000` | `fix` | `completed` | 2026-12-10 | v1.6.0 stalled halogen pool: stale process tree, process-group timeouts |
 | 30 | `local/07-v1.6.0-settlement-prompt.md` | `1.6.0` | `1060000` | `upgrade` | `completed` | 2026-12-10 | v1.6.0 settlement - activation root-cause fix, Gate-0 smoke test and final h2h4 |
+| 31 | `v1.8.1/01-governance-follow-up.md` | 1.8.1 | 1080100 | Governance follow-up | archived | 2026-12-13 | [Post-release audit](v1.8.1/INDEX.md) · verbatim owner excerpt |
 
 ## Archive state
 

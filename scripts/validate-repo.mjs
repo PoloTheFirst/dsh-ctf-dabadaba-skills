@@ -92,6 +92,22 @@ function computeInternalVersionCode(version) {
   return code;
 }
 
+// The versioned authoring blueprint is supplied by Cockpit, outside the local inventory.
+function localBlueprintEntries(blueprint) {
+  const paths = blueprint?.skills;
+  const shared = 'skills/project-blueprint';
+  if (
+    blueprint?.version !== '1.11.0' ||
+    !Array.isArray(paths) ||
+    !paths.includes(shared) ||
+    new Set(paths).size !== paths.length ||
+    !paths.every((p) => typeof p === 'string' && /^skills\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p))
+  ) {
+    return null;
+  }
+  return paths.filter((p) => p !== shared);
+}
+
 function checkVersionSyncAndAtelier() {
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   const pubVersion = pkg.version;
@@ -211,13 +227,18 @@ function checkVersionSyncAndAtelier() {
   ].filter((p) => typeof p === 'string' && !p.includes('*') && !p.startsWith(':('));
 
   const missingDocs = declaredDocs.filter((rel) => !existsSync(join(ROOT, rel)));
-  const missingSkills = (atelier?.blueprint?.skills ?? []).filter(
+  const localEntries = localBlueprintEntries(atelier?.blueprint);
+  if (!localEntries) {
+    fail('atelier.yaml must declare project-blueprint 1.11.0 once and use unique local skill paths');
+    return { pubVersion, expectedCode };
+  }
+  const missingSkills = localEntries.filter(
     (rel) => !existsSync(join(ROOT, rel, 'SKILL.md')),
   );
   if (missingDocs.length || missingSkills.length) {
     fail(`atelier.yaml missing targets: docs=[${missingDocs.join(', ')}] skills=[${missingSkills.join(', ')}]`);
   } else {
-    pass(`All ${new Set(declaredDocs).size} explicit atelier.yaml docs and ${atelier.blueprint.skills.length} skills exist`);
+    pass(`All ${new Set(declaredDocs).size} explicit atelier.yaml docs and ${localEntries.length} local skills exist`);
   }
 
   return { pubVersion, expectedCode };
@@ -677,7 +698,7 @@ function checkDocsCounts(totalSkills) {
   if (!am) issues.push('AUDIT_REPORT missing shipped-catalog count');
   else if (Number(am[1]) !== totalSkills) issues.push(`AUDIT_REPORT catalog says ${am[1]} skills, filesystem has ${totalSkills}`);
   const atelier = parseYaml(readFileSync(join(ROOT, 'atelier.yaml'), 'utf8'));
-  const declared = atelier?.blueprint?.skills?.length ?? 0;
+  const declared = localBlueprintEntries(atelier?.blueprint)?.length;
   if (declared !== totalSkills) issues.push('atelier.yaml declares ' + declared + ' skills, filesystem has ' + totalSkills);
   if (issues.length > 0) {
     fail('Documentation count drift: ' + issues.join('; '));

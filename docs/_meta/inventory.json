@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "originals": [
+    {
+      "path": "CHANGELOG.md",
+      "originalPath": "CHANGELOG.md",
+      "version": "current-source",
+      "category": "release",
+      "frozen": false,
+      "sha256": "8c9be9eb2be4602a4221e08914d71ea68e53e76db44d3962ed61ede2bd477daa",
+      "bytes": 2849
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "originalPath": "docs/ARCHITECTURE.md",
+      "version": "current-source",
+      "category": "reference",
+      "frozen": false,
+      "sha256": "080673c24c36f8ab8d6887938a536d7ba7a2151d9d9c86450149b9381049ebd2",
+      "bytes": 3961
+    },
+    {
+      "path": "docs/AUDIT_REPORT.md",
+      "originalPath": "docs/AUDIT_REPORT.md",
+      "version": "current-source",
+      "category": "reference",
+      "frozen": false,
+      "sha256": "b313b905d33eb58db80b1d07ed936fe41b741736eda5432965dc0a977cc148e7",
+      "bytes": 39940
+    },
+    {
+      "path": "docs/GUIDELINES.md",
+      "originalPath": "docs/GUIDELINES.md",
+      "version": "current-source",
+      "category": "reference",
+      "frozen": false,
+      "sha256": "ecd790820ed0535e7b1503da7b4fce9375e043b59fe2d84d4446f9721602399c",
+      "bytes": 3977
+    },
+    {
+      "path": "docs/TOOL_CATALOG.md",
+      "originalPath": "docs/TOOL_CATALOG.md",
+      "version": "current-source",
+      "category": "reference",
+      "frozen": false,
+      "sha256": "c32ade57416457492431cef4c2ac12578469928665e2ccf8cc58bad9ed55599d",
+      "bytes": 17692
+    },
+    {
+      "path": "docs/USER_GUIDE.md",
+      "originalPath": "docs/USER_GUIDE.md",
+      "version": "current-source",
+      "category": "reference",
+      "frozen": false,
+      "sha256": "d6cebbb51694cfc53e3f629e2271f0caa233a26fc12f20e66023d185ac523ab3",
+      "bytes": 6924
+    },
+    {
+      "path": "docs/history/v1.0.0.md",
+      "originalPath": "docs/history/v1.0.0.md",
+      "version": "1.0.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "75101c43ac3f305550163adb89c8ca7271b40374679ca1a8ad1641ce2c4b96d5",
+      "bytes": 2785
+    },
+    {
+      "path": "docs/history/v1.1.0.md",
+      "originalPath": "docs/history/v1.1.0.md",
+      "version": "1.1.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "02938e3dbf5374449eb8757d3a21efc25075e9a5d3004a7da370ee6c37b67c14",
+      "bytes": 2737
+    },
+    {
+      "path": "docs/history/v1.2.0.md",
+      "originalPath": "docs/history/v1.2.0.md",
+      "version": "1.2.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "d41317d50abc911f174af13384779dffe561c260b985b3c5106d4ebeaf903834",
+      "bytes": 4709
+    },
+    {
+      "path": "docs/history/v1.3.0.md",
+      "originalPath": "docs/history/v1.3.0.md",
+      "version": "1.3.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "ff369304447f140a6405e72ba427820b5bc346a4a45a1c6d7e4845c18af82084",
+      "bytes": 3398
+    },
+    {
+      "path": "docs/history/v1.3.1.md",
+      "originalPath": "docs/history/v1.3.1.md",
+      "version": "1.3.1",
+      "category": "release",
+      "frozen": true,
+      "sha256": "70568e660628f0900e3b4e9411e6c28c948e756a8862c6d882efcdce2b378255",
+      "bytes": 3138
+    },
+    {
+      "path": "docs/history/v1.4.0.md",
+      "originalPath": "docs/history/v1.4.0.md",
+      "version": "1.4.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "1f55371e2dcfcf48f002464afd73cfc4b8810b433c8e41831fbaba8613afa5f8",
+      "bytes": 3583
+    },
+    {
+      "path": "docs/history/v1.5.0.md",
+      "originalPath": "docs/history/v1.5.0.md",
+      "version": "1.5.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "0ddc450d257b4b0d345a633cb275cdb7ba22ac57bc89abc05bf2ff7c7cd8e0c3",
+      "bytes": 4322
+    },
+    {
+      "path": "docs/history/v1.5.1.md",
+      "originalPath": "docs/history/v1.5.1.md",
+      "version": "1.5.1",
+      "category": "release",
+      "frozen": true,
+      "sha256": "ccacf1ce67ca3dd4fa6d28d4c5d532131d2ff1a2e129715f50f643fd8ff17670",
+      "bytes": 3565
+    },
+    {
+      "path": "docs/history/v1.6.0.md",
+      "originalPath": "docs/history/v1.6.0.md",
+      "version": "1.6.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "c057468fd9d4c400385760bb3fdcda7be5c33bb19816c644690a8f17f971b549",
+      "bytes": 5304
+    },
+    {
+      "path": "docs/history/v1.6.1.md",
+      "originalPath": "docs/history/v1.6.1.md",
+      "version": "1.6.1",
+      "category": "release",
+      "frozen": true,
+      "sha256": "918c6d065279616cedc320938c1efc92d3465ed1c2403b371cedb6efae72a074",
+      "bytes": 2348
+    },
+    {
+      "path": "docs/history/v1.7.0.md",
+      "originalPath": "docs/history/v1.7.0.md",
+      "version": "1.7.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "01e8a49bd84eea65137da0e7e1aff18ac2248b094bb7eb0ba59857033bd84b44",
+      "bytes": 3169
+    },
+    {
+      "path": "docs/history/v1.8.0.md",
+      "originalPath": "docs/history/v1.8.0.md",
+      "version": "1.8.0",
+      "category": "release",
+      "frozen": true,
+      "sha256": "b14a7c0dbf96d80fd1afe2beff5405c8c9cd1991e99aa943945ca7cc787eb66b",
+      "bytes": 3483
+    },
+    {
+      "path": "docs/prompts/INDEX.md",
+      "originalPath": "docs/prompts/INDEX.md",
+      "version": "current-source",
+      "category": "reference",
+      "frozen": false,
+      "sha256": "3accaf994b1e2a7020f3e9f528b9556c8d96511dd180800b2705c8b9ea02b61d",
+      "bytes": 7730
+    },
+    {
+      "path": "docs/prompts/v1.8.1/01-governance-follow-up.md",
+      "originalPath": "docs/prompts/v1.8.1/01-governance-follow-up.md",
+      "version": "1.8.1",
+      "category": "governance",
+      "frozen": true,
+      "sha256": "2b760334f4c0526c9e0b6645296f3fe22ab59737472de158afe506e6263f702a",
+      "bytes": 116
+    },
+    {
+      "path": "docs/prompts/v1.8.1/INDEX.md",
+      "originalPath": "docs/prompts/v1.8.1/INDEX.md",
+      "version": "1.8.1",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "3d93095cf3f3a1ffc4a98947fb936c3d4aab1e1329e1168abe2b31c85edf4442",
+      "bytes": 607
+    }
+  ]
+}

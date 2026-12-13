@@ -53,7 +53,7 @@ Sandboxed Jinja (Flask `SandboxedEnvironment`) blocks `__globals__`; look for `a
 - Reach: `127.0.0.1`, `localhost`, `[::1]`, `0.0.0.0`, decimal/octal IPs (`2130706433`, `0177.0.0.1`), and DNS names
   that resolve internally.
 - Cloud metadata: `http://169.254.169.254/latest/meta-data/iam/security-credentials/` (AWS),
-  `http://metadata.google.internal/computeMetadata/v1/` (GCP, needs `Metadata-Flavor: Google`).
+  `http://[REDACTED-HOST]/computeMetadata/v1/` (GCP, needs `Metadata-Flavor: Google`).
 - Protocol pivots: `gopher://host:6379/_<redis RESP>` for Redis, `gopher://host:3306/_` for MySQL, `dict://` for
   service banners; `file://` when the client supports it.
 - Redirect and parser bypasses: a 302 you control, `@`-userinfo, `#` fragments, and mixed-case schemes.

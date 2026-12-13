@@ -8,7 +8,9 @@ project:
 blueprint:
   archetype: ai-agents-skills-and-plugins
   tier: public-oss
+  version: "1.11.0"
   skills:
+    - skills/project-blueprint
     - skills/ctf-ai-ml
     - skills/ctf-api
     - skills/ctf-blockchain

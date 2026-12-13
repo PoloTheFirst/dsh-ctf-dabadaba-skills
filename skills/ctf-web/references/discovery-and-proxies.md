@@ -4,14 +4,14 @@
 
 ```bash
 # Fast directory, file, and virtual-host discovery (prefer ffuf/feroxbuster over legacy dirb)
-ffuf -u http://target.local/FUZZ -w wordlist.txt -mc 200,204,301,302,401,403 -t 25
-ffuf -u http://target.local -H "Host: FUZZ.target.local" -w subdomains.txt -fs <default-size>
-feroxbuster -u http://target.local -w wordlist.txt --depth 2 --no-state
+ffuf -u http://[REDACTED-HOST]/FUZZ -w wordlist.txt -mc 200,204,301,302,401,403 -t 25
+ffuf -u http://[REDACTED-HOST] -H "Host: FUZZ.target.local" -w subdomains.txt -fs <default-size>
+feroxbuster -u http://[REDACTED-HOST] -w wordlist.txt --depth 2 --no-state
 
 # Endpoint crawling, tech fingerprinting & parameter discovery
-katana -u http://target.local -d 2 -jc
-httpx -u http://target.local -title -tech-detect -status-code -content-length
-arjun -u http://target.local/api/search
+katana -u http://[REDACTED-HOST] -d 2 -jc
+httpx -u http://[REDACTED-HOST] -title -tech-detect -status-code -content-length
+arjun -u http://[REDACTED-HOST]/api/search
 ```
 
 - **CMS & Template Scanners (authorized lab only):** `nuclei` (specific template tags), `nikto`, `wpscan` (WordPress CTFs), and `git-dumper` (exposed `/.git/HEAD`).
