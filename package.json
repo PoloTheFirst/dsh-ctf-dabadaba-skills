@@ -1,6 +1,6 @@
 {
   "name": "dsh-ctf-dabadaba-skills",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "packageManager": "pnpm@12.25.1",
   "description": "Curated, AAIF-compliant CTF agent skills packaged as a DeepSeek Harness (DSH) Cordis plugin bundle.",
   "icon": "assets/icon-180.png",
@@ -56,7 +56,7 @@
   },
   "engines": {
     "node": ">=20.11.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0"
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0 || >=0.3.0-rc.0 <0.4.0-0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -70,16 +70,16 @@
     "lint:python": "ruff check -- skills/*/scripts/*.py && mypy --explicit-package-bases --ignore-missing-imports -- skills/*/scripts/*.py"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "~3.19.0",
+    "@deepseek-ai/schemastery": "~3.20.1",
     "yaml": "^2.4.2"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.1.0 || ^4.2.0-alpha.1",
-    "@deepseek-ai/dsh-skill": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0"
+    "@deepseek-ai/dsh-skill": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0 || >=0.3.0-rc.0 <0.4.0-0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0-alpha.1",
-    "@deepseek-ai/dsh-skill": "0.2.3-alpha.2",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-skill": "0.3.0-rc.3",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/css": "2.0.1",
     "@eslint/js": "10.0.1",

@@ -1,13 +1,20 @@
 {
   "schemaVersion": 1,
-  "current": "1.8.2",
+  "current": "1.8.3",
   "versions": [
+    {
+      "id": "1.8.3",
+      "versionName": "1.8.3",
+      "versionCode": 1080300,
+      "authorable": true,
+      "evidence": "v1.8.3 release commit"
+    },
     {
       "id": "1.8.2",
       "versionName": "1.8.2",
       "versionCode": 1080200,
-      "authorable": true,
-      "evidence": "v1.8.2 release commit"
+      "authorable": false,
+      "evidence": "v1.8.2 at 693c89a7f1bead39722effca7efc6ffb9ab99e34"
     },
     {
       "id": "1.8.1",

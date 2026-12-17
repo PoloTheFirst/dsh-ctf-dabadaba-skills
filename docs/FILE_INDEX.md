@@ -25,8 +25,11 @@ The [catalog](_meta/catalog.json) records the file sizes and SHA-256 hashes. The
 | `docs/history/v1.7.0.md` | Historical 1.7.0 |
 | `docs/history/v1.8.0.md` | Historical 1.8.0 |
 | `docs/history/v1.8.1.md` | Historical 1.8.1 |
+| `docs/history/v1.8.2.md` | Historical 1.8.2 |
 | `docs/prompts/INDEX.md` | Current |
 | `docs/prompts/v1.8.1/INDEX.md` | Post-release audit index |
 | `docs/prompts/v1.8.1/01-governance-follow-up.md` | Archived governance follow-up |
 | `docs/prompts/v1.8.2/INDEX.md` | Governance release index |
 | `docs/prompts/v1.8.2/01-governance-cleanup-release.md` | Archived governance-release prompt |
+| `docs/prompts/v1.8.3/INDEX.md` | Compatibility release index |
+| `docs/prompts/v1.8.3/01-dsh-0.3.0-rc3-compatibility.md` | Archived compatibility prompt |

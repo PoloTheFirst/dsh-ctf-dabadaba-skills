@@ -1,8 +1,8 @@
 # dsh-ctf-dabadaba-skills
 
-[![Release](https://img.shields.io/badge/release-v1.8.2-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.2)
+[![Release](https://img.shields.io/badge/release-v1.8.3-0ea5e9)](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.3)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
-[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2%2B-6366f1)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2%2B%20%7C%200.3.x-6366f1)](https://github.com/deepseek-ai/deepseek-harness)
 [![Agent Skills](https://img.shields.io/badge/AAIF-agentskills.io%20v1-f59e0b)](https://agentskills.io/)
 
 Curated, AAIF `agentskills.io`-compliant Capture The Flag (CTF) security analysis skills packaged as a ready-to-install **DeepSeek Harness (DSH)** Cordis plugin bundle—and directly usable as standalone `.dsh/skills/` or `.agents/skills/` directories.
@@ -27,7 +27,7 @@ Ships **23 scenario-driven skills**, **68 progressive reference guides**, **16 s
 
 ```bash
 # Install prebuilt release tarball (zero-build, recommended for CLI)
-dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.2/dsh-ctf-dabadaba-skills-1.8.2.tgz
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.3/dsh-ctf-dabadaba-skills-1.8.3.tgz
 
 # Or install directly from GitHub source
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-dabadaba-skills#main
@@ -50,7 +50,7 @@ pnpm install --frozen-lockfile && pnpm run check
 - **DSH Market (`dshmarket`):** Open **Plugins → Plugin Market** in DSH Desktop or `dsh web`, search for `dsh-ctf-dabadaba-skills` (submitted via `awesome-dsh-plugin`), and click **Install**.
 - **Prebuilt Release Tarball (CLI, zero build step):**
   ```bash
-  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.2/dsh-ctf-dabadaba-skills-1.8.2.tgz
+  dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.3/dsh-ctf-dabadaba-skills-1.8.3.tgz
   ```
 - **GitHub Source (CLI or DSH Desktop → Settings → Plugins → Repository source):**
   ```bash
@@ -73,11 +73,11 @@ cp -r skills/* ~/.dsh/skills/
 cp -r skills/* ./.agents/skills/
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed in v1.8.2: a governance release that restores the canonical native lint profiles, adds a fail-closed CI gate for formatting, lint and tests, and returns `atelierctl lint --all` and `atelierctl governance audit` to zero findings.
+See [CHANGELOG.md](CHANGELOG.md) for what changed in v1.8.3: the plugin now declares and loads on DeepSeek Harness 0.3.0-rc.3 (its engines and skill-peer ranges cover the 0.3.0 release candidates and stable line), with the dev toolchain moved to the matching dsh-skill, cordis and schemastery releases.
 
 ---
 
-## Curated Skill Catalog (`v1.8.2`)
+## Curated Skill Catalog (`v1.8.3`)
 
 See [docs/TOOL_CATALOG.md](docs/TOOL_CATALOG.md) for the complete 400+ tool cross-reference, Atlas smoke-test script, and Kali/Arch/Debian/Python install commands.
 

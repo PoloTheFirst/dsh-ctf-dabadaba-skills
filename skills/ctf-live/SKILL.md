@@ -5,7 +5,7 @@ license: MIT
 compatibility: POSIX shell with git, docker, tmux, tcpdump/tshark, curl, jq; optional ansible, prometheus, grafana, suricata, zeek, osquery, fail2ban, parallel.
 metadata:
   category: live
-  version: "1.8.2"
+  version: "1.8.3"
   upstream: "CTF Tooling Atlas (MIT, authored clean-room)"
 ---
 

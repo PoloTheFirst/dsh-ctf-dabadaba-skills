@@ -39,6 +39,8 @@
 | 29 | `local/06-v1.6.0-fix-stalled-halogen-pool.md` | `1.6.0` | `1060000` | `fix` | `completed` | 2026-12-10 | v1.6.0 stalled halogen pool: stale process tree, process-group timeouts |
 | 30 | `local/07-v1.6.0-settlement-prompt.md` | `1.6.0` | `1060000` | `upgrade` | `completed` | 2026-12-10 | v1.6.0 settlement - activation root-cause fix, Gate-0 smoke test and final h2h4 |
 | 31 | `v1.8.1/01-governance-follow-up.md` | 1.8.1 | 1080100 | Governance follow-up | archived | 2026-12-13 | [Post-release audit](v1.8.1/INDEX.md) · verbatim owner excerpt |
+| 32 | `v1.8.2/01-governance-cleanup-release.md` | 1.8.2 | 1080200 | Governance cleanup | archived | 2026-12-13 | [Native lint profiles, CI gate and release integrity](v1.8.2/INDEX.md) · verbatim owner prompt |
+| 33 | `v1.8.3/01-dsh-0.3.0-rc3-compatibility.md` | 1.8.3 | 1080300 | Compatibility | archived | 2026-12-17 | [DSH 0.3.0-rc.3 compatibility](v1.8.3/INDEX.md) · owner request excerpt |
 
 ## Archive state
 
@@ -51,4 +53,3 @@
   to be gitignored), so this registry is checked against the working tree; `tools/prompts_index.py` enumerates
   git-tracked files only and therefore cannot see `local/`. The release contract itself is enforced by
   `scripts/validate-repo.mjs`.
-| 32 | `v1.8.2/01-governance-cleanup-release.md` | 1.8.2 | 1080200 | Governance cleanup | archived | 2026-12-13 | [Native lint profiles, CI gate and release integrity](v1.8.2/INDEX.md) · verbatim owner prompt |

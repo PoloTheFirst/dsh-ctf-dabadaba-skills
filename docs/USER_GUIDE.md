@@ -1,6 +1,6 @@
 # User Guide
 
-Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.8.2`).
+Complete installation, prerequisite setup, configuration, verification, and troubleshooting guide for `dsh-ctf-dabadaba-skills` (`v1.8.3`).
 
 ---
 
@@ -8,7 +8,7 @@ Complete installation, prerequisite setup, configuration, verification, and trou
 
 | Requirement | Minimum Version | Check Command |
 | :--- | :--- | :--- |
-| DeepSeek Harness (`@deepseek-ai/dsh`) | `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0` (verified `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3`, `0.2.9`) | `dsh --version` |
+| DeepSeek Harness (`@deepseek-ai/dsh`) | `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0 || >=0.3.0-rc.0 <0.4.0-0` (verified `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3`, `0.2.9`, `0.3.0-rc.3`) | `dsh --version` |
 | Node.js | `>=20.11.0` | `node --version` |
 | pnpm | `>=9` | `pnpm --version` |
 | Python 3 (for bundled scripts) | `>=3.10` | `python3 --version` |
@@ -51,7 +51,7 @@ For `ctf-blockchain`, install Foundry via `foundryup` (`forge`, `cast`, `anvil`)
 
 ```bash
 # Recommended: prebuilt GitHub Release tarball (zero build approval needed)
-dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.2/dsh-ctf-dabadaba-skills-1.8.2.tgz
+dsh plugin --profile web add https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/download/v1.8.3/dsh-ctf-dabadaba-skills-1.8.3.tgz
 
 # Or directly from GitHub main branch
 dsh plugin --profile web add github:PoloTheFirst/dsh-ctf-dabadaba-skills#main
@@ -156,7 +156,7 @@ In your profile's `cordis.patch.yml` (remember DSH replaces the `config` block r
 
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
-| Plugin skipped on boot with compatibility warning | Running DSH version outside `>=0.2.2-rc.1 <0.3.0` | Upgrade DSH or check `dsh --version`; review `dsh plugin --profile <name> allow-version <package@version> --dsh-version <exact> --accept-risk` only if intentionally testing an unlisted version. |
+| Plugin skipped on boot with compatibility warning | Running DSH version outside the declared range (`>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0 || >=0.3.0-rc.0 <0.4.0-0`) | Upgrade DSH or check `dsh --version`; review `dsh plugin --profile <name> allow-version <package@version> --dsh-version <exact> --accept-risk` only if intentionally testing an unlisted version. |
 | Skill missing from `/skill` menu | Disabled via `categories`, `disabledSkills`, or `overrides.<name>.userInvocable: false` | Check your profile's `cordis.patch.yml` and run `dsh --dump-config`. |
 | `skillsDir` throws on startup | Relative path supplied in `config.skillsDir` | Leave `skillsDir` unset (recommended) or pass an absolute path. |
 | Local model picks `ctf-misc` too often | Broad prompt with ambiguous wording | Start with `/ctf-triage` or set `overrides.ctf-misc.modelInvocable: false` to make `ctf-misc` explicit-only. |

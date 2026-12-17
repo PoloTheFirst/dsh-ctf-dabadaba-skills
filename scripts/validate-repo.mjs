@@ -721,9 +721,9 @@ function checkCompatibilityRanges() {
   const dshRange = pkg?.engines?.dsh;
   const skillPeer = pkg?.peerDependencies?.['@deepseek-ai/dsh-skill'];
   const cordisPeer = pkg?.peerDependencies?.['@deepseek-ai/cordis'];
-  const dshAccept = ['0.2.2-rc.5', '0.2.3-alpha.2', '0.2.3', '0.2.9'];
-  const dshReject = ['0.1.9', '0.2.1', '0.3.0-alpha.1', '0.3.0', '1.0.0'];
-  const cordisAccept = ['4.1.0', '4.2.0-alpha.1', '4.2.0-alpha.3', '4.2.0'];
+  const dshAccept = ['0.2.2-rc.5', '0.2.3-alpha.2', '0.2.3', '0.2.9', '0.3.0-rc.3', '0.3.0'];
+  const dshReject = ['0.1.9', '0.2.1', '0.3.0-alpha.1', '1.0.0'];
+  const cordisAccept = ['4.1.0', '4.2.0-alpha.1', '4.2.0-alpha.3', '4.2.0', '4.2.1'];
   const cordisReject = ['5.0.0'];
   const issues = [];
   const matrix = (label, range, accept, reject) => {
@@ -747,7 +747,7 @@ function checkCompatibilityRanges() {
   if (issues.length > 0) {
     fail('Compatibility ranges drift: ' + issues.join('; '));
   } else {
-    pass('Compatibility ranges accept DSH 0.2.2-rc.5/0.2.3-alpha.2/0.2.3/0.2.9 and cordis 4.1.0/4.2.0-alpha.x, reject 0.1.9/0.2.1/0.3.0-alpha.1/0.3.0/1.0.0/5.0.0 (plain + includePrerelease)');
+    pass('Compatibility ranges accept DSH 0.2.2-rc.5/0.2.3-alpha.2/0.2.3/0.2.9/0.3.0-rc.3/0.3.0 and cordis 4.1.0/4.2.0-alpha.x/4.2.1, reject 0.1.9/0.2.1/0.3.0-alpha.1/1.0.0/5.0.0 (plain + includePrerelease)');
   }
 }
 

@@ -1,8 +1,8 @@
 # Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
 
-**Release:** `1.8.2`  
+**Release:** `1.8.3`  
 **Audit Date:** 2026-12-10  
-**Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3` and `0.2.9`), AAIF `agentskills.io` v1  
+**Target Platform:** DeepSeek Harness (`@deepseek-ai/dsh` `>=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0 || >=0.3.0-rc.0 <0.4.0-0`, verified on `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3`, `0.2.9` and `0.3.0-rc.3`), AAIF `agentskills.io` v1  
 **License Posture:** Pure `MIT` (zero GPL/AGPL contamination; zero vendored copyleft engines)
 
 ---
@@ -98,7 +98,7 @@ Verified on `2026-12-06` via `pnpm run check` (`tsc --noEmit`, `tsc`, `node scri
 
 - [x] `atelier.yaml` validates cleanly against `schema_version: 1` (`atelier.schema.json`, strict `additionalProperties: false`).
 - [x] Every doc entrypoint declared in `atelier.yaml` (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/AUDIT_REPORT.md`, `docs/GUIDELINES.md`, `docs/TOOL_CATALOG.md`, `docs/USER_GUIDE.md`) and all 23 `skills/*/SKILL.md` paths exist on disk and match implemented code (0 Doc Drift).
-- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.8.0.md`.
+- [x] `package.json`, `README.md`, `skills/*/SKILL.md`, and Git tags (`v1.6.0`) keep standard SemVer, `atelier.yaml` enforces internal 7-digit code alignment, and `CHANGELOG.md` matches the canonical single-current-release seven-section format with archived history in `docs/history/v1.0.0.md` through `docs/history/v1.8.2.md`.
 - [x] All 23 `skills/*/SKILL.md` pass AAIF schema, the `<=150`-line validator cap, strict boolean DSH flag, relative link, and zero-host-path checks.
 - [x] All 3 custom SVGs (`docs/assets/architecture.svg`, `skill-map.svg`, `install-flow.svg`) pass strict XML well-formedness checks with zero external URLs/CDNs.
 - [x] All 10 bundled Python 3 scripts are executable, syntax-clean, portable, and pass `--help` plus a compile check; secret/PII/host-path scan passes with zero findings across all repository files.
@@ -349,3 +349,15 @@ Scope: `src/index.ts`, all 23 `skills/*/SKILL.md` descriptions, five new `skills
 **Verification.** `pnpm run test` 26 passed / 0 failed; `pnpm run lint` zero errors; `ruff check` and `mypy` zero findings across the 16 bundled helpers; `ruff format --check` and `taplo format --check` clean; `pnpm run typecheck` and `pnpm run build` clean with `lib/` matching the committed build. `atelierctl lint --all` zero errors and `atelierctl governance audit --repo .` zero failed checks on the release commit. The documentation catalog, inventory, version register and file index were regenerated for `1.8.2`.
 
 **Scope note.** Tooling and documentation release: skill bodies and helper behaviour are unchanged apart from formatting and typing-preserving fixes. The v1.8.1 tag and GitHub release remain untouched.
+
+## 17. v1.8.3 DeepSeek Harness 0.3.0-rc.3 Compatibility (2026-12-17)
+
+**Trigger.** The workstation moved to DSH 0.3.0-rc.3. At boot the runtime skipped this bundle: `Plugin dsh-ctf-dabadaba-skills@1.8.1 is incompatible with dsh 0.3.0-rc.3: requirements {"engines.dsh":">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0"}` (dsh-app-boot evaluates `engines.dsh` with `includePrerelease: true`, and `<0.3.0-0` excludes every 0.3.0 prerelease).
+
+**Change.** `engines.dsh` and the `@deepseek-ai/dsh-skill` peer gained `|| >=0.3.0-rc.0 <0.4.0-0`. The dev toolchain follows the runtime: `@deepseek-ai/dsh-skill` `0.3.0-rc.3`, `@deepseek-ai/cordis` `4.2.1`, `@deepseek-ai/schemastery` `~3.20.1`. The validator compatibility matrix accepts `0.3.0-rc.3`/`0.3.0` and cordis `4.2.1`, and still rejects `0.3.0-alpha.1`, `0.2.1`, `1.0.0` and cordis `5.0.0` under both plain and pre-release evaluation.
+
+**API review.** The `@deepseek-ai/dsh-skill` surface the plugin uses is additive between 0.2.3-alpha.2 and 0.3.0-rc.3 (`SkillResourceBase.host` and `SkillLookupOptions.host` are new optional fields; `BUNDLED_SKILL_RANK`, `isSkillName`, `SkillProvider` and `SkillRegistry` are unchanged), and the `systemPrompt.section({ name, order, text })` shape is unchanged, so `src/index.ts` needed no code change.
+
+**Verification.** Semver matrix green; `pnpm run typecheck`, `pnpm run build`, `pnpm run validate` (25/0), `pnpm run lint`, `pnpm run format:check`, `pnpm run lint:python` all pass; `atelierctl lint --repo .` 0 errors and governance audit 10/10; the packed tarball installed into a scratch profile on DSH 0.3.0-rc.3 boots with no `skipping profile bundle` warning for this plugin.
+
+**Limits.** No full solving session was run on DSH 0.3.0-rc.3, and other installed plugins with the old range (for example `@michengai/dsh-code-review@1.0.18`) remain skipped by the runtime independently.

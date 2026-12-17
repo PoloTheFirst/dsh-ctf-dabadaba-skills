@@ -5,7 +5,7 @@ license: MIT
 compatibility: curl, dig, whois, exiftool, jq, python3 >= 3.10; optional sherlock, maigret, blackbird, holehe, theHarvester, yt-dlp, ffmpeg, whisper, tesseract, isbnlib, python-stdnum, qgis.
 metadata:
   category: osint
-  version: "1.8.2"
+  version: "1.8.3"
   upstream: "ljagiello/ctf-skills, Ehekatl CTF Tools & CTF Tooling Atlas (MIT)"
 ---
 
