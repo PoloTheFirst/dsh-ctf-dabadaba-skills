@@ -1,23 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-labelledby="icon-title">
-  <title id="icon-title">DSH CTF Dabadaba Skills Icon</title>
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#1e293b" />
-    </linearGradient>
-    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#2dd4bf" />
-    </linearGradient>
-  </defs>
-  <rect width="180" height="180" rx="36" fill="url(#bgGrad)" />
-  <rect x="8" y="8" width="164" height="164" rx="30" fill="none" stroke="#334155" stroke-width="2.5" />
-  <!-- Shield contour -->
-  <path d="M 90 26 L 140 46 L 140 88 C 140 122 117 146 90 156 C 63 146 40 122 40 88 L 40 46 Z" fill="#0b1220" stroke="url(#shieldGrad)" stroke-width="5" stroke-linejoin="round" />
-  <!-- Flag pole & pennant inside shield -->
-  <line x1="69" y1="56" x2="69" y2="124" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" />
-  <path d="M 72 58 L 122 72 L 72 92 Z" fill="url(#shieldGrad)" />
-  <!-- Minimal CTF prompt chevrons -->
-  <path d="M 86 106 L 96 114 L 86 122" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <line x1="102" y1="122" x2="118" y2="122" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">DSH CTF Dabadaba Skills · flag and prompt</title>
+  <rect x="26" y="26" width="460" height="460" rx="109" fill="#482335"/>
+  <path d="M256 106q56 36 130 45v77q0 110-130 179-130-69-130-179v-77q74-9 130-45Z" fill="#80435c" stroke-width="14" stroke="#fedbe2" stroke-linejoin="round"/>
+  <path fill="#fffdf9" d="M201 166v142h14v-73l120-37-120-32Z"/>
+  <path d="m249 258 24 23-24 23m41 0h29" fill="none" stroke="#ffdfac" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
