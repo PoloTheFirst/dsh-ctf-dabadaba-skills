@@ -1,9 +1,12 @@
 <h1 align="center">DSH CTF Dabadaba Skills · Versions</h1>
 
-[Home](../README.md) · [Guides](README.md) · [Release guide](STATUS.md)
+<p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="FILE_INDEX.md">Files</a></p>
+
+[GitHub Latest · v1.8.3](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.3) · [Source 1.8.4-dev.1](../README.md)
 
 | Version | Build |
 | --- | ---: |
+| 1.8.4-dev.1 | 1080301 |
 | 1.8.3 | 1080300 |
 | 1.8.2 | 1080200 |
 | 1.8.1 | 1080100 |

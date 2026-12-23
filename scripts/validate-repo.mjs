@@ -125,6 +125,7 @@ function checkVersionSyncAndAtelier() {
   const allowedTop = new Set([
     'schema_version',
     'project',
+    'maintenance',
     'blueprint',
     'docs',
     'drift_rules',
@@ -134,10 +135,14 @@ function checkVersionSyncAndAtelier() {
     'governance',
   ]);
   const unknownTop = Object.keys(atelier ?? {}).filter((k) => !allowedTop.has(k));
-  if (atelier?.schema_version !== 1 || unknownTop.length > 0) {
-    fail(`atelier.yaml invalid schema_version or unknown keys: ${unknownTop.join(', ')}`);
+  if (atelier?.schema_version !== 2 || unknownTop.length > 0
+      || atelier.maintenance?.profile !== 'atelier-universe'
+      || atelier.maintenance?.release_track !== 'stable'
+      || atelier.maintenance?.docs_synced_version !== pubVersion
+      || atelier.maintenance?.standards?.icon !== pkg.icon) {
+    fail(`atelier.yaml invalid schema, maintenance identity or unknown keys: ${unknownTop.join(', ')}`);
   } else {
-    pass('atelier.yaml schema_version=1 and top-level keys match atelier.schema.json');
+    pass('atelier.yaml schema_version=2, release, documentation and icon match the package');
   }
 
   const versionSpecs = Array.isArray(atelier?.versions) ? atelier.versions : [];
@@ -884,22 +889,30 @@ function checkArtifactExclusion() {
 
 async function main() {
   console.log('=== dsh-ctf-dabadaba-skills Repository Verification ===');
+  const metadataOnly = process.argv.length === 3 && process.argv[2] === '--metadata-only';
+  if (process.argv.length > 2 && !metadataOnly) {
+    throw new Error('Expected no arguments or --metadata-only');
+  }
   const { pubVersion, expectedCode } = checkVersionSyncAndAtelier();
   const skillNames = checkSkills(pubVersion, expectedCode);
   checkScopedImportsAndBuild();
-  await checkCompiledPluginRuntime(skillNames.length);
+  if (!metadataOnly) await checkCompiledPluginRuntime(skillNames.length);
   checkIndex(skillNames, pubVersion);
   checkDocsCounts(skillNames.length);
   checkPromptArchiveHygiene();
   checkCompatibilityRanges();
   checkSvgs();
   checkMarketMetadata();
-  checkScripts();
-  checkAntiFlagLeak();
-  checkSkillVocabulary();
-  checkSkillBudget();
-  checkArtifactExclusion();
-  checkSecretsAndHostPaths();
+  if (metadataOnly) {
+    console.log('Package metadata only. Runtime, helper programs and repository-wide scans excluded.');
+  } else {
+    checkScripts();
+    checkAntiFlagLeak();
+    checkSkillVocabulary();
+    checkSkillBudget();
+    checkArtifactExclusion();
+    checkSecretsAndHostPaths();
+  }
 
   console.log(`\nSummary: ${passes.length} passed, ${failures.length} failed`);
   if (failures.length > 0) {

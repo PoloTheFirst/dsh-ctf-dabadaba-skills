@@ -1,6 +1,8 @@
 <h1 align="center">DSH CTF Dabadaba Skills · Release guide</h1>
 
-<p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a></p>
+<p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
+
+[GitHub Latest · v1.8.3](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.3) · [Source 1.8.4-dev.1](../README.md)
 
 ## [v1.8.3](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.3)
 
@@ -22,4 +24,4 @@ If the catalog and your local copy disagree, use the matching tagged documentati
 
 Use `gh api repos/{owner}/{repo}/releases/latest | python3 tools/docs/release_title.py --json` to check the actual title.
 
-Source **1.8.3** · Build **1080300**
+Unreleased source **1.8.4-dev.1** · Build **1080301**

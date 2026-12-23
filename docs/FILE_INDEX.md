@@ -1,6 +1,8 @@
 <h1 align="center">DSH CTF Dabadaba Skills · Files</h1>
 
-[Guides](README.md) · [Release guide](STATUS.md) · [Checksums](_meta/catalog.json)
+<p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
+
+[GitHub Latest · v1.8.3](https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.3) · [Source 1.8.4-dev.1](../README.md)
 
 | Tracked file | Record |
 |---|---|
@@ -33,3 +35,11 @@
 | `docs/prompts/v1.8.2/01-governance-cleanup-release.md` | Archived governance-release prompt |
 | `docs/prompts/v1.8.3/INDEX.md` | Compatibility release index |
 | `docs/prompts/v1.8.3/01-dsh-0.3.0-rc3-compatibility.md` | Archived compatibility prompt |
+| `docs/history/v1.8.3/CHANGELOG.md` | Archived |
+| `docs/prompts/v1.8.4-dev.1/INDEX.md` | Current |
+| `docs/prompts/v1.8.4-dev.1/01-development-checkpoint.md` | Current |
+| `docs/maintainers/CHANGELOG_GUIDELINES.md` | Current |
+| `docs/_meta/status.json` | Current |
+| `docs/README.md` | Current |
+| `docs/STATUS.md` | Current |
+| `docs/VERSIONS.md` | Current |

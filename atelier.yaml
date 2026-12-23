@@ -1,10 +1,27 @@
-schema_version: 1
+schema_version: 2
 project:
   id: dsh-ctf-dabadaba-skills
   name: DSH CTF Dabadaba Skills
   lifecycle: active
   github: PoloTheFirst/dsh-ctf-dabadaba-skills
   release_tag_pattern: "v*"
+  platform: cli_skill
+  expected_branch: main
+maintenance:
+  profile: atelier-universe
+  cadence: standard
+  purpose: ctf
+  release_track: stable
+  docs_synced_version: "1.8.4-dev.1"
+  standards:
+    backend: typescript
+    icon: assets/icon-180.png
+    design_system: native
+    agent_surface: harness
+    lint_profile: strict
+  components:
+    - {id: cordis-plugin, surface: library, version_rule: lockstep}
+    - {id: published-catalog, surface: content, version_rule: lockstep}
 blueprint:
   archetype: ai-agents-skills-and-plugins
   tier: public-oss
@@ -92,7 +109,7 @@ versions:
     file: package.json
     regex: '"version"\s*:\s*"([^"]+)"'
     transform: bcm_version_code
-    pattern: '^1080300$'
+    pattern: '^1080301$'
 couplings: []
 links:
   - label: GitHub Repository

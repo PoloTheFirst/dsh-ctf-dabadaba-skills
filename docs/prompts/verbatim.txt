@@ -5,3 +5,4 @@ local/dsh_ctf_dabadaba_skills_carbon_prompt.md 79095a0d811b106b6c16cbf3ceed933d2
 v1.8.1/01-governance-follow-up.md 2b760334f4c0526c9e0b6645296f3fe22ab59737472de158afe506e6263f702a
 v1.8.2/01-governance-cleanup-release.md 1703cf5d393ce1eded34b935d3fa52785741b778283d0d692e41e5ef05ef6da4
 v1.8.3/01-dsh-0.3.0-rc3-compatibility.md fde78949f2dc1004527008470bcba0a15b9fd914f5a43a9d8ba753e2b85e00b5
+v1.8.4-dev.1/01-development-checkpoint.md 134d0dd4f606eabce4b6effe5ff78f583993829be6c9c4736445701decea0df5

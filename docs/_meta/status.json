@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "facts": [
+    {
+      "subject": "Working version",
+      "value": "Unreleased development build 1.8.4-dev.1 (code 1080301)."
+    },
+    {
+      "subject": "Published version",
+      "value": "GitHub Latest remains [v1.8.3](history/v1.8.3/CHANGELOG.md)."
+    },
+    {
+      "subject": "Local verification",
+      "value": "The metadata review matched all 23 catalog entries, the version register and the approved 180-pixel icon. No plugin operation was run."
+    }
+  ],
+  "nextSteps": [
+    "Review the release against its original commit, notes and download checksums before publication."
+  ],
+  "reviewedOn": "2026-12-23",
+  "timeZone": "Asia/Hong_Kong"
+}
