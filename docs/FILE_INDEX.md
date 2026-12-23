@@ -1,6 +1,6 @@
-# Document inventory
+<h1 align="center">DSH CTF Dabadaba Skills · Files</h1>
 
-The [catalog](_meta/catalog.json) records the file sizes and SHA-256 hashes. The [version register](_meta/versions.json) lists the corresponding Git tags. Private prompt files remain outside the repository.
+[Guides](README.md) · [Release guide](STATUS.md) · [Checksums](_meta/catalog.json)
 
 | Tracked file | Record |
 |---|---|

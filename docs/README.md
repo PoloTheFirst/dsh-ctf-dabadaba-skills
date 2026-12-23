@@ -1,0 +1,19 @@
+<h1 align="center">DSH CTF Dabadaba Skills · Guides</h1>
+
+<p align="center"><a href="../README.md">Home</a> · <a href="STATUS.md">Release guide</a> · <a href="https://github.com/PoloTheFirst/dsh-ctf-dabadaba-skills/releases/tag/v1.8.3">Latest</a></p>
+
+## Start here
+
+| Task | Guide |
+| --- | --- |
+| Browse by topic | [Catalog](TOOL_CATALOG.md) |
+| Check the boundaries | [Guidelines](GUIDELINES.md) |
+| Review the published assessment | [Audit report](AUDIT_REPORT.md) |
+| Find the published files | [Release guide](STATUS.md) |
+| Review the working version | [Changelog](../CHANGELOG.md) |
+
+## Reference
+
+[User guide](USER_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [File index](FILE_INDEX.md) · [Version history](VERSIONS.md) · [Release notes](../CHANGELOG.md)
+
+Check a stable title with `python3 tools/docs/release_title.py --tag v1.8.3 --title v1.8.3`. Only the exact tag belongs in the title.
