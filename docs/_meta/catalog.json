@@ -259,8 +259,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "a1407364b84f17554f67b0dfc4782cef30a336b21d87a518b52d6c1e86f2119d",
-      "bytes": 8394
+      "sha256": "b54cd8d48e12e1301f5387798aee78ceedca08af73a29183050403849b2cee0b",
+      "bytes": 8929
     },
     {
       "path": "docs/prompts/v1.8.1/01-governance-follow-up.md",
@@ -277,8 +277,8 @@
       "version": "1.8.1",
       "category": "governance",
       "frozen": false,
-      "sha256": "3d93095cf3f3a1ffc4a98947fb936c3d4aab1e1329e1168abe2b31c85edf4442",
-      "bytes": 607
+      "sha256": "3d95b2a013f31719f82d4b765e426c10c66fd730cdb7fb4c265d06e61af6ac4c",
+      "bytes": 773
     },
     {
       "path": "docs/prompts/v1.8.2/01-governance-cleanup-release.md",
@@ -295,8 +295,8 @@
       "category": "governance",
       "frozen": false,
       "originalPath": "docs/prompts/v1.8.2/INDEX.md",
-      "sha256": "b93ab3b7ae944f3de53056951f0ec8c807764da23b6b02dbd6b8ced8a57376c4",
-      "bytes": 545
+      "sha256": "599bc191455660e42a64c8421c60713b158906c8aec4d244c273eb7ca77d2cfb",
+      "bytes": 741
     },
     {
       "path": "docs/prompts/v1.8.3/01-dsh-0.3.0-rc3-compatibility.md",
@@ -313,8 +313,8 @@
       "version": "1.8.3",
       "category": "governance",
       "frozen": false,
-      "sha256": "251b8b34f032222e47fa6b15f3fabc14922701bec7cecf1e91272af921dd8734",
-      "bytes": 568
+      "sha256": "4131dc2bed0c5a305d24d23bbe6ea6f81900f8525ff39d07389f9b9753a81be7",
+      "bytes": 735
     },
     {
       "path": "docs/prompts/v1.8.4-dev.1/01-development-checkpoint.md",
