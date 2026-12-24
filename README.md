@@ -65,9 +65,13 @@ Permission · Scope · Attribution
 
 If the catalog and your local copy disagree, use the matching tagged documentation to check the edition.
 
+## Skill Taxonomy (`23` Skills)
+
+The [catalog](docs/TOOL_CATALOG.md) groups all 23 entries by topic. The [audit report](docs/AUDIT_REPORT.md) records the scope of the review.
+
 ## Documentation
 
-[Audit report](docs/AUDIT_REPORT.md) · [Documentation](docs/README.md) · [Release guide](docs/STATUS.md) · [Release notes](CHANGELOG.md)
+[Guides](docs/README.md) · [Release guide](docs/STATUS.md) · [Release notes](CHANGELOG.md)
 
 ## Scope and permissions
 
