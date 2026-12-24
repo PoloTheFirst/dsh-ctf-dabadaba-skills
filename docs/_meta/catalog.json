@@ -87,8 +87,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "5447404abf15734f6d513753cc959bdd730df609eb5ab1da57309024fab9163e",
-      "bytes": 13488
+      "sha256": "9cf88bd2e7f3f9dde12729746c54f9fcf90a616ba38c960f0bac841c4c0ff92c",
+      "bytes": 13541
     },
     {
       "path": "docs/_meta/status.json",

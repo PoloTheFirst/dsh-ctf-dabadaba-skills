@@ -406,5 +406,8 @@
       "sha256": "e28aac1f914c9e11d5a0c22525ed3669978acd05a69cb029e8fe3dbc30db7e46",
       "bytes": 260
     }
+  ],
+  "pinnedRootMarkdown": [
+    "CONTRIBUTING.md"
   ]
 }
