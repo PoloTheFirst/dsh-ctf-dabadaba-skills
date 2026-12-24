@@ -55,10 +55,23 @@
 - `_superseded/`, `_unassigned/`, `_trash/` — empty. Superseded drafts and orphan prompts were re-homed to
   `atelier-cockpit/docs/prompts/` during the v1.3.0 and v1.4.0 intakes, with SHA-256 verification recorded in
   `docs/history/`.
-- Validation: prompt bodies under `local/` are untracked by design (the repository validator requires that directory
-  to be gitignored), so this registry is checked against the working tree; `tools/prompts_index.py` enumerates
-  git-tracked files only and therefore cannot see `local/`. The release contract itself is enforced by
-  `scripts/validate-repo.mjs`.
+
+## Verify a private archive
+
+A clean clone contains the public records and SHA-256 pins. The two original owner prompts stay on the
+trusted workstation. For a local governance audit, set `TRUSTED_CHECKOUT` to the root of the original
+checkout and run these commands from the new checkout.
+
+```sh
+python3 -B tools/docs/private_pins.py --source "$TRUSTED_CHECKOUT"
+python3 -B tools/docs/private_pins.py
+atelierctl lint --repo .
+atelierctl governance audit --repo .
+```
+
+The first command checks the committed pins and restores only missing, ignored files. The second is
+read-only. If a file is missing or differs, recover the matching original before retrying. Never stage
+the private archive, replace a digest or count an ignored prompt as a public release record.
 
 ## v1.8.4-dev.1
 

@@ -259,8 +259,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "b54cd8d48e12e1301f5387798aee78ceedca08af73a29183050403849b2cee0b",
-      "bytes": 8929
+      "sha256": "ee985d1b26d49e0dae350c374d2c8268c8f10e79cd61f709d0f66666a1ce381d",
+      "bytes": 9332
     },
     {
       "path": "docs/prompts/v1.8.1/01-governance-follow-up.md",
