@@ -10,9 +10,13 @@
 | `docs/ARCHITECTURE.md` | Current |
 | `docs/AUDIT_REPORT.md` | Current |
 | `docs/GUIDELINES.md` | Current |
+| `docs/README.md` | Current |
+| `docs/STATUS.md` | Current |
 | `docs/TOOL_CATALOG.md` | Current |
 | `docs/USER_GUIDE.md` | Current |
+| `docs/VERSIONS.md` | Current |
 | `docs/_meta/inventory.json` | Current |
+| `docs/_meta/status.json` | Current |
 | `docs/_meta/versions.json` | Current |
 | `docs/history/v1.0.0.md` | Historical 1.0.0 |
 | `docs/history/v1.1.0.md` | Historical 1.1.0 |
@@ -28,18 +32,23 @@
 | `docs/history/v1.8.0.md` | Historical 1.8.0 |
 | `docs/history/v1.8.1.md` | Historical 1.8.1 |
 | `docs/history/v1.8.2.md` | Historical 1.8.2 |
-| `docs/prompts/INDEX.md` | Current |
-| `docs/prompts/v1.8.1/INDEX.md` | Post-release audit index |
-| `docs/prompts/v1.8.1/01-governance-follow-up.md` | Archived governance follow-up |
-| `docs/prompts/v1.8.2/INDEX.md` | Governance release index |
-| `docs/prompts/v1.8.2/01-governance-cleanup-release.md` | Archived governance-release prompt |
-| `docs/prompts/v1.8.3/INDEX.md` | Compatibility release index |
-| `docs/prompts/v1.8.3/01-dsh-0.3.0-rc3-compatibility.md` | Archived compatibility prompt |
 | `docs/history/v1.8.3/CHANGELOG.md` | Archived |
-| `docs/prompts/v1.8.4-dev.1/INDEX.md` | Current |
-| `docs/prompts/v1.8.4-dev.1/01-development-checkpoint.md` | Current |
+| `docs/maintainers/AUTHORING.md` | Current |
 | `docs/maintainers/CHANGELOG_GUIDELINES.md` | Current |
-| `docs/_meta/status.json` | Current |
-| `docs/README.md` | Current |
-| `docs/STATUS.md` | Current |
-| `docs/VERSIONS.md` | Current |
+| `docs/maintainers/README.md` | Current |
+| `docs/maintainers/TEMPLATES.md` | Current |
+| `docs/maintainers/VERSIONING.md` | Current |
+| `docs/maintainers/WORKFLOW.md` | Current |
+| `docs/maintainers/templates/guide.md` | Current |
+| `docs/maintainers/templates/handoff.md` | Current |
+| `docs/maintainers/templates/prompt.md` | Current |
+| `docs/maintainers/templates/report.md` | Current |
+| `docs/prompts/INDEX.md` | Current |
+| `docs/prompts/v1.8.1/01-governance-follow-up.md` | Archived governance follow-up |
+| `docs/prompts/v1.8.1/INDEX.md` | Post-release audit index |
+| `docs/prompts/v1.8.2/01-governance-cleanup-release.md` | Archived governance-release prompt |
+| `docs/prompts/v1.8.2/INDEX.md` | Governance release index |
+| `docs/prompts/v1.8.3/01-dsh-0.3.0-rc3-compatibility.md` | Archived compatibility prompt |
+| `docs/prompts/v1.8.3/INDEX.md` | Compatibility release index |
+| `docs/prompts/v1.8.4-dev.1/01-development-checkpoint.md` | Current |
+| `docs/prompts/v1.8.4-dev.1/INDEX.md` | Current |

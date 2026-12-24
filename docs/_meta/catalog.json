@@ -1,5 +1,4 @@
 {
-  "schemaVersion": 1,
   "files": [
     {
       "path": "CHANGELOG.md",
@@ -43,8 +42,8 @@
       "version": "current-source",
       "category": "documentation",
       "frozen": false,
-      "sha256": "01cbaa01f569dcebdda5864b9eaef1a642daefd8800fad28d6afb147777591a1",
-      "bytes": 1129
+      "sha256": "9225d2610b67cc491fc3484a7d028fee34179076aeb159befe7a92e390244c3a",
+      "bytes": 1219
     },
     {
       "path": "docs/STATUS.md",
@@ -88,8 +87,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "41ea9538df7c9c666aab2beeba0b05981d4e8f23d2575566a5bcfb2df947aa25",
-      "bytes": 10963
+      "sha256": "5447404abf15734f6d513753cc959bdd730df609eb5ab1da57309024fab9163e",
+      "bytes": 13488
     },
     {
       "path": "docs/_meta/status.json",
@@ -245,6 +244,15 @@
       "bytes": 3122
     },
     {
+      "path": "docs/maintainers/AUTHORING.md",
+      "originalPath": "docs/maintainers/AUTHORING.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "566b6540328332fb1798d3167403407b7e957bf8503e138851d4143b0c9c2deb",
+      "bytes": 1006
+    },
+    {
       "path": "docs/maintainers/CHANGELOG_GUIDELINES.md",
       "originalPath": "docs/maintainers/CHANGELOG_GUIDELINES.md",
       "version": "current-source",
@@ -252,6 +260,78 @@
       "frozen": false,
       "sha256": "2eed7a5bc04e01dac1b66a6c2fcae4b5bac08a88d0747e269c89056527d2893c",
       "bytes": 2588
+    },
+    {
+      "path": "docs/maintainers/README.md",
+      "originalPath": "docs/maintainers/README.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "b47eadaabae3c250c74a829216f9f31fa8d4007252453af8ebb5b13cfa76e5e8",
+      "bytes": 763
+    },
+    {
+      "path": "docs/maintainers/TEMPLATES.md",
+      "originalPath": "docs/maintainers/TEMPLATES.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "8426cf6c620fdc2629953f104558b880ba35c084402588a8561425089ba4907a",
+      "bytes": 825
+    },
+    {
+      "path": "docs/maintainers/VERSIONING.md",
+      "originalPath": "docs/maintainers/VERSIONING.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "b203c53f389e3016bcea6e9998503b7d7ad4400af7b723a0dc2a71780f4c4745",
+      "bytes": 776
+    },
+    {
+      "path": "docs/maintainers/WORKFLOW.md",
+      "originalPath": "docs/maintainers/WORKFLOW.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "9a9b80466dc582e293ae6f2ec27a92ce24f1587b693a6b96bd1c325fa6286399",
+      "bytes": 1016
+    },
+    {
+      "path": "docs/maintainers/templates/guide.md",
+      "originalPath": "docs/maintainers/templates/guide.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "b1cb59a7f5e8baf2338232064ead9f20f75bcafaa9661a6179592c6b0c96c336",
+      "bytes": 230
+    },
+    {
+      "path": "docs/maintainers/templates/handoff.md",
+      "originalPath": "docs/maintainers/templates/handoff.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "e7662562b157de18350e53d06a4deaf65156b72a57d3286fd9b4948fa53aab54",
+      "bytes": 236
+    },
+    {
+      "path": "docs/maintainers/templates/prompt.md",
+      "originalPath": "docs/maintainers/templates/prompt.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "2ea0de70a04975027070bdf67f916d12d17349e71a97ff6e413d0683333b2b0f",
+      "bytes": 241
+    },
+    {
+      "path": "docs/maintainers/templates/report.md",
+      "originalPath": "docs/maintainers/templates/report.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "0f4264bc8bb425d21fad6ba5f7dcd00b2b989b34e75990895a846851e36afe80",
+      "bytes": 214
     },
     {
       "path": "docs/prompts/INDEX.md",
@@ -334,5 +414,6 @@
       "sha256": "e28aac1f914c9e11d5a0c22525ed3669978acd05a69cb029e8fe3dbc30db7e46",
       "bytes": 260
     }
-  ]
+  ],
+  "schemaVersion": 1
 }

@@ -16,8 +16,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "080673c24c36f8ab8d6887938a536d7ba7a2151d9d9c86450149b9381049ebd2",
-      "bytes": 3961
+      "sha256": "755b282b719ab605a336de4bd51d4d69a98ca48913fec555beab1f284f6ab742",
+      "bytes": 4286
     },
     {
       "path": "docs/AUDIT_REPORT.md",
@@ -25,8 +25,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "f55f528eccda21c6f53dc271daac7e2cc671a2e1f3a02a3f5223c047f1516b28",
-      "bytes": 44074
+      "sha256": "afbc4ca02893fcd70b3d5fd1f6e1cb882a2627753e5eedf8cb21cdc07932e521",
+      "bytes": 44414
     },
     {
       "path": "docs/GUIDELINES.md",
@@ -34,8 +34,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "8eda8d3f08f9b5e29bf3159a52a555c0e5d84317f25d2c49cd41969a3de759a9",
-      "bytes": 3977
+      "sha256": "71592a8b33f1c1fb1e6c55bb2ce3e85beefcde4877bd0ac82d4344552139748a",
+      "bytes": 4302
     },
     {
       "path": "docs/README.md",
@@ -43,8 +43,8 @@
       "version": "current-source",
       "category": "documentation",
       "frozen": false,
-      "sha256": "08da2490810fe8a73db493fc36f9565d4b94653d656d4e21d5616c3b00d8d3ca",
-      "bytes": 341
+      "sha256": "9225d2610b67cc491fc3484a7d028fee34179076aeb159befe7a92e390244c3a",
+      "bytes": 1219
     },
     {
       "path": "docs/STATUS.md",
@@ -52,8 +52,8 @@
       "version": "current-source",
       "category": "documentation",
       "frozen": false,
-      "sha256": "bb09aee09e123d68cbf5089c691b0967e3f86b5809e21ba8daba15a2a86ccbb5",
-      "bytes": 493
+      "sha256": "7301154823657cc0dc035829d48e4ee0f55e1bc54d8b643b0ef71830dab586b7",
+      "bytes": 1376
     },
     {
       "path": "docs/TOOL_CATALOG.md",
@@ -61,8 +61,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "6ec01d9c022b1a5092ceb05ab58a62ae99ec0bf18714d37ec61afe0f5e987e2e",
-      "bytes": 17692
+      "sha256": "32a98ddffbad48075a5875accf2a44b7d4cda1549a96a506f373664e2b59373d",
+      "bytes": 18028
     },
     {
       "path": "docs/USER_GUIDE.md",
@@ -70,8 +70,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "15a09527ed995761305b5e6f88c8e88eb75d7096171b77b95882c6dc9e64f6e9",
-      "bytes": 7039
+      "sha256": "cdddf22b6143c7b5efe740830500593a729064a45e6ef412a76a61998242aabe",
+      "bytes": 7364
     },
     {
       "path": "docs/VERSIONS.md",
@@ -79,17 +79,8 @@
       "version": "current-source",
       "category": "documentation",
       "frozen": false,
-      "sha256": "3eb2fc8c6c492d903987cfe266c4a8766ce51e15c62eedb223f9a31a56c41602",
-      "bytes": 1332
-    },
-    {
-      "path": "docs/_meta/inventory.json",
-      "originalPath": "docs/_meta/inventory.json",
-      "version": "current-source",
-      "category": "reference",
-      "frozen": false,
-      "sha256": "203e18dfb49187bf77e46c08d5de5cc7eb99a9c5bad2de22fc509462adb4c710",
-      "bytes": 9483
+      "sha256": "5b7307ff1eb37548cb7e9e17df5ea9b9e82bde4a735ebdfccd595fdc43c123ff",
+      "bytes": 731
     },
     {
       "path": "docs/_meta/status.json",
@@ -245,13 +236,94 @@
       "bytes": 3122
     },
     {
+      "path": "docs/maintainers/AUTHORING.md",
+      "originalPath": "docs/maintainers/AUTHORING.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "566b6540328332fb1798d3167403407b7e957bf8503e138851d4143b0c9c2deb",
+      "bytes": 1006
+    },
+    {
       "path": "docs/maintainers/CHANGELOG_GUIDELINES.md",
       "originalPath": "docs/maintainers/CHANGELOG_GUIDELINES.md",
       "version": "current-source",
       "category": "documentation",
       "frozen": false,
-      "sha256": "ee791778deee0a438558fc69500277ffe0828eb2c111d45dd9a59e00b95d9122",
-      "bytes": 2248
+      "sha256": "2eed7a5bc04e01dac1b66a6c2fcae4b5bac08a88d0747e269c89056527d2893c",
+      "bytes": 2588
+    },
+    {
+      "path": "docs/maintainers/README.md",
+      "originalPath": "docs/maintainers/README.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "b47eadaabae3c250c74a829216f9f31fa8d4007252453af8ebb5b13cfa76e5e8",
+      "bytes": 763
+    },
+    {
+      "path": "docs/maintainers/TEMPLATES.md",
+      "originalPath": "docs/maintainers/TEMPLATES.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "8426cf6c620fdc2629953f104558b880ba35c084402588a8561425089ba4907a",
+      "bytes": 825
+    },
+    {
+      "path": "docs/maintainers/VERSIONING.md",
+      "originalPath": "docs/maintainers/VERSIONING.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "b203c53f389e3016bcea6e9998503b7d7ad4400af7b723a0dc2a71780f4c4745",
+      "bytes": 776
+    },
+    {
+      "path": "docs/maintainers/WORKFLOW.md",
+      "originalPath": "docs/maintainers/WORKFLOW.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "9a9b80466dc582e293ae6f2ec27a92ce24f1587b693a6b96bd1c325fa6286399",
+      "bytes": 1016
+    },
+    {
+      "path": "docs/maintainers/templates/guide.md",
+      "originalPath": "docs/maintainers/templates/guide.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "b1cb59a7f5e8baf2338232064ead9f20f75bcafaa9661a6179592c6b0c96c336",
+      "bytes": 230
+    },
+    {
+      "path": "docs/maintainers/templates/handoff.md",
+      "originalPath": "docs/maintainers/templates/handoff.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "e7662562b157de18350e53d06a4deaf65156b72a57d3286fd9b4948fa53aab54",
+      "bytes": 236
+    },
+    {
+      "path": "docs/maintainers/templates/prompt.md",
+      "originalPath": "docs/maintainers/templates/prompt.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "2ea0de70a04975027070bdf67f916d12d17349e71a97ff6e413d0683333b2b0f",
+      "bytes": 241
+    },
+    {
+      "path": "docs/maintainers/templates/report.md",
+      "originalPath": "docs/maintainers/templates/report.md",
+      "version": "current-source",
+      "category": "governance",
+      "frozen": false,
+      "sha256": "0f4264bc8bb425d21fad6ba5f7dcd00b2b989b34e75990895a846851e36afe80",
+      "bytes": 214
     },
     {
       "path": "docs/prompts/INDEX.md",
@@ -259,8 +331,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "a1407364b84f17554f67b0dfc4782cef30a336b21d87a518b52d6c1e86f2119d",
-      "bytes": 8394
+      "sha256": "ee985d1b26d49e0dae350c374d2c8268c8f10e79cd61f709d0f66666a1ce381d",
+      "bytes": 9332
     },
     {
       "path": "docs/prompts/v1.8.1/01-governance-follow-up.md",
@@ -277,8 +349,8 @@
       "version": "1.8.1",
       "category": "governance",
       "frozen": false,
-      "sha256": "3d93095cf3f3a1ffc4a98947fb936c3d4aab1e1329e1168abe2b31c85edf4442",
-      "bytes": 607
+      "sha256": "3d95b2a013f31719f82d4b765e426c10c66fd730cdb7fb4c265d06e61af6ac4c",
+      "bytes": 773
     },
     {
       "path": "docs/prompts/v1.8.2/01-governance-cleanup-release.md",
@@ -295,8 +367,8 @@
       "category": "governance",
       "frozen": false,
       "originalPath": "docs/prompts/v1.8.2/INDEX.md",
-      "sha256": "b93ab3b7ae944f3de53056951f0ec8c807764da23b6b02dbd6b8ced8a57376c4",
-      "bytes": 545
+      "sha256": "599bc191455660e42a64c8421c60713b158906c8aec4d244c273eb7ca77d2cfb",
+      "bytes": 741
     },
     {
       "path": "docs/prompts/v1.8.3/01-dsh-0.3.0-rc3-compatibility.md",
@@ -313,8 +385,8 @@
       "version": "1.8.3",
       "category": "governance",
       "frozen": false,
-      "sha256": "251b8b34f032222e47fa6b15f3fabc14922701bec7cecf1e91272af921dd8734",
-      "bytes": 568
+      "sha256": "4131dc2bed0c5a305d24d23bbe6ea6f81900f8525ff39d07389f9b9753a81be7",
+      "bytes": 735
     },
     {
       "path": "docs/prompts/v1.8.4-dev.1/01-development-checkpoint.md",

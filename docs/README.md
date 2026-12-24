@@ -12,6 +12,7 @@
 | Check the boundaries | [Guidelines](GUIDELINES.md) |
 | Review the published assessment | [Audit report](AUDIT_REPORT.md) |
 | Find the published files | [Release guide](STATUS.md) |
+| Maintain a guide or check release records | [Maintainer guide](maintainers/README.md) |
 | Review the working version | [Changelog](../CHANGELOG.md) |
 
 ## Reference
