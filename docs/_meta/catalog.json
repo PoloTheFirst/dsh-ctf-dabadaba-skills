@@ -43,8 +43,8 @@
       "version": "current-source",
       "category": "documentation",
       "frozen": false,
-      "sha256": "4f66127fba2f1d3b72b3eed900640b23644fadbe7aff741c1bfe20f27b060f41",
-      "bytes": 1026
+      "sha256": "01cbaa01f569dcebdda5864b9eaef1a642daefd8800fad28d6afb147777591a1",
+      "bytes": 1129
     },
     {
       "path": "docs/STATUS.md",

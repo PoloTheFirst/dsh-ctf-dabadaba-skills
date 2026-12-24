@@ -18,4 +18,6 @@
 
 [User guide](USER_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [File index](FILE_INDEX.md) · [Version history](VERSIONS.md) · [Release notes](../CHANGELOG.md)
 
+Run `python3 tools/docs/check_layout.py` to compare the README, release guide, indexes and changelog.
+
 Check a stable title with `python3 tools/docs/release_title.py --tag v1.8.3 --title v1.8.3`. Only the exact tag belongs in the title.
