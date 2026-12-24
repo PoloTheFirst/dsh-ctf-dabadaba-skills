@@ -1,4 +1,8 @@
-# Skill Authoring Guidelines
+<p align="center"><img src="../assets/icon-180.png" width="44" height="44" alt="DSH CTF Dabadaba Skills icon"></p>
+
+<h1 align="center">Skill Authoring Guidelines</h1>
+
+<p align="center"><a href="../README.md">DSH CTF Dabadaba Skills</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 
 All skills in `dsh-ctf-dabadaba-skills` follow the open AAIF `agentskills.io` v1 specification and DeepSeek Harness (`@deepseek-ai/dsh`) fail-closed loader rules.
 

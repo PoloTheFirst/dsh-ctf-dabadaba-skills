@@ -1,4 +1,8 @@
-# Audit Report & Curation Matrix (`dsh-ctf-dabadaba-skills`)
+<p align="center"><img src="../assets/icon-180.png" width="44" height="44" alt="DSH CTF Dabadaba Skills icon"></p>
+
+<h1 align="center">Audit Report &amp; Curation Matrix (<code>dsh-ctf-dabadaba-skills</code>)</h1>
+
+<p align="center"><a href="../README.md">DSH CTF Dabadaba Skills</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 
 **Release:** `1.8.3`  
 **Audit Date:** 2026-12-10  

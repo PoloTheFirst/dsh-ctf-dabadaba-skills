@@ -16,8 +16,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "080673c24c36f8ab8d6887938a536d7ba7a2151d9d9c86450149b9381049ebd2",
-      "bytes": 3961
+      "sha256": "755b282b719ab605a336de4bd51d4d69a98ca48913fec555beab1f284f6ab742",
+      "bytes": 4286
     },
     {
       "path": "docs/AUDIT_REPORT.md",
@@ -25,8 +25,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "f55f528eccda21c6f53dc271daac7e2cc671a2e1f3a02a3f5223c047f1516b28",
-      "bytes": 44074
+      "sha256": "afbc4ca02893fcd70b3d5fd1f6e1cb882a2627753e5eedf8cb21cdc07932e521",
+      "bytes": 44414
     },
     {
       "path": "docs/GUIDELINES.md",
@@ -34,8 +34,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "8eda8d3f08f9b5e29bf3159a52a555c0e5d84317f25d2c49cd41969a3de759a9",
-      "bytes": 3977
+      "sha256": "71592a8b33f1c1fb1e6c55bb2ce3e85beefcde4877bd0ac82d4344552139748a",
+      "bytes": 4302
     },
     {
       "path": "docs/README.md",
@@ -61,8 +61,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "6ec01d9c022b1a5092ceb05ab58a62ae99ec0bf18714d37ec61afe0f5e987e2e",
-      "bytes": 17692
+      "sha256": "32a98ddffbad48075a5875accf2a44b7d4cda1549a96a506f373664e2b59373d",
+      "bytes": 18028
     },
     {
       "path": "docs/USER_GUIDE.md",
@@ -70,8 +70,8 @@
       "version": "current-source",
       "category": "reference",
       "frozen": false,
-      "sha256": "15a09527ed995761305b5e6f88c8e88eb75d7096171b77b95882c6dc9e64f6e9",
-      "bytes": 7039
+      "sha256": "cdddf22b6143c7b5efe740830500593a729064a45e6ef412a76a61998242aabe",
+      "bytes": 7364
     },
     {
       "path": "docs/VERSIONS.md",
@@ -250,8 +250,8 @@
       "version": "current-source",
       "category": "documentation",
       "frozen": false,
-      "sha256": "ee791778deee0a438558fc69500277ffe0828eb2c111d45dd9a59e00b95d9122",
-      "bytes": 2248
+      "sha256": "2eed7a5bc04e01dac1b66a6c2fcae4b5bac08a88d0747e269c89056527d2893c",
+      "bytes": 2588
     },
     {
       "path": "docs/prompts/INDEX.md",

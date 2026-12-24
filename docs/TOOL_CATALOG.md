@@ -1,4 +1,8 @@
-# Comprehensive CTF Tool Catalog (`v1.8.3`)
+<p align="center"><img src="../assets/icon-180.png" width="44" height="44" alt="DSH CTF Dabadaba Skills icon"></p>
+
+<h1 align="center">Comprehensive CTF Tool Catalog (<code>v1.8.3</code>)</h1>
+
+<p align="center"><a href="../README.md">DSH CTF Dabadaba Skills</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 
 Master index of **400+ CLI, desktop, Windows-on-Linux, niche-platform, scientific, live-ops, and online web CTF tools** integrated across all **23 skills** in `dsh-ctf-dabadaba-skills`—synthesized from the CTF Tooling Atlas, Kali Linux (`kali-linux-everything`), Ehekatl CTF Tools, `awesome-ctf`, `ctf-wiki`, `DSH-CTF-Mode`, and 2025–2026 competition archives.
 
